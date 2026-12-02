@@ -1,0 +1,322 @@
+[
+{
+"slug": "des-bagages-radioactifs",
+"title": "Des bagages radioactifs",
+"subtitle": "L’homérique mise à l’abri des matières stratégiques françaises",
+"date": "17 juin 1940",
+"iso": "1940-06-17",
+"cover": "img/des-bagages-radioactifs/image1.jpg",
+"minutes": 7,
+"toc": [
+[
+"la-debacle",
+"La débâcle",
+2
+],
+[
+"un-voyage-inattendu",
+"Un voyage inattendu",
+2
+],
+[
+"un-minerai-strategique",
+"Un minerai stratégique",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Épisode 1",
+"court": "1",
+"publication": ""
+},
+{
+"slug": "l-odyssee-du-moderateur",
+"title": "L’odyssée du modérateur",
+"subtitle": "L’homérique mise à l’abri des matières stratégiques françaises",
+"date": "18 juin 1940",
+"iso": "1940-06-18",
+"cover": "img/l-odyssee-du-moderateur/image1.jpg",
+"minutes": 10,
+"toc": [
+[
+"de-leau-qui-pese-son-poids",
+"De l’eau qui pèse son poids",
+2
+],
+[
+"freiner-pour-mieux-sauter",
+"Freiner pour mieux sauter",
+2
+],
+[
+"un-arriere-gout-de-fjord",
+"Un arrière-goût de fjord",
+2
+],
+[
+"cap-a-tribord",
+"Cap à tribord",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Épisode 2",
+"court": "2",
+"publication": ""
+},
+{
+"slug": "une-nouvelle-ere",
+"title": "Une nouvelle ère",
+"subtitle": "Le long chemin vers la libération de l’énergie nucléaire",
+"date": "22 décembre 1938",
+"iso": "1938-12-22",
+"cover": "img/une-nouvelle-ere/image1.jpg",
+"minutes": 12,
+"toc": [
+[
+"un-long-chemin",
+"Un long chemin",
+2
+],
+[
+"une-particule-pour-les-gouverner-toutes",
+"Une particule pour les gouverner toutes",
+2
+],
+[
+"le-feu-dartifice",
+"Le feu d’artifice",
+2
+],
+[
+"lidee-revolutionnaire",
+"L’idée révolutionnaire",
+2
+],
+[
+"le-phenomene-inattendu",
+"Le phénomène inattendu",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Épisode 3",
+"court": "3",
+"publication": ""
+},
+{
+"slug": "des-brevets-visionnaires",
+"title": "Des brevets visionnaires",
+"subtitle": "Les travaux pionniers des Français dans la course atomique",
+"date": "1ᵉʳ mai 1939",
+"iso": "1939-05-01",
+"cover": "img/des-brevets-visionnaires/image1.jpg",
+"minutes": 16,
+"toc": [
+[
+"le-revers-de-la-medaille",
+"Le revers de la médaille",
+2
+],
+[
+"a-la-recherche-des-neutrons-perdus",
+"À la recherche des neutrons perdus",
+2
+],
+[
+"la-reaction-tant-esperee",
+"La réaction tant espérée",
+2
+],
+[
+"des-brevets-pour-marquer-lhistoire",
+"Des brevets pour marquer l’histoire",
+2
+],
+[
+"premier-brevet-dispositif-de-production-denergie",
+"Premier brevet — Dispositif de production d’énergie",
+3
+],
+[
+"deuxieme-brevet-procede-de-stabilisation-dun-dispositif-prod",
+"Deuxième brevet — Procédé de stabilisation d’un dispositif producteur d’énergie",
+3
+],
+[
+"troisieme-brevet-perfectionnements-aux-charges-explosives",
+"Troisième brevet — Perfectionnements aux charges explosives",
+3
+],
+[
+"quatrieme-brevet-perfectionnement-aux-dispositifs-producteur",
+"Quatrième brevet — Perfectionnement aux dispositifs producteurs d’énergie",
+3
+],
+[
+"cinquieme-brevet-perfectionnements-apportes-aux-dispositifs-",
+"Cinquième brevet — Perfectionnements apportés aux dispositifs de production d’énergie",
+3
+],
+[
+"des-preparatifs-au-coup-darret",
+"Des préparatifs au coup d’arrêt",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Épisode 4",
+"court": "4",
+"publication": ""
+},
+{
+"slug": "l-ambition-atomique",
+"title": "L’ambition atomique",
+"subtitle": "La naissance du programme nucléaire français",
+"date": "24 juillet 1952",
+"iso": "1952-07-24",
+"cover": "img/l-ambition-atomique/image1.jpg",
+"minutes": 23,
+"toc": [
+[
+"la-naissance-dune-ambition",
+"La naissance d’une ambition",
+2
+],
+[
+"de-lambition-aux-premieres-realisations",
+"De l’ambition aux premières réalisations",
+2
+],
+[
+"les-infrastructures-cles",
+"Les infrastructures clés",
+3
+],
+[
+"la-prospection-miniere",
+"La prospection minière",
+3
+],
+[
+"la-premiere-pile-atomique",
+"La première pile atomique",
+3
+],
+[
+"la-structuration-du-programme-nucleaire-francais",
+"La structuration du programme nucléaire français",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Épisode 5",
+"court": "5",
+"publication": ""
+},
+{
+"slug": "la-bataille-de-france",
+"title": "La bataille de France",
+"subtitle": "Un épisode douloureux mais fondateur de la France d’aujourd’hui",
+"date": "10 mai 1940",
+"iso": "1940-05-10",
+"cover": "img/la-bataille-de-france/image1.jpg",
+"minutes": 7,
+"toc": [
+[
+"la-drole-de-guerre",
+"La drôle de guerre",
+2
+],
+[
+"le-plan-jaune",
+"Le plan jaune",
+2
+],
+[
+"le-plan-rouge",
+"Le plan rouge",
+2
+],
+[
+"la-resignation",
+"La résignation",
+2
+],
+[
+"lespoir",
+"L’espoir",
+2
+],
+[
+"une-defaite-fondatrice",
+"Une défaite fondatrice",
+2
+]
+],
+"numero": "Hors-série I",
+"court": "HS I",
+"hors_serie": true,
+"publication": ""
+},
+{
+"slug": "au-dela-du-monde-connu",
+"title": "Au-delà du monde connu",
+"subtitle": "Les premiers succès dans la difficile quête des transuraniens",
+"date": "14 décembre 1940",
+"iso": "1940-12-14",
+"cover": "img/au-dela-du-monde-connu/image1.jpg",
+"minutes": 16,
+"toc": [
+[
+"retour-a-la-case-depart",
+"Retour à la case départ",
+2
+],
+[
+"le-premier-coup-de-trident",
+"Le premier coup de trident",
+2
+],
+[
+"un-cur-de-demon",
+"Un cœur de démon",
+2
+],
+[
+"les-raisons-de-la-colere",
+"Les raisons de la colère",
+2
+],
+[
+"epilogue",
+"Épilogue",
+2
+]
+],
+"numero": "Hors-série II",
+"court": "HS II",
+"hors_serie": true,
+"publication": ""
+}
+]

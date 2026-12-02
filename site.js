@@ -1,0 +1,455 @@
+{
+/* Une brève histoire de l'atome : navigation, frise, bulles, notes, sommaire.
+   Les textes du site viennent de site.json, la liste des épisodes de articles/index.json
+   (généré par build.py à partir des fichiers Word). */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const view = $('#view');
+let SITE = {}, EPS = [], pendingAnchor = null, cleanup = [];
+const typo = s => s.replace(/'/g, '’');
+
+
+/* Textes modifiés en ligne (mode édition) : stockés dans la base, collection « articles ».
+   Ils remplacent la version issue du fichier Word tant qu'ils existent. */
+const OVR = {};
+let FRISE_OVR = null;
+const TXT = {};   // textes de l'accueil modifiés en ligne (document reglages/accueil)
+const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
+const TAILLES = {};   // taille des images choisie en ligne (document reglages/images {tailles:{'slug/image3':'large'|'pleine'}})
+const PUB = {};   // dates de publication saisies en ligne (document reglages/publications)   // frise modifiée en ligne (document reglages/frise)
+async function loadOverrides() {
+  try {
+    const use = window.claude?.use; if (!use) return;
+    const db = await Promise.race([use('db'), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (!db) return;
+    const q = await Promise.race([db.collection('articles').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    q?.docs.forEach(d => { if (d.exists) OVR[d.id] = d.data(); });
+    const f = await Promise.race([db.doc('reglages/frise').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (f?.exists) FRISE_OVR = f.data();
+    const ac = await Promise.race([db.doc('reglages/accueil').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (ac?.exists) Object.assign(TXT, ac.data().textes || {});
+    const pb = await Promise.race([db.doc('reglages/publications').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (pb?.exists) Object.assign(PUB, pb.data().dates || {});
+    const im = await Promise.race([db.doc('reglages/images').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (im?.exists) Object.assign(TAILLES, im.data().tailles || {});
+  } catch (e) {}
+}
+function patchEps() {
+  EPS.forEach(e => {
+    if (!e._orig) e._orig = { title: e.title, subtitle: e.subtitle, publication: e.publication };
+    e.publication = PUB[e.slug] ?? e._orig.publication;
+    const o = OVR[e.slug];
+    e.title = o?.titre || e._orig.title; e.subtitle = o?.sous_titre ?? e._orig.subtitle;
+  });
+}
+// nettoie un HTML enregistré : pas de script, pas d'attribut on…, pas de lien javascript:
+function sanitize(html) {
+  const t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll('script,iframe,object,embed,link,meta,style,form,input,textarea').forEach(n => n.remove());
+  t.content.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+    if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*(javascript|data:text)/i.test(a.value))) n.removeAttribute(a.name);
+  }));
+  return t.innerHTML;
+}
+window.ATOME = { OVR, patchEps, rerender: () => route(), episode: () => EPS.find(e => e.slug === ROUTE()),
+  frise: () => FRISE, PUB, setFrise: f => { FRISE = f; redrawFrise(); }, episodes: () => EPS, redrawFrise: () => redrawFrise(),
+  friseOrigine: () => JSON.parse(JSON.stringify({ titre: SITE.frise.titre, evenements: SITE.frise.evenements || [], version: SITE.frise.version })),
+  placeFrise: () => placeFrise(), TXT, site: () => SITE, TAILLES, cleImage: f => cleImage(f), tailles: () => appliquerTailles(),
+  setTaille: (k, v) => { if (v) TAILLES[k] = v; else delete TAILLES[k]; appliquerTailles(); },
+  setTextes: t => { Object.assign(TXT, t); TXT_CLES.forEach(k => { SITE[k] = TXT[k] ?? SITE._orig[k]; }); } };
+let FRISE = null;
+/* ---- taille des images : actuelle (colonne), plus large, pleine largeur ---- */
+function cleImage(fig) {
+  const src = fig.querySelector('img')?.getAttribute('src') || '';
+  const m = src.match(/img\/([^/]+)\/([^/.]+)\.\w+$/); return m ? m[1] + '/' + m[2] : null;
+}
+function geometrieImages() {
+  const post = document.querySelector('article.post'); if (!post) return;
+  const r = post.getBoundingClientRect(), vw = document.documentElement.clientWidth, g = vw < 600 ? 16 : 24;
+  const pos = W => { const left = Math.min(Math.max(g, r.left + r.width / 2 - W / 2), vw - g - W); return left - r.left; };
+  const WL = Math.min(vw - 2 * g, Math.max(r.width, r.width * 1.5));
+  post.style.setProperty('--img-large-w', WL + 'px'); post.style.setProperty('--img-large-ml', pos(WL) + 'px');
+  post.style.setProperty('--img-pleine-w', vw + 'px'); post.style.setProperty('--img-pleine-ml', -r.left + 'px');
+}
+function appliquerTailles() {
+  document.querySelectorAll('article.post > figure').forEach(f => {
+    const k = cleImage(f), v = k && TAILLES[k];
+    if (v) f.dataset.taille = v; else delete f.dataset.taille;
+  });
+  geometrieImages();
+}
+addEventListener('resize', () => { geometrieImages(); centrerToc(); });
+// sommaire flottant (ordinateur) : centré verticalement dans la fenêtre, sous la barre du haut
+function centrerToc() {
+  const t = document.querySelector('.toc'); if (!t || !t.offsetHeight) return;
+  const barre = document.querySelector('header.bar')?.offsetHeight || 60;
+  t.style.top = Math.max(barre + 16, barre + (innerHeight - barre - t.offsetHeight) / 2) + 'px';
+}
+
+function boot() {
+  Promise.all([fetch('site.json').then(r => r.json()), fetch('articles/index.json').then(r => r.json()), loadOverrides()])
+    .then(([s, e]) => {
+      SITE = s; EPS = e; patchEps();
+      SITE._orig = {}; TXT_CLES.forEach(k => { SITE._orig[k] = s[k]; if (TXT[k] != null) s[k] = TXT[k]; });
+      FRISE = JSON.parse(JSON.stringify(FRISE_OVR || { titre: s.frise.titre, evenements: s.frise.evenements || [], version: s.frise.version }));
+      // frise enregistrée avant l'ajout du catalogue : on y ajoute, masqués, les événements qui lui manquent
+      if (FRISE_OVR && (FRISE.version || 1) < (s.frise.version || 1)) {
+        const vu = new Set(FRISE.evenements.map(e => e.date + '|' + (e.court || '')));
+        (s.frise.evenements || []).forEach(e => { if (!vu.has(e.date + '|' + (e.court || ''))) FRISE.evenements.push({ ...e, affiche: false }); });
+        FRISE.version = s.frise.version;
+      }
+      // style du bandeau d'accueil (site.json, remplacé par les Réglages s'ils en ont un)
+      window.SITE_BANDEAU = s.accueil?.bandeau || 'vert';
+      if (!window.RG?.cur?.bandeau) document.documentElement.dataset.bandeau = window.SITE_BANDEAU;
+      window.SITE_FRISE = s.accueil?.frise || 'papier';
+      if (!window.RG?.cur?.frise) document.documentElement.dataset.frise = window.SITE_FRISE;
+      $('#brand-name').textContent = typo(s.titre); $('#foot').textContent = typo(s.pied); $('#foot').dataset.texte = 'pied';
+      // copyright : de l'année de création à l'année en cours (calculée automatiquement)
+      if (s.copyright) { const an = new Date().getFullYear(), d = s.copyright.debut || an;
+        const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c); } document.title = typo(s.titre);
+      window.typoFr?.($('header.bar')); window.typoFr?.($('footer'));
+      route();
+    })
+    .catch(() => { view.textContent = 'Chargement impossible.'; });
+}
+// Site public : chaque épisode a sa propre adresse (/slug/), les ancres de l'accueil restent en #.
+const ROUTE = () => { const m = location.pathname.match(/^\/([a-z0-9-]+)\/?$/); return m ? m[1] : location.hash.slice(1); };
+function ALLER(cible) {
+  const ep = EPS.find(e => e.slug === cible);
+  history.pushState(null, '', ep ? '/' + cible + '/' : '/' + (cible ? '#' + cible : ''));
+  route();
+}
+document.addEventListener('click', ev => {
+  if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  const a = ev.target.closest('a[href^="#"]'); if (!a || a.dataset.anchor) return;
+  ev.preventDefault(); ALLER(a.getAttribute('href').slice(1));
+});
+addEventListener('popstate', route);
+addEventListener('hashchange', () => { if (EPS.some(e => e.slug === location.hash.slice(1))) history.replaceState(null, '', '/' + location.hash.slice(1) + '/'); route(); });
+// ancienne adresse /#slug : on passe à /slug/
+{ const h = location.hash.slice(1); if (location.pathname === '/' && /^[a-z0-9-]+$/.test(h)) window.__ancienne = h; }
+
+function route() {
+  if (window.__ancienne && EPS.some(e => e.slug === window.__ancienne)) { history.replaceState(null, '', '/' + window.__ancienne + '/'); } window.__ancienne = null;
+  cleanup.forEach(f => f()); cleanup = []; hidePop(true);
+  const slug = ROUTE();
+  const ep = EPS.find(e => e.slug === slug);
+  if (ep) renderArticle(ep); else { renderHome(slug); window.typoFr?.(view); }
+}
+
+/* ------------------------------------------------------------ accueil */
+function renderHome(anchor) {
+  document.body.dataset.vue = 'accueil';
+  $('#progress').style.width = '0';
+  document.title = typo(SITE.titre);
+  view.replaceChildren();
+  const hero = el('section', 'hero');
+  const w = el('div', 'wrap'); hero.append(w);
+  const g = el('div', 'hero-grid'); w.append(g);
+  const txt = el('div');
+  const T = (tag, cls, k) => { const n = el(tag, cls, typo(SITE[k] || '')); n.dataset.texte = k; return n; };
+  txt.append(T('h1', null, 'titre'), T('p', 'devise', 'devise'), T('p', 'intro', 'intro'));
+  const emb = el('div', 'emblem'); window.fission?.(emb, cleanup);
+  g.append(txt, emb);
+  const cap = el('p', 'frise-cap', typo(FRISE.titre || '')); cap.dataset.texte = 'frise';
+  const fr = el('div', 'frise');
+  const det = el('div', 'frise-detail'); det.setAttribute('aria-live', 'polite');
+  // la frise se place dans le bandeau ou dans sa propre bande (Réglages > Couleurs > Frise)
+  const zone = el('section', 'frise-zone'); const wz = el('div', 'wrap'); zone.append(wz);
+  friseZone = { hero: w, zone, wz, els: [cap, fr, det] };
+  view.append(hero, zone); placeFrise();
+
+  const sec = el('section', 'episodes'); sec.id = 'episodes';
+  const w2 = el('div', 'wrap'); sec.append(w2);
+  const grids = {};
+  for (const [k, cle, id] of [[false, 'episodes_titre', ''], [true, 'hors_series_titre', 'hors-series']]) {
+    if (!EPS.some(e => !!e.hors_serie === k)) continue;
+    const h = el('h2', 'section-title', SITE[cle]); h.dataset.texte = cle; if (id) { h.id = id; h.style.marginTop = '56px'; }
+    grids[k] = el('div', 'grid'); w2.append(h, grids[k]);
+  }
+  // ordre des vignettes : site.json « accueil.ordre » = "decroissant" (dernier épisode en premier) ou "croissant"
+  const liste = (SITE.accueil?.ordre || 'decroissant') === 'croissant' ? EPS : [...EPS].reverse();
+  liste.forEach((e, i) => {
+    const grid = grids[!!e.hors_serie];
+    const a = el('a', 'card'); a.href = '#' + e.slug;
+    const ph = el('div', 'ph');
+    if (e.cover) { const im = el('img'); im.src = e.cover; im.alt = ''; im.loading = 'lazy'; ph.append(im); }
+    // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
+    const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
+    a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
+    grid.append(a);
+  });
+  view.append(sec);
+
+  const ab = el('section', 'about'); ab.id = 'a-propos';
+  const w3 = el('div', 'wrap'); ab.append(w3);
+  w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
+  view.append(ab);
+
+  drawFrise(fr, det, cap);
+  const t = anchor && document.getElementById(anchor);
+  if (t) t.scrollIntoView(); else scrollTo(0, 0);
+}
+
+/* Frise : événements de l'histoire de l'atome (site.json « frise.evenements »,
+   ou version modifiée en ligne). Espacement régulier, étiquettes en quinconce. */
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function dateFr(d, court) {
+  const [y, m, j] = String(d || '').split('-').map(Number); if (!y) return '';
+  const M = court ? MOIS_C : MOIS;
+  return (j ? (j === 1 ? '1er' : j) + ' ' : '') + (m ? M[m - 1] + ' ' : '') + y;
+}
+// date de publication → « Publié le jj/mm/aaaa » (accepte 2025-03-12, 12/03/2025 ou 12 mars 2025)
+function pubFr(v) {
+  const s = String(v).trim(); let d, m, y, k;
+  if ((k = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [y, m, d] = [k[1], k[2], k[3]];
+  else if ((k = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/))) [d, m, y] = [k[1], k[2], k[3]];
+  else if ((k = s.match(/^(\d{1,2})(?:er|ᵉʳ)?\s+(\S+)\s+(\d{4})$/i)) && MOIS.indexOf(k[2].toLowerCase()) >= 0) [d, m, y] = [k[1], MOIS.indexOf(k[2].toLowerCase()) + 1, k[3]];
+  else return `${SITE.libelles.publie} ${s}`;
+  const z = n => String(n).padStart(2, '0');
+  return `${SITE.libelles.publie} ${z(d)}/${z(m)}/${y}`;
+}
+let friseCtx = null, friseZone = null;
+function placeFrise() {
+  const z = friseZone; if (!z || !document.body.contains(z.zone)) return;
+  const dans = (document.documentElement.dataset.frise || 'papier') === 'bandeau';
+  (dans ? z.hero : z.wz).append(...z.els); z.zone.hidden = dans;
+}
+function redrawFrise() { if (friseCtx && document.body.contains(friseCtx.box)) drawFrise(friseCtx.box, friseCtx.det, friseCtx.cap); }
+function drawFrise(box, det, cap) {
+  friseCtx = { box, det, cap };
+  if (cap) cap.textContent = typo(FRISE.titre || '');
+  const evs = [...(FRISE.evenements || [])].filter(e => e.affiche !== false && /^\d{4}/.test(e.date || '')).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  box.replaceChildren(); det.replaceChildren();
+  if (!evs.length) { box.hidden = true; return; } box.hidden = false;
+  const track = el('div', 'frise-track'); const axe = el('div', 'frise-axe'); track.append(axe); box.append(track);
+  const NIV = ['haut-1', 'bas-1', 'haut-2', 'bas-2'];
+  const btns = evs.map((e, i) => {
+    const b = el('button', 'frise-ev ' + NIV[i % 4]); b.type = 'button';
+    b.append(el('span', 'fe-date', dateFr(e.date, true)), el('span', 'fe-nom', typo(e.court || e.titre || '')));
+    let prevY = i && evs[i - 1].date.slice(0, 4);
+    if (!i || prevY !== e.date.slice(0, 4)) b.classList.add('an');   // première date de l'année : point plus marqué
+    b.onclick = () => show(i, true);
+    track.append(b); return b;
+  });
+  function show(i, fix) {
+    const e = evs[i];
+    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    det.replaceChildren(); det.classList.remove('vide');
+    const c = el('div', 'fd-card');
+    c.append(el('span', 'fd-date', dateFr(e.date)), el('b', null, typo(e.titre || e.court || '')));
+    if (e.texte) c.append(el('p', null, typo(e.texte)));
+    const ep = e.article && EPS.find(x => x.slug === e.article);
+    if (ep) { const a = el('a', null, `${ep.numero} : ${ep.title} →`); a.href = '#' + ep.slug; c.append(a); }
+    det.append(c, aide); window.typoFr?.(c);
+    if (fix && !matchMedia('(hover: hover)').matches) btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+  const layout = () => {
+    const W = box.clientWidth, n = evs.length, pad = 56;
+    const step = Math.max(n > 1 ? (W - 2 * pad) / (n - 1) : 0, 54);
+    track.style.width = (n > 1 ? pad * 2 + step * (n - 1) : W) + 'px';
+    requestAnimationFrame(() => box.classList.toggle('defile', box.scrollWidth > box.clientWidth + 2));
+    btns.forEach((b, i) => { b.style.left = (n > 1 ? pad + i * step : W / 2) + 'px'; b.style.setProperty('--lmax', Math.min(240, step * 2 - 14) + 'px'); });
+  };
+  layout(); const ro = new ResizeObserver(layout); ro.observe(box); cleanup.push(() => ro.disconnect());
+  // l'encart du premier événement est affiché d'emblée ; un clic (ou un toucher) sur un autre le remplace
+  // aucun encart tant qu'on n'a pas cliqué : seulement l'invitation ; après un clic, l'encart et l'aide
+  const aide = el('p', 'fd-aide', typo('Cliquez sur un événement pour en savoir plus.'));
+  det.classList.add('vide'); det.append(el('p', 'fd-aide fd-invite', typo('Cliquez sur un événement pour en savoir plus.')));
+}
+
+/* ------------------------------------------------------------ article */
+function renderArticle(ep) {
+  const o = OVR[ep.slug];
+  (o?.html ? Promise.resolve(sanitize(o.html)) : fetch(`articles/${ep.slug}.html`).then(r => r.text())).then(html => {
+    const i = EPS.indexOf(ep), L = SITE.libelles;
+    const w = el('div', 'wrap');
+    const head = el('header', 'post-head');
+    const meta = el('div', 'meta'); const A = SITE.article || {};
+    if (A.numero !== false) meta.append(el('span', 'num', ep.numero));
+    // « Publié le jj/mm/aaaa par Auteur » (date manquante : texte de rappel)
+    const par = SITE.auteur ? ` ${L.par || 'par'} ${SITE.auteur}` : '';
+    meta.append(el('span', ep.publication ? null : 'manque', (ep.publication ? pubFr(ep.publication) : L.publication_manquante) + par));
+    if (A.temps_de_lecture !== false) meta.append(el('span', null, `${ep.minutes} ${L.lecture}`));
+    head.append(meta, el('h1', null, ep.title), el('p', 'sub', ep.subtitle));
+    if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = ''; f.append(im); w.append(f); }
+
+    const lay = el('div', 'layout');
+    const toc = el('nav', 'toc'); toc.append(el('p', null, L.sommaire));
+    const ol = el('ol'); toc.append(ol);
+    const tm = el('details', 'toc-mobile'); tm.append(el('summary', null, L.sommaire)); const ol2 = el('ol'); tm.append(ol2);
+    ep.toc.forEach(([id, label, niveau]) => {
+      for (const list of [ol, ol2]) { const li = el('li', niveau === 3 ? 'sous' : null); const a = el('a', null, typo(label)); a.href = '#' + ep.slug; a.dataset.anchor = id; li.append(a); list.append(li); }
+    });
+    const main = el('div'); main.innerHTML = html;   // contenu produit par build.py (ou modifié en ligne)
+    if (o?.html) {
+      // sommaire recalculé à partir des intertitres modifiés ; polices choisies dans le texte chargées
+      for (const list of [ol, ol2]) list.replaceChildren();
+      main.querySelectorAll('.post h2[id], .post h3[id]').forEach(h => {
+        const c = h.cloneNode(true); c.querySelectorAll('.h-icon').forEach(x => x.remove());
+        for (const list of [ol, ol2]) { const li = el('li', h.tagName === 'H3' ? 'sous' : null); const a = el('a', null, c.textContent.trim()); a.href = '#' + ep.slug; a.dataset.anchor = h.id; li.append(a); list.append(li); }
+      });
+      (html.match(/font-family:\s*&quot;([^&]+)&quot;|font-family:\s*"([^"]+)"/g) || []).forEach(m => { const f = m.match(/(?:&quot;|")([^&"]+)/); if (f) window.RG?.loadFont(f[1]); });
+    }
+    // la date « Ce jour-là », en tampon, ouvre l'article
+    const art = main.querySelector('.post'), styleDate = (A.date_ce_jour_la || 'ephemeride').startsWith('ephemeride') ? 'ephemeride' : A.date_ce_jour_la;
+    if ((A.date_ce_jour_la || '') === 'ephemeride-ancienne' && !document.documentElement.dataset.date) document.documentElement.dataset.date = 'ancienne';
+    if (styleDate === 'tampon') { const tp = el('p', 'tampon'); tp.append(el('span', null, ep.date)); art.prepend(tp); }
+    else if (styleDate === 'ephemeride') {
+      // feuille d'éphéméride : mois, jour, année
+      const m = ep.date.match(/^(\S+)\s+(\S+)\s+(\d{4})$/);
+      if (m) {
+        const f = el('div', 'ephemeride'); f.setAttribute('role', 'img'); f.setAttribute('aria-label', ep.date);
+        f.append(el('span', 'eph-mois', m[2]), el('span', 'eph-jour', m[1]), el('span', 'eph-an', m[3]));
+        // variante « ancienne » : feuille jaunie, jour de la semaine, chiffres Didot
+        const [y, mo, d] = ep.iso.split('-').map(Number);
+        const jourSem = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
+        const g = el('div', 'ephemeride-ancienne'); g.setAttribute('role', 'img'); g.setAttribute('aria-label', `${jourSem} ${ep.date}`);
+        g.append(el('span', 'epa-an', m[3]), el('span', 'epa-mois', m[2]), el('span', 'epa-jour', m[1]), el('span', 'epa-sem', jourSem));
+        art.prepend(f, g);
+      }
+    }
+    main.prepend(head, tm);   // titre et sous-titre alignés sur la colonne de texte
+    const A2 = SITE.article || {};
+    main.querySelectorAll('details.sources:not(.notes)').forEach(d => d.open = A2.sources_ouvertes !== false);
+    main.querySelectorAll('details.notes').forEach(d => d.open = A2.notes_ouvertes !== false);
+    // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
+    main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
+    // flèche façon emoji ➡️ : SVG en ligne, net à toutes les tailles
+    main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { if (li.querySelector(':scope > .fl')) return;
+      const t = document.createElement('template'); t.innerHTML = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5"/><path d="M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5"/></svg>'; li.prepend(t.content.firstChild); });
+    main.querySelectorAll('details.sources:not(.notes)').forEach(d => {
+      let p = d.querySelector(':scope > ul + p');
+      const li = d.querySelector(':scope > ul > li:last-child');
+      if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit/i.test(li.textContent)) {
+        p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
+      }
+      if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
+    });
+    lay.append(toc, main, el('div'));
+    w.append(lay);
+
+    const pg = el('nav', 'pager');
+    const mk = (e, _lab, cls) => { const lab = (cls === 'pv' ? '← ' : '') + e.numero + (cls === 'nx' ? ' →' : ''); return mk2(e, lab, cls); };
+    const mk2 = (e, lab, cls) => { const a = el('a', cls); a.href = '#' + e.slug; a.append(el('small', null, lab), el('b', null, e.title)); return a; };
+    if (EPS[i - 1]) pg.append(mk(EPS[i - 1], '← ' + L.precedent, 'pv'));
+    else { const a = el('a', 'pv'); a.href = '#episodes'; a.append(el('small', null, '←'), el('b', null, L.retour)); pg.append(a); }
+    if (EPS[i + 1]) pg.append(mk(EPS[i + 1], L.suivant + ' →', 'nx'));
+    w.append(pg);
+    window.typoFr?.(w);   // espaces insécables : toujours appliquées, quel que soit le texte
+    view.replaceChildren(w);
+    document.body.dataset.vue = 'article';
+    document.title = `${ep.title} · ${typo(SITE.titre)}`;
+
+    appliquerTailles(); requestAnimationFrame(geometrieImages);
+    setupTocSpy(toc, main); requestAnimationFrame(centrerToc);
+    setupProgress(main);
+    if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; requestAnimationFrame(() => goAnchor(a)); } else scrollTo(0, 0);
+  });
+}
+
+function goAnchor(id) {
+  const t = document.getElementById(id); if (!t) return;
+  if (t.tagName === 'DETAILS') { t.open = true; t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); }
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+function setupTocSpy(toc, main) {
+  const links = [...toc.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.anchor === e.target.id));
+  }), { rootMargin: '-10% 0px -75% 0px' });
+  main.querySelectorAll('h2[id], h3[id]').forEach(h => io.observe(h));
+  cleanup.push(() => io.disconnect());
+}
+
+function setupProgress(main) {
+  const bar = $('#progress');
+  // bouton « retour en haut » : apparaît une fois le début de l'article dépassé
+  let haut = $('#haut');
+  if (!haut) { haut = el('button', 'haut'); haut.id = 'haut'; haut.type = 'button'; haut.title = haut.ariaLabel = 'Revenir en haut de l’article';
+    haut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>'; document.body.append(haut);
+    haut.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  const on = () => { const r = main.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); bar.style.width = (p * 100).toFixed(1) + '%';
+    haut.classList.toggle('vu', scrollY > innerHeight * 0.9); };
+  addEventListener('scroll', on, { passive: true }); on();
+  cleanup.push(() => { removeEventListener('scroll', on); haut.classList.remove('vu'); });
+}
+
+/* ------------------------------------------------------------ clics */
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[data-anchor]');
+  if (a) {
+    const touch = matchMedia('(hover: none)').matches;
+    if (a.classList.contains('term') && touch && popFor !== a) { ev.preventDefault(); showPop(a); return; }
+    const slug = a.getAttribute('href').slice(1), id = a.dataset.anchor;
+    ev.preventDefault(); hidePop(true);
+    if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
+    return;
+  }
+  const fn = ev.target.closest('.fn-ref');
+  if (fn) {
+    if (innerWidth >= 1320) { const f = fn.parentElement; f.classList.add('hl'); setTimeout(() => f.classList.remove('hl'), 1400); }
+    else if (popFor === fn) hidePop(true); else showPop(fn);
+    return;
+  }
+  const im = ev.target.closest('.post figure:not(.eq) img');
+  if (im) { $('#lb img').src = im.src; $('#lb p').textContent = im.closest('figure').querySelector('figcaption')?.textContent || ''; $('#lb').showModal(); return; }
+  if (ev.target.closest('#lb')) { $('#lb').close(); return; }
+  if (!ev.target.closest('.pop')) hidePop(true);
+});
+
+/* ------------------------------------------------------------ bulles au survol */
+const pop = el('div', 'pop'); pop.hidden = true; document.body.append(pop);
+let popFor = null, hideT = 0;
+function showPop(t) {
+  clearTimeout(hideT);
+  const L = SITE.libelles;
+  pop.replaceChildren();
+  if (t.classList.contains('term')) {
+    pop.append(el('b', null, t.dataset.term.replace(/^./, c => c.toUpperCase())), document.createTextNode(t.dataset.def));
+    const ep = EPS.find(e => e.slug === t.dataset.from);
+    const f = el('span', 'from');
+    const go = el('a', null, L.lire_encart + ' →'); go.href = t.getAttribute('href'); go.dataset.anchor = t.dataset.anchor;
+    f.append(go);
+    if (ep && ep.slug !== ROUTE()) f.append(document.createTextNode(` (${L.encart_dans} « ${ep.title} »)`));
+    pop.append(f);
+  } else if (t.classList.contains('xref')) {
+    const ep = EPS.find(e => '#' + e.slug === t.getAttribute('href')); if (!ep) return;
+    if (ep.cover) { const im = el('img'); im.src = ep.cover; im.alt = ''; pop.append(im); }
+    pop.append(el('span', 'from', `${ep.numero} · ${ep.date}`), el('b', null, ep.title), document.createTextNode(ep.subtitle));
+  } else if (t.classList.contains('fn-ref')) {
+    if (innerWidth >= 1320) return;
+    const n = t.nextElementSibling.cloneNode(true); n.removeAttribute('id');
+    pop.append(n);
+  } else return;
+  popFor = t; pop.style.left = '0px'; pop.style.top = '0px'; pop.hidden = false;
+  const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+  const r = t.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.min(Math.max(16, r.left + r.width / 2 - pw / 2), W - pw - 16);
+  let top = r.bottom + 10; if (top + ph > H - 10) top = r.top - ph - 10;
+  pop.style.left = left + 'px'; pop.style.top = Math.max(10, top) + 'px';
+}
+function hidePop(now) {
+  clearTimeout(hideT);
+  const h = () => { pop.hidden = true; popFor = null; };
+  if (now) h(); else hideT = setTimeout(h, 220);
+}
+const POPS = '.post a.term, .post a.xref, .fn-ref';
+document.addEventListener('mouseover', e => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  if (e.target.closest('.pop')) { clearTimeout(hideT); return; }
+  const t = e.target.closest(POPS);
+  if (t && t !== popFor) showPop(t); else if (t) clearTimeout(hideT);
+});
+document.addEventListener('mouseout', e => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  if (e.target.closest(POPS + ', .pop')) hidePop(false);
+});
+addEventListener('scroll', () => { if (popFor && matchMedia('(hover: hover)').matches) hidePop(true); }, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
+
+
+boot();
+}
