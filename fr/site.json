@@ -2,7 +2,7 @@
   "titre": "Une brève histoire de l'atome",
   "auteur": "Bertrand Pelloux",
   "devise": "Ce jour-là, des atomes ont écrit l'histoire.",
-  "intro": "Cette série retrace l'extraordinaire histoire de l'énergie nucléaire à travers les femmes et les hommes qui l'ont façonnée. Un hommage aux scientifiques visionnaires, aux citoyens courageux, à toutes celles et ceux qui ont marqué l'histoire de l'atome.",
+  "intro": "Cette série retrace l'extraordinaire histoire de l'énergie nucléaire à travers les femmes et les hommes qui l'ont façonnée. Un modeste hommage aux scientifiques visionnaires, aux citoyens courageux, à toutes celles et ceux qui ont marqué l'histoire de l'atome.",
   "frise": {
     "titre": "L'aventure atomique en quelques dates",
     "_note": "Catalogue des événements. affiche : true = visible sur la frise, false = gardé dans le catalogue mais masqué. date : AAAA, AAAA-MM ou AAAA-MM-JJ ; court : étiquette sur la frise ; article : épisode lié (facultatif). Modifiable en ligne (mode édition > Frise).",
