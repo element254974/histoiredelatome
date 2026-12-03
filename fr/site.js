@@ -358,6 +358,12 @@ function renderArticle(ep) {
     main.querySelectorAll('details.notes').forEach(d => d.open = A2.notes_ouvertes !== false);
     // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
+    // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
+    { const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('👉') ? 1 : 2 }); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+      ns.forEach(n => { const parts = n.nodeValue.split('👉'); const f = document.createDocumentFragment();
+        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi"><svg class="fl fl-renvoi" viewBox="0 0 24 24" role="img" aria-label="voir"><rect width="24" height="24" rx="5.5"/><path d="M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5"/></svg>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
+          if (x) f.append(x); });
+        n.replaceWith(f); }); }
     // flèche façon emoji ➡️ : SVG en ligne, net à toutes les tailles
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { if (li.querySelector(':scope > .fl')) return;
       const t = document.createElement('template'); t.innerHTML = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5"/><path d="M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5"/></svg>'; li.prepend(t.content.firstChild); });
@@ -396,6 +402,7 @@ function goAnchor(id) {
   const t = document.getElementById(id); if (!t) return;
   if (t.tagName === 'DETAILS') { t.open = true; t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); }
   t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  placerRetour(id);
 }
 
 function setupTocSpy(toc, main) {
@@ -427,8 +434,9 @@ document.addEventListener('click', ev => {
     const touch = matchMedia('(hover: none)').matches;
     if (a.classList.contains('term') && touch && popFor !== a) { ev.preventDefault(); showPop(a); return; }
     const slug = a.getAttribute('href').slice(1), id = a.dataset.anchor;
+    const lien = a.classList.contains('term') ? a : a.closest('.pop') ? popFor : null;
     ev.preventDefault(); hidePop(true);
-    if (a.classList.contains('term') || a.closest('.pop')) memoriserLecture();
+    if (lien) memoriserLecture(lien, slug, id);
     if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
     return;
   }
@@ -445,24 +453,48 @@ document.addEventListener('click', ev => {
 });
 
 /* ------------------------------------------------------------ retour à la lecture */
-// quand on suit un encart, on garde l'endroit où l'on lisait et une pastille permet d'y revenir
-let retour = null;
+// quand on suit un encart, on garde l'endroit où l'on lisait : un bouton se place juste sous
+// l'encart, et une pastille flottante prend le relais dès que ce bouton sort de l'écran
+let retour = null, rlIO = null;
 const pastille = el('div', 'retour-lecture'); pastille.hidden = true; document.body.append(pastille);
-function memoriserLecture() {
+const RL_ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+function rlBouton(cls) {
+  const ep = EPS.find(e => e.slug === retour.slug);
+  const b = el('button', cls); b.type = 'button'; b.innerHTML = RL_ICONE;
+  const t = el('span', null); t.append(el('b', null, 'Revenir à ma lecture'), el('small', null, typo(ep.title))); b.append(t);
+  b.onclick = revenirLecture; return b;
+}
+function oublierLecture() {
+  retour = null; pastille.classList.remove('vu'); rlIO?.disconnect(); rlIO = null;
+  document.querySelectorAll('.rl-encart').forEach(e => e.remove());
+}
+// pas de bouton quand l'encart suit de près le mot (même article, moins de 3/4 d'écran d'écart)
+function encartProche(lien, slugCible, id) {
+  if (slugCible !== ROUTE() || !lien) return false;
+  const c = document.getElementById(id); if (!c) return false;
+  const r = lien.getBoundingClientRect(), e = c.getBoundingClientRect();
+  return e.top >= r.top - 40 && e.top - r.bottom < innerHeight * 0.75;
+}
+function memoriserLecture(lien, slugCible, id) {
   const slug = ROUTE(); if (!EPS.some(e => e.slug === slug)) return;
+  oublierLecture(); if (encartProche(lien, slugCible, id)) return;
   retour = { slug, y: scrollY };
-  const ep = EPS.find(e => e.slug === slug);
-  const b = el('button', 'rl-go'); b.type = 'button';
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
-  const t = el('span', null); t.append(el('b', null, 'Revenir à ma lecture'));
-  t.append(el('small', null, typo(ep.title))); b.append(t);
-  const x = el('button', 'rl-x', '×'); x.type = 'button'; x.title = x.ariaLabel = 'Fermer';
-  b.onclick = revenirLecture; x.onclick = () => { retour = null; pastille.classList.remove('vu'); };
-  pastille.replaceChildren(b, x); pastille.hidden = false;
-  requestAnimationFrame(() => pastille.classList.add('vu'));
+  const x = el('button', 'rl-x', '×'); x.type = 'button'; x.title = x.ariaLabel = 'Fermer'; x.onclick = oublierLecture;
+  pastille.replaceChildren(rlBouton('rl-go'), x); pastille.hidden = false;
+}
+// appelé une fois l'encart affiché : bouton sous l'encart + pastille si on s'en éloigne
+function placerRetour(id) {
+  if (!retour) return;
+  const cible = document.getElementById(id);
+  if (!cible || !cible.matches('.encart')) { pastille.classList.add('vu'); return; }
+  document.querySelectorAll('.rl-encart').forEach(e => e.remove());
+  const w = el('div', 'rl-encart'); w.append(rlBouton('rl-in')); cible.after(w);
+  rlIO?.disconnect();
+  rlIO = new IntersectionObserver(([e]) => pastille.classList.toggle('vu', !!retour && !e.isIntersecting));
+  rlIO.observe(w);
 }
 function revenirLecture() {
-  if (!retour) return; const { slug, y } = retour; retour = null; pastille.classList.remove('vu');
+  if (!retour) return; const { slug, y } = retour; oublierLecture();
   if (ROUTE() === slug) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   else { pendingY = y; location.hash = slug; }
 }

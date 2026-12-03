@@ -444,3 +444,30 @@ body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden]))
 @media (max-width:760px){.hero .intro{font-size:var(--texte-mobile)}}
 /* « Ce jour-là, des atomes ont écrit l'histoire. » à la taille des intertitres (choix de Bap, 3/12) */
 .hero .devise{font-size:var(--taille-intertitre);line-height:1.2}
+
+/* Bouton « Revenir à ma lecture » sous l'encart ; fond au choix : html[data-retour=sarcelle|moutarde|creme] */
+.rl-encart{margin:-1.2em 0 1.8em;display:flex;justify-content:center}
+.rl-in{display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:8px 18px 8px 14px;cursor:pointer;font-family:var(--police-titre);text-align:left;max-width:100%;
+  --rl-fond:var(--sarcelle);--rl-texte:#fff;--rl-doux:color-mix(in srgb,#fff 78%,var(--sarcelle));background:var(--rl-fond);color:var(--rl-texte);box-shadow:0 3px 10px rgb(0 0 0/.12)}
+.rl-in svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rl-in span{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.rl-in b{font-weight:500;font-size:.88rem}
+.rl-in small{font-size:.765rem;color:var(--rl-doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){.rl-in:hover b{text-decoration:underline}}
+.rl-in:focus-visible{outline:2px solid var(--moutarde);outline-offset:2px}
+.retour-lecture{--rl-fond:var(--sarcelle);--rl-texte:#fff;--rl-doux:color-mix(in srgb,#fff 78%,var(--sarcelle));background:var(--rl-fond);border-color:var(--rl-fond)}
+.retour-lecture .rl-go b,.retour-lecture .rl-go svg{color:var(--rl-texte);stroke:var(--rl-texte)}
+.retour-lecture .rl-go small,.retour-lecture .rl-x{color:var(--rl-doux)!important}
+:root[data-retour=moutarde] :is(.rl-in,.retour-lecture){--rl-fond:var(--moutarde);--rl-texte:#1f1c18;--rl-doux:color-mix(in srgb,#1f1c18 70%,var(--moutarde))}
+:root[data-retour=creme] :is(.rl-in,.retour-lecture){--rl-fond:var(--papier-2);--rl-texte:var(--sarcelle);--rl-doux:var(--encre-douce);border-color:var(--sarcelle)}
+
+/* flèche des renvois vers un autre article (remplace 👉), en sarcelle */
+.fl.fl-renvoi{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em}
+.renvoi{white-space:nowrap}
+.fl.fl-renvoi rect{fill:var(--sarcelle)}
+/* « Au prochain numéro » sur fond crème (choix de Bap, 3/12) */
+.next{background:var(--papier-2);color:var(--encre)}
+.next-label{color:var(--tomate)}
+.post .next a{color:var(--sarcelle)}
+.post .next-text{text-align:var(--alignement-texte)}
+.post .next-text .next-suite{text-align:left}
