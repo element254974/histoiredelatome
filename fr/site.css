@@ -501,7 +501,7 @@ body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden]))
 .about .encart-apropos{max-width:46rem;text-align:left}.about .encart-apropos .encart-body p{margin:0 0 .8em;text-align:var(--alignement-texte)}
 /* Pied de page centré avec l'emblème (choix de Bap 3/12, variante C) */
 footer{text-align:center;padding-block:34px 30px;line-height:1.6}
-footer .foot-emb{width:34px;height:34px;margin:0 auto 8px}
+footer .foot-emb{width:42px;height:42px;margin:0 auto 8px}
 footer .foot-emb svg{width:100%;height:100%;display:block}
 footer .foot-titre{font-weight:500;color:var(--encre);font-size:1rem}
 footer .copyright{margin-top:6px;opacity:.85}

@@ -131,7 +131,7 @@ function boot() {
         const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c);
         // pied centré (choix de Bap 3/12) : emblème, titre, ligne d'auteur, puis « © … · Mentions légales »
         const m = $('footer .mentions'); if (m) { c.append(' · ', ...m.childNodes); m.remove(); } }
-      if (!$('footer .foot-emb')) { const fe = el('div', 'foot-emb'); const sv = $('.brand svg'); if (sv) fe.append(sv.cloneNode(true));
+      if (!$('footer .foot-emb')) { const fe = el('div', 'foot-emb'); fe.innerHTML = '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31.5" fill="var(--sceau-rouge)"/><circle cx="32" cy="32" r="27" fill="var(--sceau-creme)"/><circle cx="17.60" cy="32.00" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="24.80" cy="44.47" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="24.80" cy="19.53" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="32.00" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="39.20" cy="44.47" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="39.20" cy="19.53" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="46.40" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/></svg>'; // noyau du favicon (Bap 3/12)
         $('#foot').before(fe, el('div', 'wrap foot-titre', typo(s.titre))); } document.title = typo(s.titre);
       window.typoFr?.($('header.bar')); window.typoFr?.($('footer'));
       route();
