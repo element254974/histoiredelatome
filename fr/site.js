@@ -126,6 +126,10 @@ function boot() {
       window.SITE_FRISE = s.accueil?.frise || 'papier';
       if (!window.RG?.cur?.frise) document.documentElement.dataset.frise = window.SITE_FRISE;
       $('#brand-name').textContent = typo(s.titre); $('#foot').textContent = typo(s.pied); $('#foot').dataset.texte = 'pied';
+      // nom de l'auteur cliquable vers son LinkedIn (Bap 3/12)
+      if (s.auteur && s.auteur_lien) { const f = $('#foot'), t = f.textContent, i = t.indexOf(s.auteur);
+        if (i >= 0) { const a = el('a', 'lien-auteur', t.slice(i, i + s.auteur.length)); a.href = s.auteur_lien; a.target = '_blank'; a.rel = 'noopener';
+          f.textContent = ''; f.append(t.slice(0, i), a, t.slice(i + s.auteur.length)); } }
       // copyright : de l'année de création à l'année en cours (calculée automatiquement)
       if (s.copyright) { const an = new Date().getFullYear(), d = s.copyright.debut || an;
         const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c);

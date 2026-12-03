@@ -636,16 +636,16 @@
   },
   "episodes_titre": "Les épisodes",
   "apropos_titre": "À propos",
-  "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage ludique au cœur de l’incroyable épopée de l’énergie nucléaire. Les récits s’appuient sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à ceux qui veulent comprendre la physique derrière l’histoire.",
+  "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage au cœur de l’incroyable épopée de l’énergie nucléaire. Chaque récit s’appuie sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à ceux qui veulent comprendre la physique derrière l’histoire. C’est toujours l’occasion d’y glisser quelques équations et formules.",
   "apropos_encart": {
-    "kicker": "Pour les Curie-eux",
-    "question": "Vous avez dit secret de fabrication ?",
+    "kicker": "Les coulisses de la série",
+    "question": "Anatomie d’un épisode",
     "paragraphes": [
-      "Lorsque je me suis lancé dans cette série en 2020, avant même d’écrire le premier article, je me suis fixé un défi : bâtir une structure commune à tous les articles, à la fois ludique et originale. En voici le secret (qui n’intéresse sans doute personne, mais que je suis heureux de partager).",
+      "Lorsque je me suis lancé dans cette série en 2020, avant même d’écrire le premier article, je me suis fixé un défi : bâtir une structure commune à tous les épisodes, à la fois ludique et originale. En voici le secret (qui n’intéresse sans doute personne, mais que je suis heureux de partager).",
       "D’abord, un titre légèrement humoristique, qui n’éclaire guère le sujet, voire pas du tout. Puis un sous-titre qui oriente le lecteur et attise sa curiosité, j’espère, sans trop en dévoiler.",
-      "Le premier paragraphe commence toujours par une date, trônant fièrement dans son enluminure. C’est le point de chute, la destination finale. Les premiers mots, eux, sont toujours les mêmes : « Ce jour-là ». En quelques lignes, ce paragraphe pose le décor et annonce où je souhaite vous emmener. Le récit mêle ensuite histoire, histoire des sciences et vulgarisation scientifique, dans des proportions variables selon le sujet (et selon l’humeur du moment).",
-      "Chaque article se referme enfin sur un épilogue, ponctué de la même phrase : « Ce jour-là, des atomes ont écrit l’histoire. » Car oui, les atomes font et défont ce que nous sommes.",
-      "L’idée n’est pas de révolutionner le domaine : sur chacun des sujets abordés, des spécialistes en parlent bien mieux que moi. Il s’agit simplement de vous faire découvrir l’histoire de l’énergie nucléaire à travers des articles ludiques et pédagogiques, mais toujours rigoureux, tant sur le plan historique que scientifique. Je m’appuie pour cela, autant que possible, sur des écrits et des documents d’époque. Enfin, vous l’aurez sans doute remarqué, l’humour fait partie intégrante de cette série."
+      "Le premier paragraphe commence toujours par une date, trônant fièrement dans son enluminure : c’est le point de chute, la destination finale. Les premiers mots, eux, ne changent jamais : « Ce jour-là ». En quelques lignes, le décor est posé. Le récit mêle ensuite histoire, histoire des sciences et vulgarisation, dans des proportions variables selon le sujet (et selon l’humeur du moment).",
+      "Chaque épisode se referme enfin sur un épilogue, ponctué de la même phrase : « Ce jour-là, des atomes ont écrit l’histoire. » Car oui, les atomes font et défont ce que nous sommes.",
+      "L’idée n’est pas de révolutionner le domaine : sur chacun de ces sujets, des spécialistes en parlent bien mieux que moi. Il s’agit simplement de raconter l’histoire de l’énergie nucléaire de façon accessible, mais toujours rigoureuse, sur le plan historique comme scientifique. Et vous l’aurez sans doute remarqué, l’humour fait partie intégrante de la série."
     ]
   },
   "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
@@ -728,5 +728,6 @@
   "copyright": {
     "debut": 2020,
     "titulaire": ""
-  }
+  },
+  "auteur_lien": "https://www.linkedin.com/in/bpelloux"
 }
