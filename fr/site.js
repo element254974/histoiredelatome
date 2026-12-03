@@ -113,10 +113,10 @@ function boot() {
     .catch(() => { view.textContent = 'Chargement impossible.'; });
 }
 // Site public : chaque épisode a sa propre adresse (/slug/), les ancres de l'accueil restent en #.
-const ROUTE = () => { const m = location.pathname.match(/^\/([a-z0-9-]+)\/?$/); return m ? m[1] : location.hash.slice(1); };
+const ROUTE = () => { const m = location.pathname.match(/^\/fr\/([a-z0-9-]+)\/?$/); return m ? m[1] : location.hash.slice(1); };
 function ALLER(cible) {
   const ep = EPS.find(e => e.slug === cible);
-  history.pushState(null, '', ep ? '/' + cible + '/' : '/' + (cible ? '#' + cible : ''));
+  history.pushState(null, '', ep ? '/fr/' + cible + '/' : '/fr/' + (cible ? '#' + cible : ''));
   route();
 }
 document.addEventListener('click', ev => {
@@ -125,12 +125,12 @@ document.addEventListener('click', ev => {
   ev.preventDefault(); ALLER(a.getAttribute('href').slice(1));
 });
 addEventListener('popstate', route);
-addEventListener('hashchange', () => { if (EPS.some(e => e.slug === location.hash.slice(1))) history.replaceState(null, '', '/' + location.hash.slice(1) + '/'); route(); });
+addEventListener('hashchange', () => { if (EPS.some(e => e.slug === location.hash.slice(1))) history.replaceState(null, '', '/fr/' + location.hash.slice(1) + '/'); route(); });
 // ancienne adresse /#slug : on passe à /slug/
-{ const h = location.hash.slice(1); if (location.pathname === '/' && /^[a-z0-9-]+$/.test(h)) window.__ancienne = h; }
+{ const h = location.hash.slice(1); if (/^\/(fr\/?)?$/.test(location.pathname) && /^[a-z0-9-]+$/.test(h)) window.__ancienne = h; }
 
 function route() {
-  if (window.__ancienne && EPS.some(e => e.slug === window.__ancienne)) { history.replaceState(null, '', '/' + window.__ancienne + '/'); } window.__ancienne = null;
+  if (window.__ancienne && EPS.some(e => e.slug === window.__ancienne)) { history.replaceState(null, '', '/fr/' + window.__ancienne + '/'); } window.__ancienne = null;
   cleanup.forEach(f => f()); cleanup = []; hidePop(true);
   const slug = ROUTE();
   const ep = EPS.find(e => e.slug === slug);

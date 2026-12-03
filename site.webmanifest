@@ -1,7 +1,7 @@
 {
  "name": "Une brève histoire de l'atome",
  "short_name": "Une brève histoire de l'atome",
- "start_url": "/",
+ "start_url": "/fr/",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#ffffff",
