@@ -178,7 +178,10 @@ function renderHome(anchor) {
   const g = el('div', 'hero-grid'); w.append(g);
   const txt = el('div');
   const T = (tag, cls, k) => { const n = el(tag, cls, typo(SITE[k] || '')); n.dataset.texte = k; return n; };
-  txt.append(T('h1', null, 'titre'), T('p', 'devise', 'devise'), T('p', 'intro', 'intro'));
+  // grand titre : « de l’atome » toujours sur une deuxième ligne (demande de Bap, 3/12)
+  const h1 = T('h1', null, 'titre'); const mt = h1.textContent.match(/^(.*\S)\s+(de\s+l[’']atome)$/i);
+  if (mt) h1.replaceChildren(mt[1], el('br'), mt[2]);
+  txt.append(h1, T('p', 'devise', 'devise'), T('p', 'intro', 'intro'));
   const emb = el('div', 'emblem'); window.fission?.(emb, cleanup);
   g.append(txt, emb);
   const cap = el('p', 'frise-cap', typo(FRISE.titre || '')); cap.dataset.texte = 'frise';

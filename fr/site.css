@@ -445,6 +445,8 @@ body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden]))
 @media (max-width:760px){.hero .intro{font-size:var(--texte-mobile)}}
 /* « Ce jour-là, des atomes ont écrit l'histoire. » à la taille des intertitres (choix de Bap, 3/12) */
 .hero .devise{font-size:var(--taille-intertitre);line-height:1.2}
+/* sur téléphone, la devise tient sur une ligne, sous le titre (choix B de Bap, 3/12) */
+@media (max-width:600px){.hero .devise{font-size:1.06rem}}
 
 /* Bouton « Revenir à ma lecture » sous l'encart ; fond au choix : html[data-retour=sarcelle|moutarde|creme] */
 .rl-encart{margin:-1.2em 0 1.8em;display:flex;justify-content:center}
