@@ -462,12 +462,20 @@ body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden]))
 :root[data-retour=creme] :is(.rl-in,.retour-lecture){--rl-fond:var(--papier-2);--rl-texte:var(--sarcelle);--rl-doux:var(--encre-douce);border-color:var(--sarcelle)}
 
 /* flèche des renvois vers un autre article (remplace 👉), en sarcelle */
-.fl.fl-renvoi{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em}
 .renvoi{white-space:nowrap}
-.fl.fl-renvoi rect{fill:var(--sarcelle)}
 /* « Au prochain numéro » sur fond crème (choix de Bap, 3/12) */
 .next{background:var(--papier-2);color:var(--encre)}
 .next-label{color:var(--tomate)}
 .post .next a{color:var(--sarcelle)}
 .post .next-text{text-align:var(--alignement-texte)}
 .post .next-text .next-suite{text-align:left}
+
+/* neutrons lent et rapide sur la ligne entre le bandeau et la page (choix de Bap, 3/12) */
+.ligne-neutrons{position:relative;height:0;z-index:3;pointer-events:none}
+.ligne-neutrons svg{position:absolute;left:0;top:-12px;width:100%;height:24px;overflow:visible}
+.ln-n circle{fill:var(--sceau-creme);stroke:var(--sceau-rouge);stroke-width:2.4}
+.ln-trait{stroke:var(--sceau-rouge);stroke-width:2.4;stroke-linecap:round}
+.ln-sillage{stroke:var(--sceau-rouge);stroke-width:3;stroke-linecap:round}
+.ln-etiq{font:500 13px var(--police-titre);fill:var(--encre-douce);letter-spacing:.02em}
+.fl-renvoi{display:inline-block;position:relative;width:.95em;height:.95em;border-radius:.23em;background:var(--sarcelle);vertical-align:-.12em;margin-left:.3em}
+.fl-renvoi::after{content:"";position:absolute;inset:0;background:var(--papier-article);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}

@@ -179,7 +179,7 @@ function renderHome(anchor) {
   // la frise se place dans le bandeau ou dans sa propre bande (Réglages > Couleurs > Frise)
   const zone = el('section', 'frise-zone'); const wz = el('div', 'wrap'); zone.append(wz);
   friseZone = { hero: w, zone, wz, els: [cap, fr, det] };
-  view.append(hero, zone); placeFrise();
+  view.append(hero, ...(NL.actif ? [ligneNeutrons()] : []), zone); placeFrise();
 
   const sec = el('section', 'episodes'); sec.id = 'episodes';
   const w2 = el('div', 'wrap'); sec.append(w2);
@@ -359,9 +359,10 @@ function renderArticle(ep) {
     // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
     // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
+    main.querySelectorAll('.renvoi').forEach(n => n.replaceWith('👉'));   // versions retouchées en ligne enregistrées avec la flèche
     { const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('👉') ? 1 : 2 }); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
       ns.forEach(n => { const parts = n.nodeValue.split('👉'); const f = document.createDocumentFragment();
-        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi"><svg class="fl fl-renvoi" viewBox="0 0 24 24" role="img" aria-label="voir"><rect width="24" height="24" rx="5.5"/><path d="M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5"/></svg>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
+        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi"><span class="fl-renvoi" role="img" aria-label="voir" style="display:inline-block;width:.95em;height:.95em;border-radius:.23em;background:#1f6461;background:var(--sarcelle,#1f6461);vertical-align:-.12em;margin-left:.3em;position:relative"></span>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
           if (x) f.append(x); });
         n.replaceWith(f); }); }
     // flèche façon emoji ➡️ : SVG en ligne, net à toutes les tailles
@@ -451,6 +452,46 @@ document.addEventListener('click', ev => {
   if (ev.target.closest('#lb')) { $('#lb').close(); return; }
   if (!ev.target.closest('.pop')) hidePop(true);
 });
+
+/* ------------------------------------------------------------ neutrons lent et rapide */
+// sur la ligne entre le bandeau et la page, un neutron thermique (0,025 eV) et un neutron
+// rapide (1 MeV) glissent de gauche à droite. Vitesse ∝ √E : le rapide va √(1 MeV / 0,025 eV)
+// ≈ 6 325 fois plus vite que le lent. Rapport respecté : le lent met NL.lent secondes à
+// traverser, le rapide NL.lent / 6 325 (une fraction de seconde : un éclair).
+const NL = { actif: false, lent: 60, rapport: Math.sqrt(1e6 / 0.025), pause: 10 };
+function ligneNeutrons() {
+  const box = el('div', 'ligne-neutrons'); box.setAttribute('aria-hidden', 'true');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); box.append(svg);
+  const neutron = cls => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ln-n ' + cls);
+    g.innerHTML = '<line class="ln-trait" x1="-12" y1="-3" x2="-26" y2="-3"/><line class="ln-trait" x1="-12" y1="3" x2="-26" y2="3"/><circle r="7"/>'; svg.append(g); return g; };
+  const lent = neutron('ln-lent'), rapide = neutron('ln-rapide');
+  const etiquette = txt => { const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'ln-etiq'); t.setAttribute('y', 40); t.setAttribute('text-anchor', 'middle'); t.textContent = txt; svg.append(t); return t; };
+  const eLent = etiquette('neutron lent'), eRapide = etiquette('neutron rapide'); eRapide.style.opacity = 0;
+  const sillage = document.createElementNS(NS, 'line'); sillage.setAttribute('class', 'ln-sillage'); sillage.setAttribute('y1', 12); sillage.setAttribute('y2', 12); sillage.style.opacity = 0; svg.prepend(sillage);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { lent.setAttribute('transform', 'translate(80 12)'); eLent.setAttribute('x', 72); rapide.style.display = 'none'; return box; }
+  const t0 = performance.now(); let raf, vuCycle = -1;
+  const tick = now => {
+    const W = box.clientWidth + 60, t = (now - t0) / 1000;
+    // lent : traverse en NL.lent s, en boucle
+    const xl = -30 + (t % NL.lent) / NL.lent * W;
+    lent.setAttribute('transform', `translate(${xl.toFixed(1)} 12)`); eLent.setAttribute('x', Math.max(46, xl - 8).toFixed(1));
+    // rapide : une traversée de NL.lent / rapport s, toutes les NL.pause s
+    // le passage dure moins d'une image (≈ 10 ms) : si aucune image ne tombe dedans, on le dessine à son arrivée
+    const dr = NL.lent / NL.rapport, cycle = Math.floor(t / NL.pause); let k = (t % NL.pause) / dr;
+    if (k > 1 && cycle !== vuCycle && t % NL.pause < 0.25) k = 1;
+    // même neutron que le lent ; il s'arrête au bord droit le temps qu'on le voie, puis s'efface
+    const xf = -30 + Math.min(k, 1) * (box.clientWidth - 10), apres = Math.max(0, (k - 1) * dr);
+    if (k <= 1) vuCycle = cycle;
+    const vis = k <= 1 ? 1 : Math.max(0, Math.min(1, 2.2 - apres));
+    rapide.style.opacity = vis; rapide.setAttribute('transform', `translate(${xf.toFixed(1)} 12)`);
+    sillage.setAttribute('x1', Math.max(-30, xf - 320)); sillage.setAttribute('x2', xf - 30);
+    sillage.style.opacity = k <= 1 ? .7 : Math.max(0, .7 - apres * 1.2);
+    eRapide.setAttribute('x', Math.min(box.clientWidth - 50, Math.max(56, xf - 8)).toFixed(1)); eRapide.style.opacity = vis;
+    raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick); cleanup.push(() => cancelAnimationFrame(raf));
+  return box;
+}
 
 /* ------------------------------------------------------------ retour à la lecture */
 // quand on suit un encart, on garde l'endroit où l'on lisait : un bouton se place juste sous
