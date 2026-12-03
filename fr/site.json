@@ -712,7 +712,7 @@
   "hors_series_titre": "Les hors-séries",
   "accueil": {
     "_note": "ordre : \"decroissant\" (dernier épisode en premier) ou \"croissant\". bandeau : vert, journal, affiche, atomique ou bichrome.",
-    "ordre": "decroissant",
+    "ordre": "croissant",
     "bandeau": "vert",
     "frise": "papier"
   },
