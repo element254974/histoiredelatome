@@ -498,3 +498,11 @@ body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden]))
 .post .next a.next-link:hover::after{transform:translateX(3px)}
 /* suite pas encore publiée : bouton grisé, non cliquable */
 .post .next .next-suite:not(:has(a)){display:table;font:500 .95rem/1.2 var(--police-titre);padding:.7em 1.2em;border-radius:1.3em;color:var(--encre-douce);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--encre-douce) 45%,transparent);opacity:.8}
+.about .encart-apropos{max-width:46rem;text-align:left}.about .encart-apropos .encart-body p{margin:0 0 .8em;text-align:var(--alignement-texte)}
+/* Pied de page centré avec l'emblème (choix de Bap 3/12, variante C) */
+footer{text-align:center;padding-block:34px 30px;line-height:1.6}
+footer .foot-emb{width:34px;height:34px;margin:0 auto 8px}
+footer .foot-emb svg{width:100%;height:100%;display:block}
+footer .foot-titre{font-weight:500;color:var(--encre);font-size:1rem}
+footer .copyright{margin-top:6px;opacity:.85}
+footer .copyright a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}

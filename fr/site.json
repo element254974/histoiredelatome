@@ -637,7 +637,19 @@
   "episodes_titre": "Les épisodes",
   "apropos_titre": "À propos",
   "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage ludique au cœur de l’incroyable épopée de l’énergie nucléaire. Les récits s’appuient sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à ceux qui veulent comprendre la physique derrière l’histoire.",
-  "pied": "Une brève histoire de l'atome · Écrit, illustré et mis en page par Bertrand Pelloux",
+  "apropos_encart": {
+    "kicker": "Pour les Curie-eux",
+    "question": "Vous avez dit secret de fabrication ?",
+    "paragraphes": [
+      "Avant même d’écrire le premier article, ce qui m’a motivé, c’est de bâtir pour cette série une structure originale. En voici le secret (si un jour quelqu’un ouvre cet encart…).",
+      "D’abord, un titre avec un trait d’humour, qui n’éclaire pas vraiment le sujet. Puis un sous-titre qui oriente le lecteur, sans trop en dévoiler non plus : il ne faudrait pas exagérer.",
+      "Ensuite, une date. Chaque article commence par une date : c’est le point de chute, là où l’on va. Le premier paragraphe s’ouvre toujours sur « Ce jour-là » et résume en quelques lignes l’endroit où je vous emmène.",
+      "Après ce paragraphe commence l’histoire : tous les chemins sinueux qui mènent à ce jour-là. Et chaque article se referme sur la même phrase : « Ce jour-là, des atomes ont écrit l’histoire. »",
+      "L’idée est de faire découvrir l’histoire de l’énergie nucléaire à travers des textes ludiques, pédagogiques et rigoureux, tant sur le plan technique qu’historique. Je m’appuie pour cela, autant que possible, sur des écrits et des documents d’époque.",
+      "Enfin, comme vous l’avez sans doute remarqué, les traits d’humour font partie intégrante de cette série."
+    ]
+  },
+  "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
   "libelles": {
     "lecture": "min de lecture",
     "sommaire": "Sommaire",

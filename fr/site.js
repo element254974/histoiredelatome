@@ -128,7 +128,11 @@ function boot() {
       $('#brand-name').textContent = typo(s.titre); $('#foot').textContent = typo(s.pied); $('#foot').dataset.texte = 'pied';
       // copyright : de l'année de création à l'année en cours (calculée automatiquement)
       if (s.copyright) { const an = new Date().getFullYear(), d = s.copyright.debut || an;
-        const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c); } document.title = typo(s.titre);
+        const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c);
+        // pied centré (choix de Bap 3/12) : emblème, titre, ligne d'auteur, puis « © … · Mentions légales »
+        const m = $('footer .mentions'); if (m) { c.append(' · ', ...m.childNodes); m.remove(); } }
+      if (!$('footer .foot-emb')) { const fe = el('div', 'foot-emb'); const sv = $('.brand svg'); if (sv) fe.append(sv.cloneNode(true));
+        $('#foot').before(fe, el('div', 'wrap foot-titre', typo(s.titre))); } document.title = typo(s.titre);
       window.typoFr?.($('header.bar')); window.typoFr?.($('footer'));
       route();
     })
@@ -206,6 +210,13 @@ function renderHome(anchor) {
   const ab = el('section', 'about'); ab.id = 'a-propos';
   const w3 = el('div', 'wrap'); ab.append(w3);
   w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
+  const ae = SITE.apropos_encart;
+  if (ae && ae.paragraphes && ae.paragraphes.length) {
+    const d = el('details', 'encart encart-apropos'); d.id = 'encart-secret';
+    const s = el('summary'); s.append(el('span', 'kicker', ae.kicker || ''), el('span', 'q', typo(ae.question || '')));
+    const b = el('div', 'encart-body'); ae.paragraphes.forEach(t => b.append(el('p', null, typo(t))));
+    d.append(s, b); w3.append(d);
+  }
   view.append(ab);
 
   drawFrise(fr, det, cap);
