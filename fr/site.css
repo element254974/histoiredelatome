@@ -441,7 +441,7 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .retour-lecture button:focus-visible{outline:2px solid var(--moutarde);outline-offset:2px;border-radius:999px}
 body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden])) .retour-lecture{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 52px)}
 /* « Cette série retrace… » à la taille du texte des articles (choix de Bap, 3/12) */
-.hero .intro{font-size:var(--texte);max-width:36rem}
+.hero .intro{font-size:var(--texte);max-width:36rem;text-wrap:balance} /* lignes de longueur égale (Bap, 3/12) */
 @media (max-width:760px){.hero .intro{font-size:var(--texte-mobile)}}
 /* « Ce jour-là, des atomes ont écrit l'histoire. » à la taille des intertitres (choix de Bap, 3/12) */
 .hero .devise{font-size:var(--taille-intertitre);line-height:1.2}
