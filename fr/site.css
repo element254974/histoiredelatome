@@ -23,6 +23,15 @@ img{max-width:100%;height:auto;display:block}
 .bar nav{margin-left:auto;display:flex;gap:18px;font:500 .95rem var(--police-titre)}
 .bar nav a{text-decoration:none;color:var(--encre-douce)}
 .bar nav a:hover{color:var(--sarcelle)}
+/* bouton mode clair / sombre : un demi-disque, comme une lune de calendrier */
+.theme-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 -6px 0 0;padding:0;border:0;border-radius:50%;background:none;color:var(--encre-douce);cursor:pointer;transition:color .2s,transform .4s}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn circle{fill:none;stroke:currentColor;stroke-width:1.6}
+.theme-btn path{fill:currentColor}
+.theme-btn:hover{color:var(--sarcelle)}
+.theme-btn:focus-visible{outline:2px solid var(--sarcelle);outline-offset:2px}
+:root.mode-sombre .theme-btn svg{transform:rotate(180deg)}
+.theme-btn svg{transition:transform .4s}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--moutarde)}
 
 /* accueil : bandeau */
@@ -329,6 +338,7 @@ dialog.lb p{color:#eee;font:400 .9rem var(--police-titre);text-align:center;marg
   .hero h1,.hero p{position:relative;z-index:1}
   .about .wrap{grid-template-columns:minmax(0,1fr)}
   .bar nav{display:none}
+  .theme-btn{margin-left:auto}
   .post{font-size:var(--texte-mobile)}
   .post-head .meta{font-size:.8rem}
   .post h2 .h-icon{margin-right:.35em}
@@ -391,8 +401,41 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .keff .frac .den{padding:.12em .35em 0;border-top:1.5px solid currentColor}
 /* tailles d'image choisies dans le mode Modifier */
 .post>figure[data-taille]{position:relative;z-index:2}
-.post>figure[data-taille=large]{width:var(--img-large-w,100%);max-width:none;margin-left:var(--img-large-ml,0)}
+.post>figure[data-taille=large]{width:100%;max-width:100%;margin-left:0}
 .post>figure[data-taille=pleine]{width:var(--img-pleine-w,100vw);max-width:none;margin-left:var(--img-pleine-ml,0)}
 .post>figure[data-taille] img{width:100%;height:auto;max-height:none}
 .post>figure[data-taille=pleine] img{border-radius:0}
 .post>figure[data-taille] figcaption{max-width:min(40rem,calc(100% - 32px))}
+
+/* ---- Échelle simplifiée (3/12/2026, validée par Bap) : 7 tailles, 2 polices, citations en gris doux ---- */
+.sources summary,.sources summary .devise{font-size:1.41rem}
+.hero .intro,.about p,.card p{font-size:1.06rem}
+.bar nav,.post-head .meta,.card .date,.fe-nom,.fd-aide,footer,.pager small,.toc,.fd-card{font-size:.88rem}
+.toc li.sous a{font-size:1em}
+.post figcaption .credit{font-size:1em}
+.fe-date,.encart .kicker,.formule-encart .kick,.next-label,.lecture-titre,footer .copyright,.fd-card .fd-date{font-size:.765rem}
+.pager b{font-size:1.19rem}
+.post blockquote{color:var(--encre-douce)}
+.post .ecouter{font-family:var(--police-titre)}
+.post .fn-ref{font-size:.765rem}
+.toc-mobile{font-size:.88rem}
+.bar .brand{font-size:1.06rem}
+.post .lede strong:first-child{font-size:1.06rem}
+.hero .devise{font-size:1.41rem}
+.toc-mobile li.sous a{font-size:1em}
+.post .ecouter{font-size:.88rem}
+.fd-card b{font-size:1.06rem}
+
+/* Pastille « Revenir à ma lecture » */
+.retour-lecture{position:fixed;z-index:31;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(-50%,14px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;display:flex;align-items:stretch;max-width:calc(100vw - 32px);background:var(--papier-article);border:1px solid var(--filet);border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0/.16);font-family:var(--police-titre)}
+.retour-lecture.vu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.retour-lecture button{border:0;background:none;color:var(--encre);cursor:pointer;font:inherit}
+.rl-go{display:flex;align-items:center;gap:10px;padding:8px 6px 8px 16px;text-align:left;min-width:0}
+.rl-go svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--sarcelle);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rl-go span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.rl-go b{font-weight:500;font-size:.88rem;color:var(--sarcelle)}
+.rl-go small{font-size:.765rem;color:var(--encre-douce);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl-x{padding:0 14px 0 8px;font-size:1.2rem!important;color:var(--encre-douce)!important}
+@media(hover:hover){.rl-go:hover b{text-decoration:underline}.rl-x:hover{color:var(--encre)!important}}
+.retour-lecture button:focus-visible{outline:2px solid var(--moutarde);outline-offset:2px;border-radius:999px}
+body:has(.ed-fab:not([hidden])) .retour-lecture,body:has(.rg-open:not([hidden])) .retour-lecture{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 52px)}

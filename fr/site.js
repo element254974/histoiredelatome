@@ -5,8 +5,30 @@
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const view = $('#view');
-let SITE = {}, EPS = [], pendingAnchor = null, cleanup = [];
+let SITE = {}, EPS = [], pendingAnchor = null, pendingY = null, cleanup = [];
 const typo = s => s.replace(/'/g, '’');
+
+/* Bouton mode clair / sombre (en-tête) : suit l'appareil par défaut ; le choix du lecteur est retenu.
+   Attribut propre (data-mode) + color-scheme en style : la page hôte peut gérer data-theme de son côté. */
+(() => {
+  const b = $('#theme-btn'); if (!b) return;
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  const sombre = () => {
+    if (root.dataset.mode) return root.dataset.mode === 'dark';
+    const cs = getComputedStyle(root).colorScheme.trim();
+    return cs === 'dark' ? true : cs === 'light' ? false : mq.matches;
+  };
+  const maj = () => { const d = sombre(); root.classList.toggle('mode-sombre', d); b.setAttribute('aria-label', d ? 'Passer en mode clair' : 'Passer en mode sombre'); };
+  b.onclick = () => {
+    const t = sombre() ? 'light' : 'dark';
+    root.dataset.mode = t; root.style.setProperty('color-scheme', t, 'important');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    maj();
+  };
+  mq.addEventListener?.('change', maj);
+  new MutationObserver(maj).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  maj();
+})();
 
 
 /* Textes modifiés en ligne (mode édition) : stockés dans la base, collection « articles ».
@@ -245,12 +267,32 @@ function drawFrise(box, det, cap) {
     det.append(c, aide); window.typoFr?.(c);
     if (fix && !matchMedia('(hover: hover)').matches) btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   }
+  // espacement : « mixte » (par défaut, choix de Bap 3/12 : moitié rang, moitié temps), « reguliere » ou « temps » (à l'échelle)
+  const echelle = new URLSearchParams(location.search).get('frise') || FRISE.echelle || 'mixte';
+  const tps = e => { const [y, m, j] = e.date.split('-').map(Number); return y + ((m || 1) - 1) / 12 + ((j || 1) - 1) / 365; };
   const layout = () => {
     const W = box.clientWidth, n = evs.length, pad = 56;
-    const step = Math.max(n > 1 ? (W - 2 * pad) / (n - 1) : 0, 54);
-    track.style.width = (n > 1 ? pad * 2 + step * (n - 1) : W) + 'px';
+    let xs;
+    if (echelle === 'reguliere' || n < 2) {
+      const step = Math.max(n > 1 ? (W - 2 * pad) / (n - 1) : 0, 54);
+      xs = evs.map((e, i) => n > 1 ? pad + i * step : W / 2);
+    } else {
+      const a = echelle === 'temps' ? 0 : 0.5, t0 = tps(evs[0]), t1 = tps(evs[n - 1]) || t0 + 1, ecart = echelle === 'temps' ? 8 : 54;
+      // on resserre la largeur de base tant que les écarts minimum font déborder la frise
+      let L = W - 2 * pad;
+      for (let k = 0; k < 12; k++) {
+        xs = evs.map((e, i) => pad + (a * i / (n - 1) + (1 - a) * (tps(e) - t0) / (t1 - t0)) * L);
+        for (let i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + ecart);
+        const trop = xs[n - 1] - (W - pad); if (trop <= 0.5 || L < ecart * (n - 1)) break;
+        L -= trop;
+      }
+    }
+    track.style.width = Math.max(W, xs[n - 1] + pad) + 'px';
     requestAnimationFrame(() => box.classList.toggle('defile', box.scrollWidth > box.clientWidth + 2));
-    btns.forEach((b, i) => { b.style.left = (n > 1 ? pad + i * step : W / 2) + 'px'; b.style.setProperty('--lmax', Math.min(240, step * 2 - 14) + 'px'); });
+    btns.forEach((b, i) => {
+      const g = Math.min(i ? xs[i] - xs[i - 1] : 1e9, i < n - 1 ? xs[i + 1] - xs[i] : 1e9);
+      b.style.left = xs[i] + 'px'; b.style.setProperty('--lmax', Math.max(40, Math.min(240, g * 2 - 14)) + 'px');
+    });
   };
   layout(); const ro = new ResizeObserver(layout); ro.observe(box); cleanup.push(() => ro.disconnect());
   // l'encart du premier événement est affiché d'emblée ; un clic (ou un toucher) sur un autre le remplace
@@ -345,7 +387,8 @@ function renderArticle(ep) {
     appliquerTailles(); requestAnimationFrame(geometrieImages);
     setupTocSpy(toc, main); requestAnimationFrame(centrerToc);
     setupProgress(main);
-    if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; requestAnimationFrame(() => goAnchor(a)); } else scrollTo(0, 0);
+    if (pendingY !== null) { const y = pendingY; pendingY = null; requestAnimationFrame(() => scrollTo(0, y)); }
+    else if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; requestAnimationFrame(() => goAnchor(a)); } else scrollTo(0, 0);
   });
 }
 
@@ -385,6 +428,7 @@ document.addEventListener('click', ev => {
     if (a.classList.contains('term') && touch && popFor !== a) { ev.preventDefault(); showPop(a); return; }
     const slug = a.getAttribute('href').slice(1), id = a.dataset.anchor;
     ev.preventDefault(); hidePop(true);
+    if (a.classList.contains('term') || a.closest('.pop')) memoriserLecture();
     if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
     return;
   }
@@ -399,6 +443,29 @@ document.addEventListener('click', ev => {
   if (ev.target.closest('#lb')) { $('#lb').close(); return; }
   if (!ev.target.closest('.pop')) hidePop(true);
 });
+
+/* ------------------------------------------------------------ retour à la lecture */
+// quand on suit un encart, on garde l'endroit où l'on lisait et une pastille permet d'y revenir
+let retour = null;
+const pastille = el('div', 'retour-lecture'); pastille.hidden = true; document.body.append(pastille);
+function memoriserLecture() {
+  const slug = ROUTE(); if (!EPS.some(e => e.slug === slug)) return;
+  retour = { slug, y: scrollY };
+  const ep = EPS.find(e => e.slug === slug);
+  const b = el('button', 'rl-go'); b.type = 'button';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+  const t = el('span', null); t.append(el('b', null, 'Revenir à ma lecture'));
+  t.append(el('small', null, typo(ep.title))); b.append(t);
+  const x = el('button', 'rl-x', '×'); x.type = 'button'; x.title = x.ariaLabel = 'Fermer';
+  b.onclick = revenirLecture; x.onclick = () => { retour = null; pastille.classList.remove('vu'); };
+  pastille.replaceChildren(b, x); pastille.hidden = false;
+  requestAnimationFrame(() => pastille.classList.add('vu'));
+}
+function revenirLecture() {
+  if (!retour) return; const { slug, y } = retour; retour = null; pastille.classList.remove('vu');
+  if (ROUTE() === slug) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  else { pendingY = y; location.hash = slug; }
+}
 
 /* ------------------------------------------------------------ bulles au survol */
 const pop = el('div', 'pop'); pop.hidden = true; document.body.append(pop);

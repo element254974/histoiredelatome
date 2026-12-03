@@ -18,7 +18,7 @@
   --sarcelle-pale: light-dark(#dfeae5, #1b3532);   /* fond des encarts */
   --moutarde:      light-dark(#e0a330, #e6b350);   /* accent */
   --couleur-episode: light-dark(#c9492e, #e46f52);  /* « Épisode N » en tête d'article */
-  --couleur-losange: light-dark(#2f6fb5, #6aa6e6);  /* losange des sous-titres */
+  --couleur-losange: var(--moutarde);  /* losange des sous-titres : moutarde (choix de Bap 3/12, ancien bleu #2f6fb5) */
   --couleur-fleche: light-dark(#e0a330, #e6b350);  /* pastille ➡ des sources (façon emoji) */
   --papier-ancien: #efe3c4;   /* feuille jaunie de l'éphéméride ancienne */
   --couleur-ephemeride: light-dark(#c9492e, #c9492e);  /* bandeau du mois sur l'éphéméride */
@@ -44,29 +44,31 @@
   --police-note:          var(--police-titre);
   --graisse-titre: 500;        /* épaisseur des titres : 400 fin, 500 moyen, 600 gras */
 
-  /* Tailles du texte (1rem = 16 px ; em = relatif au texte courant) */
+  /* Tailles du texte : échelle simplifiée à 7 niveaux (3/12/2026) —
+     72 titre · 30 intertitre · 24 sous-titre · 20 texte · 18 texte secondaire · 15 interface · 13 petit
+     (1rem = 17 px) */
   --texte: 1.1875rem;          /* corps des articles (19 px) */
   --texte-mobile: 1.08rem;     /* corps des articles sur téléphone */
-  --taille-titre-site: clamp(2.6rem, 6.4vw, 5.2rem);   /* titre de l'accueil */
-  --taille-rubrique: 1rem;                             /* « Les épisodes », « Hors-séries », « À propos » */
-  --taille-titre-vignette: 1.5rem;                     /* titres des vignettes */
-  --taille-titre-article: clamp(2.4rem, 6vw, 4.4rem);  /* titre d'un article */
-  --taille-sous-titre: clamp(1.25rem, 2.4vw, 1.6rem);
+  --taille-titre-site: clamp(2.6rem, 6vw, 4.25rem);   /* titre de l'accueil */
+  --taille-rubrique: 1.06rem;                             /* « Les épisodes », « Hors-séries », « À propos » */
+  --taille-titre-vignette: 1.41rem;                     /* titres des vignettes */
+  --taille-titre-article: clamp(2.4rem, 6vw, 4.25rem);  /* titre d'un article */
+  --taille-sous-titre: clamp(1.2rem, 2.4vw, 1.41rem);
   --graisse-sous-titre: 600;   /* sous-titre de l'article : 400 normal, 600 gras */
   --style-sous-titre: normal;  /* normal ou italic */
   --largeur-ephemeride: 84px; /* feuille d'éphéméride « Ce jour-là » */
   --taille-tampon: 1.3rem;     /* date « Ce jour-là » en tampon */
   --taille-chapo: 1em;         /* premier paragraphe (même taille que le texte) */
-  --taille-intertitre: 1.75rem;
-  --taille-sous-intertitre: 1.3rem;  /* sous-titres (losange bleu dans Word) */
+  --taille-intertitre: 1.765rem;
+  --taille-sous-intertitre: 1.41rem;  /* sous-titres (losange bleu dans Word) */
   --taille-citation: 1em;
-  --taille-encart: .92em;      /* texte des encarts « Pour les Curie-eux » */
-  --taille-titre-encart: 1.15rem;
+  --taille-encart: .89em;      /* texte des encarts « Pour les Curie-eux » */
+  --taille-titre-encart: 1.19rem;
   --taille-titre-depliable: 1.25rem;  /* titres des sections dépliables (brevets) */
-  --taille-legende: .82rem;    /* légendes des images */
+  --taille-legende: .765rem;   /* légendes des images */
   --taille-note-marge: .9rem;  /* notes dans la marge */
   --taille-sources: 1em;       /* sources et notes de fin d'article */
-  --taille-signature: 1.35rem; /* « Ce jour-là, des atomes ont écrit l'histoire. » */
+  --taille-signature: 1.41rem; /* « Ce jour-là, des atomes ont écrit l'histoire. » */
   --interligne: 1.62;
   --largeur-texte: 40rem;      /* largeur de la colonne de lecture */
   --largeur-site: 76rem;
@@ -77,3 +79,6 @@
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark]  { color-scheme: dark; }
+/* choix du lecteur (bouton de l'en-tête) : prioritaire sur tout le reste */
+:root[data-mode=light] { color-scheme: light !important; }
+:root[data-mode=dark]  { color-scheme: dark !important; }

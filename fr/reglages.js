@@ -78,8 +78,8 @@ function apply(vars) {
   if (vars.rubrique) document.documentElement.dataset.rubrique = vars.rubrique; else delete document.documentElement.dataset.rubrique;
   // les couleurs choisies s'appliquent au mode clair ; le mode sombre garde celles de theme.css
   style.textContent = `:root{${all.join(';')}}
-@media (prefers-color-scheme: light){:root:not([data-theme=dark]){${light.join(';')}}}
-:root[data-theme=light]{${light.join(';')}}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]):not([data-mode=dark]){${light.join(';')}}}
+:root[data-theme=light]:not([data-mode=dark]),:root[data-mode=light]{${light.join(';')}}
 ${window.RG_STYLES ? window.RG_STYLES.css(vars.styles || {}) : ''}`;
 }
 async function saveTheme() {
