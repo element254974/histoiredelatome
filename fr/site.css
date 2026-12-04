@@ -534,8 +534,10 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 :root[data-date=ancienne] .epa-jour{order:3;flex-basis:100%;border-top:1px solid #b9a77c;margin-top:6px;padding-top:4px;font:600 2.35rem/1 var(--police-titre)}
 :root[data-date=ancienne] .epa-sem{order:4;flex-basis:100%;margin-top:3px;font:400 .78rem var(--police-titre)}
 /* encarts « Pour les Curie-eux » tout en Jost, comme « Au prochain numéro » (Bap 4/12) */
-.post .encart .encart-body,.post .encart .encart-body p,.post .encart .encart-body li{font-family:var(--police-titre);font-size:.95rem;line-height:1.55}
+.post .encart .encart-body,.post .encart .encart-body p,.post .encart .encart-body li{font-family:var(--police-titre);font-size:1rem;line-height:1.55}
 /* encarts « Les coulisses de la série » (À propos) en Jost aussi (Bap 4/12) */
-.about .encart-apropos .encart-body,.about .encart-apropos .encart-body p{font-family:var(--police-titre);font-size:.95rem;line-height:1.55}
+.about .encart-apropos .encart-body,.about .encart-apropos .encart-body p{font-family:var(--police-titre);font-size:1rem;line-height:1.55}
 /* « L’ouvrage à lire absolument » : même police et taille que les encarts Curie-eux (Bap 4/12) */
-.post .sources p.lecture{font-family:var(--police-titre);font-size:.95rem;line-height:1.55;text-align:var(--alignement-texte)}
+.post .sources p.lecture{font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte)}
+/* texte courant des encarts, « Au prochain numéro » et « L’ouvrage à lire » : 1rem, taille du texte de l’article (Bap 4/12, variante B) */
+.post .next .next-text{font-size:1rem}
