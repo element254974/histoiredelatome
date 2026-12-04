@@ -143,6 +143,7 @@ img{max-width:100%;height:auto;display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:clamp(20px,3vw,36px)}
 .card{text-decoration:none;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:12px;align-content:start}
 .card .sep{display:var(--separateur-vignettes);position:relative;height:9px;margin-top:6px;background:linear-gradient(var(--filet),var(--filet)) center/100% 1px no-repeat}
+.card.derniere-rangee .sep{display:none}
 .card .sep::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--moutarde);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--fond)}
 .card .tete{display:flex;flex-direction:column;gap:6px;align-self:start}
 .card .ph{aspect-ratio:3/2;overflow:hidden;border-radius:var(--rayon);background:var(--papier-2)}
@@ -509,3 +510,18 @@ footer .foot-titre{font-weight:500;color:var(--encre);font-size:1rem}
 footer .copyright{margin-top:6px;opacity:.85}
 footer .copyright a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}footer #foot a.lien-auteur:hover{color:var(--sarcelle)}
+
+/* Accueil : même espace entre chaque bloc (bandeau, frise, épisodes, hors-séries, À propos, pied de page), demande de Bap 4/12.
+   Réglable avec --espace-sections. */
+:root{--espace-sections:64px}
+@media(max-width:600px){:root{--espace-sections:44px}}
+.card.derniere-rangee{grid-row:span 3}
+.frise-zone .frise-cap{margin-top:calc(var(--espace-sections) - 4px)!important}
+.frise-zone{padding-bottom:0!important}
+.frise-zone:not([hidden])+.episodes{padding-top:var(--espace-sections)!important}
+.episodes{padding-bottom:0!important}
+#hors-series{margin-top:var(--espace-sections)!important}
+.about{padding-top:var(--espace-sections)!important;padding-bottom:var(--espace-sections)!important}
+.about .encart-apropos{margin-bottom:0}
+.about .encart-apropos+.encart-apropos{margin-top:14px}
+.about .encart-apropos .encart-body em{font-style:italic} /* encarts d'À propos en romain : titres de revues et latin en italique */

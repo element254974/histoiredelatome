@@ -213,16 +213,25 @@ function renderHome(anchor) {
     grid.append(a);
   });
   view.append(sec);
+  // pas de séparateur sous la dernière rangée de vignettes de chaque section (demande de Bap, 4/12)
+  const derniereRangee = () => Object.values(grids).forEach(g => {
+    const c = [...g.children]; if (!c.length) return; const haut = c.at(-1).offsetTop;
+    c.forEach(x => x.classList.toggle('derniere-rangee', Math.abs(x.offsetTop - haut) < 4));
+  });
+  requestAnimationFrame(derniereRangee); addEventListener('resize', derniereRangee); addEventListener('load', derniereRangee);
 
   const ab = el('section', 'about'); ab.id = 'a-propos';
   const w3 = el('div', 'wrap'); ab.append(w3);
   w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
-  const ae = SITE.apropos_encart;
+  // encarts dépliables d'À propos : site.json « apropos_encart », « apropos_encart_2 »…
+  for (const [cle, id] of [['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
+  const ae = SITE[cle];
   if (ae && ae.paragraphes && ae.paragraphes.length) {
-    const d = el('details', 'encart encart-apropos'); d.id = 'encart-secret';
+    const d = el('details', 'encart encart-apropos'); d.id = id;
     const s = el('summary'); s.append(el('span', 'kicker', ae.kicker || ''), el('span', 'q', typo(ae.question || '')));
-    const b = el('div', 'encart-body'); ae.paragraphes.forEach(t => b.append(el('p', null, typo(t))));
+    const b = el('div', 'encart-body'); ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
     d.append(s, b); w3.append(d);
+  }
   }
   view.append(ab);
 

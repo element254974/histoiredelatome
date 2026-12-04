@@ -1,733 +1,748 @@
 {
-  "titre": "Une brève histoire de l'atome",
-  "auteur": "Bertrand Pelloux",
-  "devise": "Ce jour-là, des atomes ont écrit l'histoire.",
-  "intro": "Cette série retrace l'extraordinaire histoire de l'énergie nucléaire à travers les femmes et les hommes qui l'ont façonnée. Un modeste hommage aux scientifiques visionnaires, aux citoyens courageux, à toutes celles et ceux qui ont marqué l'histoire de l'atome.",
-  "frise": {
-    "titre": "L'aventure atomique en quelques dates",
-    "_note": "Catalogue des événements. affiche : true = visible sur la frise, false = gardé dans le catalogue mais masqué. date : AAAA, AAAA-MM ou AAAA-MM-JJ ; court : étiquette sur la frise ; article : épisode lié (facultatif). Modifiable en ligne (mode édition > Frise).",
-    "evenements": [
-      {
-        "date": "1895",
-        "court": "Rayons X",
-        "titre": "Röntgen découvre les rayons X",
-        "texte": "Wilhelm Röntgen découvre un rayonnement capable de traverser la matière.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1896",
-        "court": "Radioactivité",
-        "titre": "Becquerel découvre la radioactivité",
-        "texte": "Henri Becquerel observe le rayonnement spontané des sels d'uranium.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1897",
-        "court": "Électron",
-        "titre": "Thomson découvre l'électron",
-        "texte": "Joseph John Thomson identifie l'électron, première particule élémentaire connue.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1911",
-        "court": "Noyau atomique",
-        "titre": "Rutherford découvre le noyau atomique",
-        "texte": "Ernest Rutherford montre que la masse de l'atome est concentrée dans un minuscule noyau.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1920",
-        "court": "Neutron imaginé",
-        "titre": "Rutherford imagine le neutron",
-        "texte": "Ernest Rutherford propose l'existence d'une particule neutre dans le noyau.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1930",
-        "court": "Bothe et Becker",
-        "titre": "Le mystérieux rayonnement de Bothe et Becker",
-        "texte": "En bombardant du béryllium avec des particules alpha, Walther Bothe et Herbert Becker observent un rayonnement très pénétrant, qu'ils interprètent mal.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1932-02",
-        "court": "Neutron",
-        "titre": "Chadwick découvre le neutron",
-        "texte": "À Cambridge, James Chadwick identifie le neutron, particule sans charge électrique du noyau atomique.",
-        "article": "une-nouvelle-ere",
-        "affiche": true
-      },
-      {
-        "date": "1934",
-        "court": "Expériences de Fermi",
-        "titre": "Fermi bombarde la matière avec des neutrons",
-        "texte": "Enrico Fermi montre que le bombardement par des neutrons peut transformer un élément en un élément plus lourd. Commence la quête des transuraniens.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1934-01",
-        "court": "Radioactivité artificielle",
-        "titre": "Irène et Frédéric Joliot-Curie créent la radioactivité artificielle",
-        "texte": "En bombardant de l'aluminium avec des particules alpha, le couple obtient un élément radioactif artificiel. Prix Nobel de chimie en 1935.",
-        "article": "une-nouvelle-ere",
-        "affiche": true
-      },
-      {
-        "date": "1938-12",
-        "court": "Nobel de Fermi",
-        "titre": "Prix Nobel de physique pour Enrico Fermi",
-        "texte": "Fermi est récompensé pour ses travaux de 1934 sur les éléments radioactifs produits par bombardement neutronique.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1938-12-22",
-        "court": "Fission",
-        "titre": "Hahn et Strassmann annoncent la fission",
-        "texte": "La revue Naturwissenschaften reçoit l'article d'Otto Hahn et Fritz Strassmann : bombardé par des neutrons, le noyau d'uranium s'est brisé.",
-        "article": "une-nouvelle-ere",
-        "affiche": true
-      },
-      {
-        "date": "1939-01-06",
-        "court": "Article de Hahn",
-        "titre": "Hahn et Strassmann publient leur découverte",
-        "texte": "Ils mettent en évidence du baryum, bien plus léger que l'uranium, parmi les produits du bombardement.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1939-01-30",
-        "court": "Preuve de Joliot",
-        "titre": "Joliot apporte la preuve physique de la fission",
-        "texte": "Au Collège de France, Frédéric Joliot mesure la radioactivité des fragments de fission. Jean Perrin présente les résultats à l'Académie des sciences.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1939-02-02",
-        "court": "Lettre de Szilard",
-        "titre": "Leo Szilard écrit à Joliot",
-        "texte": "Szilard propose aux Français de ne plus publier sur les neutrons de fission.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1939-02-11",
-        "court": "Meitner et Frisch",
-        "titre": "Lise Meitner et Otto Frisch interprètent la fission",
-        "texte": "Leur article, daté du 16 janvier, paraît dans Nature et donne son nom au phénomène.",
-        "article": "une-nouvelle-ere",
-        "affiche": false
-      },
-      {
-        "date": "1939-03-18",
-        "court": "Neutrons libérés",
-        "titre": "La fission libère des neutrons",
-        "texte": "Halban, Joliot et Kowarski publient dans Nature la preuve que la fission libère des neutrons, condition de la réaction en chaîne.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1939-04",
-        "court": "Programme allemand",
-        "titre": "L'Allemagne lance un programme atomique",
-        "texte": "L'Allemagne nazie s'engage dans des recherches atomiques et convoite l'eau lourde norvégienne.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1939-04-22",
-        "court": "3,5 neutrons",
-        "titre": "L'équipe Joliot estime le nombre de neutrons libérés",
-        "texte": "Dans Nature, l'équipe estime à 3,5 ± 0,7 le nombre de neutrons libérés par fission.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1939-05-01",
-        "court": "Brevets",
-        "titre": "Dépôt des brevets français sur l'énergie nucléaire",
-        "texte": "Joliot, Halban, Kowarski et Perrin déposent le premier d'une série de cinq brevets sur les applications civiles et militaires de l'énergie nucléaire.",
-        "article": "des-brevets-visionnaires",
-        "affiche": true
-      },
-      {
-        "date": "1939-05-04",
-        "court": "Charges explosives",
-        "titre": "Troisième brevet : « Perfectionnements aux charges explosives »",
-        "texte": "Le même jour, Joliot contacte l'Union minière du Haut-Katanga pour acheter de l'uranium. Cinq tonnes arrivent en mai.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1939-05-13",
-        "court": "Convention franco-belge",
-        "titre": "Projet de convention entre Français et Belges",
-        "texte": "Français et Belges arrêtent un projet de convention sur l'uranium du Katanga.",
-        "article": "des-bagages-radioactifs",
-        "affiche": false
-      },
-      {
-        "date": "1939-09-01",
-        "court": "Bohr et Wheeler",
-        "titre": "Bohr et Wheeler publient le mécanisme de la fission",
-        "texte": "Leur article prédit notamment le caractère fissile de certains noyaux lourds.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1939-09-03",
-        "court": "Déclaration de guerre",
-        "titre": "La France et le Royaume-Uni déclarent la guerre à l'Allemagne",
-        "texte": "Après l'invasion de la Pologne, début de la « drôle de guerre ».",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-03",
-        "court": "Mémorandum Frisch-Peierls",
-        "titre": "Le mémorandum Frisch-Peierls",
-        "texte": "Otto Frisch et Rudolf Peierls montrent qu'une bombe à l'uranium 235 est réalisable.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1940-03-12",
-        "court": "Eau lourde de Norvège",
-        "titre": "L'eau lourde norvégienne quitte Oslo",
-        "texte": "Jacques Allier et ses agents déjouent les Allemands et rapportent en France 185 kilogrammes d'eau lourde de la Norsk Hydro.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-04-09",
-        "court": "Norvège envahie",
-        "titre": "Invasion de la Norvège",
-        "texte": "Le Troisième Reich envahit la Norvège et s'empare de l'usine de Vemork.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-04-30",
-        "court": "Quatrième brevet",
-        "titre": "Quatrième brevet de l'équipe Joliot",
-        "texte": "« Perfectionnement aux dispositifs producteurs d'énergie », suivi le 1ᵉʳ mai 1940 d'un cinquième brevet.",
-        "article": "des-brevets-visionnaires",
-        "affiche": false
-      },
-      {
-        "date": "1940-05-10",
-        "court": "Bataille de France",
-        "titre": "Début de la bataille de France",
-        "texte": "La « drôle de guerre » prend fin : l'Allemagne lance son offensive à l'Ouest.",
-        "article": "la-bataille-de-france",
-        "affiche": true
-      },
-      {
-        "date": "1940-05-16",
-        "court": "Sedan",
-        "titre": "Percée de Sedan",
-        "texte": "Dautry prévient Joliot que le front est percé : l'eau lourde doit être mise en sûreté.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-05-20",
-        "court": "Abbeville",
-        "titre": "Les blindés allemands atteignent Abbeville",
-        "texte": "Les forces alliées sont coupées en deux.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-05-24",
-        "court": "Prison de Riom",
-        "titre": "L'eau lourde cachée à la prison de Riom",
-        "texte": "Les bidons sont transférés dans une cellule de la prison de Riom.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-05-27",
-        "court": "Élément 93",
-        "titre": "McMillan et Abelson découvrent le neptunium",
-        "texte": "À Berkeley, premier élément transuranien identifié.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-04",
-        "court": "Dunkerque",
-        "titre": "Fin de la bataille de Dunkerque",
-        "texte": "Les troupes alliées rembarquent pour l'Angleterre.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-14",
-        "court": "Paris occupé",
-        "titre": "Les Allemands entrent dans Paris",
-        "texte": "Le gouvernement se replie à Bordeaux.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-16",
-        "court": "Ordre de mission",
-        "titre": "Ordre de mission de Halban et Kowarski",
-        "texte": "Antidaté au 16 juin, il les charge de poursuivre les recherches outre-Manche. Démission du gouvernement Reynaud.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-17",
-        "court": "Uranium au Maroc",
-        "titre": "Les 130 caisses d'uranium quittent Bordeaux",
-        "texte": "Serge Gorodetzky embarque à Bordeaux sur un cargo pour le Maroc avec le stock d'uranium français.",
-        "article": "des-bagages-radioactifs",
-        "affiche": true
-      },
-      {
-        "date": "1940-06-17",
-        "court": "Discours de Pétain",
-        "titre": "Le maréchal Pétain demande l'arrêt des combats",
-        "texte": "Le même jour, le général de Gaulle part pour Londres.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-18",
-        "court": "Eau lourde en Angleterre",
-        "titre": "Halban et Kowarski embarquent sur le Broompark",
-        "texte": "Les deux physiciens de l'équipe Joliot partent pour le Royaume-Uni avec 26 bidons d'eau lourde.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": true
-      },
-      {
-        "date": "1940-06-18",
-        "court": "Appel du 18 juin",
-        "titre": "L'appel du général de Gaulle",
-        "texte": "Acte fondateur de la France libre, passé relativement inaperçu sur le moment.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-21",
-        "court": "Falmouth",
-        "titre": "Le Broompark atteint Falmouth",
-        "texte": "L'eau lourde arrive en Angleterre et rejoindra le laboratoire Cavendish de Cambridge.",
-        "article": "l-odyssee-du-moderateur",
-        "affiche": false
-      },
-      {
-        "date": "1940-06-22",
-        "court": "Armistice",
-        "titre": "Signature de l'armistice",
-        "texte": "De Gaulle prononce à la BBC le discours dont on garde l'enregistrement.",
-        "article": "la-bataille-de-france",
-        "affiche": false
-      },
-      {
-        "date": "1940-12-14",
-        "court": "Élément 94",
-        "titre": "Seaborg, Kennedy et Wahl produisent l'élément 94",
-        "texte": "À Berkeley, une expérience conduit à l'identification de l'élément 94, le futur plutonium.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": true
-      },
-      {
-        "date": "1941-02-24",
-        "court": "Plutonium identifié",
-        "titre": "Identification de l'élément 94",
-        "texte": "Dans la nuit du 23 au 24 février, Arthur Wahl réussit l'oxydation décisive. Le plutonium est né.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": false
-      },
-      {
-        "date": "1941-05-18",
-        "court": "Plutonium fissile",
-        "titre": "Le plutonium 239 est fissile",
-        "texte": "Segrè et Seaborg démontrent que le plutonium 239 fissionne mieux encore que l'uranium 235.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": false
-      },
-      {
-        "date": "1942-12-02",
-        "court": "CP-1",
-        "titre": "Divergence de la pile de Fermi",
-        "texte": "À Chicago, la Chicago Pile-1 d'Enrico Fermi est la première pile atomique au monde.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1944",
-        "court": "Actinides",
-        "titre": "Seaborg propose la famille des actinides",
-        "texte": "Découverte du curium puis de l'américium.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": false
-      },
-      {
-        "date": "1945-05-08",
-        "court": "Capitulation allemande",
-        "titre": "Fin de la guerre en Europe",
-        "texte": "L'Allemagne capitule.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1945-08-06",
-        "court": "Hiroshima",
-        "titre": "Bombe atomique sur Hiroshima",
-        "texte": "Suivie le 9 août d'une seconde bombe sur Nagasaki.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1945-09",
-        "court": "ZEEP",
-        "titre": "Divergence de ZEEP au Canada",
-        "texte": "Lew Kowarski a supervisé la construction de cette pile, modèle de Zoé.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1945-09-02",
-        "court": "Fin de la guerre",
-        "titre": "Capitulation du Japon",
-        "texte": "Fin de la Seconde Guerre mondiale.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1945-10-18",
-        "court": "CEA",
-        "titre": "Création du CEA",
-        "texte": "Le Commissariat à l'énergie atomique est créé par ordonnance du général de Gaulle.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1946-01-03",
-        "court": "Dautry et Joliot",
-        "titre": "Dautry et Joliot à la tête du CEA",
-        "texte": "Raoul Dautry est nommé administrateur général, Frédéric Joliot haut-commissaire.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1946-01-20",
-        "court": "Départ de De Gaulle",
-        "titre": "Le général de Gaulle quitte le pouvoir",
-        "texte": "Il démissionne de la présidence du Gouvernement provisoire.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1946-02-27",
-        "court": "Choix de la pile",
-        "titre": "Le Comité scientifique choisit sa première pile",
-        "texte": "Uranium naturel et eau lourde.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1946-04",
-        "court": "Retour de l'uranium",
-        "titre": "L'uranium caché au Maroc revient en France",
-        "texte": "Une opération secrète rapatrie les huit tonnes d'oxyde d'uranium.",
-        "article": "des-bagages-radioactifs",
-        "affiche": false
-      },
-      {
-        "date": "1946-05",
-        "court": "Eau lourde norvégienne",
-        "titre": "Accord avec la Norvège sur l'eau lourde",
-        "texte": "La France sécurise son approvisionnement auprès de la Norsk Hydro.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1947",
-        "court": "Chantier de Saclay",
-        "titre": "Début de la construction du centre de Saclay",
-        "texte": "Le centre d'études nucléaires entre progressivement en service à partir de 1952.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1947-10",
-        "court": "Usine du Bouchet",
-        "titre": "Premier uranium purifié au Bouchet",
-        "texte": "Les premiers kilogrammes d'oxyde d'uranium purifié sortent de l'usine du Bouchet.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1948-11-25",
-        "court": "Uranium de la Crouzille",
-        "titre": "Découverte du premier gisement d'uranium",
-        "texte": "Premier gisement d'uranium découvert en France, à la Crouzille (Haute-Vienne).",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1948-12-15",
-        "court": "Zoé",
-        "titre": "Divergence de Zoé",
-        "texte": "Au fort de Châtillon, ZOÉ, première pile atomique française, diverge.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1949-11-20",
-        "court": "Plutonium",
-        "titre": "Isolement des premiers milligrammes de plutonium",
-        "texte": "Les chimistes du CEA isolent les premiers milligrammes de plutonium français.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1950-01-31",
-        "court": "Bombe H",
-        "titre": "Truman lance la bombe thermonucléaire",
-        "texte": "Le président des États-Unis décide de développer la bombe H.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1950-03-19",
-        "court": "Appel de Stockholm",
-        "titre": "L'Appel de Stockholm",
-        "texte": "Le Mouvement mondial des partisans de la paix réclame l'interdiction de l'arme atomique.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1950-04-28",
-        "court": "Joliot révoqué",
-        "titre": "Frédéric Joliot révoqué",
-        "texte": "Georges Bidault le démet de ses fonctions de haut-commissaire après sa déclaration du 5 avril.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1951-04",
-        "court": "Francis Perrin",
-        "titre": "Francis Perrin haut-commissaire",
-        "texte": "Il succède à Joliot. Irène Curie n'est pas reconduite au Comité.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1951-08-21",
-        "court": "Mort de Dautry",
-        "titre": "Mort de Raoul Dautry",
-        "texte": "",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1951-11-08",
-        "court": "Guillaumat",
-        "titre": "Pierre Guillaumat administrateur général du CEA",
-        "texte": "Proposé par Félix Gaillard pour succéder à Raoul Dautry.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1951-12",
-        "court": "Nobel McMillan-Seaborg",
-        "titre": "Prix Nobel de chimie pour McMillan et Seaborg",
-        "texte": "Pour leurs découvertes sur la chimie des éléments transuraniens.",
-        "article": "au-dela-du-monde-connu",
-        "affiche": false
-      },
-      {
-        "date": "1952-07-24",
-        "court": "Plan Gaillard",
-        "titre": "Promulgation du plan Gaillard",
-        "texte": "Vincent Auriol promulgue la loi qui finance le premier plan de développement de l'énergie atomique.",
-        "article": "l-ambition-atomique",
-        "affiche": true
-      },
-      {
-        "date": "1952-10-27",
-        "court": "EL2",
-        "titre": "Mise en service de EL2 à Saclay",
-        "texte": "Réacteur expérimental à eau lourde.",
-        "article": "l-ambition-atomique",
-        "affiche": false
-      },
-      {
-        "date": "1954-11-04",
-        "court": "CEN et BEG",
-        "titre": "Création du CEN et du BEG",
-        "texte": "Novembre-décembre 1954.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1955-05-20",
-        "court": "1ᵉʳ protocole",
-        "titre": "Premier protocole armées-CEA",
-        "texte": "",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1956-01-05",
-        "court": "G1",
-        "titre": "Divergence de G1",
-        "texte": "À Marcoule, le réacteur G1 diverge.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1956-11-30",
-        "court": "2ᵉ protocole",
-        "titre": "Deuxième protocole armées-CEA",
-        "texte": "",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1957-07-15",
-        "court": "CSEM",
-        "titre": "Création du CSEM",
-        "texte": "Création du Centre saharien d'expérimentations militaires.",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1958-04-11",
-        "court": "Décision de l'essai",
-        "titre": "Décision du premier essai",
-        "texte": "",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1959-02-20",
-        "court": "Lingot de plutonium",
-        "titre": "Premier lingot de plutonium",
-        "texte": "",
-        "article": "",
-        "affiche": true
-      },
-      {
-        "date": "1960-02-13",
-        "court": "Gerboise bleue",
-        "titre": "Gerboise bleue",
-        "texte": "Premier essai nucléaire français, à Reggane, dans le Sahara.",
-        "article": "",
-        "affiche": true
-      }
-    ],
-    "version": 2
-  },
-  "episodes_titre": "Les épisodes",
-  "apropos_titre": "À propos",
-  "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage au cœur de l’incroyable épopée de l’énergie nucléaire. Chaque récit s’appuie sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à ceux qui veulent comprendre la physique derrière l’histoire. C’est toujours l’occasion d’y glisser quelques équations et formules.",
-  "apropos_encart": {
-    "kicker": "Les coulisses de la série",
-    "question": "Anatomie d’un épisode",
-    "paragraphes": [
-      "Lorsque je me suis lancé dans cette série en 2020, avant même d’écrire le premier article, je me suis fixé un défi : bâtir une structure commune à tous les épisodes, à la fois ludique et originale. En voici le secret (qui n’intéresse sans doute personne, mais que je suis heureux de partager).",
-      "D’abord, un titre légèrement humoristique, qui n’éclaire guère le sujet, voire pas du tout. Puis un sous-titre qui oriente le lecteur et attise sa curiosité, j’espère, sans trop en dévoiler.",
-      "Le premier paragraphe commence toujours par une date, trônant fièrement dans son enluminure : c’est le point de chute, la destination finale. Les premiers mots, eux, ne changent jamais : « Ce jour-là ». En quelques lignes, le décor est posé. Le récit mêle ensuite histoire, histoire des sciences et vulgarisation, dans des proportions variables selon le sujet (et selon l’humeur du moment).",
-      "Chaque épisode se referme enfin sur un épilogue, ponctué de la même phrase : « Ce jour-là, des atomes ont écrit l’histoire. » Car oui, les atomes font et défont ce que nous sommes.",
-      "L’idée n’est pas de révolutionner le domaine : sur chacun de ces sujets, des spécialistes en parlent bien mieux que moi. Il s’agit simplement de raconter l’histoire de l’énergie nucléaire de façon accessible, mais toujours rigoureuse, sur le plan historique comme scientifique. Et vous l’aurez sans doute remarqué, l’humour fait partie intégrante de la série."
-    ]
-  },
-  "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
-  "libelles": {
-    "lecture": "min de lecture",
-    "sommaire": "Sommaire",
-    "precedent": "Épisode précédent",
-    "suivant": "Épisode suivant",
-    "retour": "Tous les épisodes",
-    "lire_encart": "Lire l'encart complet",
-    "encart_dans": "Encart de l'épisode",
-    "publie": "Publié le",
-    "publication_manquante": "Publié le (date à renseigner)",
-    "par": "par",
-    "pour_aller_plus_loin": "L’ouvrage à lire absolument"
-  },
-  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
-  "episodes": [
-    {
-      "fichier": "Des bagages radioactifs",
-      "numero": "Épisode 1",
-      "court": "1",
-      "publication": ""
-    },
-    {
-      "fichier": "L'odyssée du modérateur",
-      "numero": "Épisode 2",
-      "court": "2",
-      "publication": ""
-    },
-    {
-      "fichier": "Une nouvelle ère",
-      "numero": "Épisode 3",
-      "court": "3",
-      "publication": ""
-    },
-    {
-      "fichier": "Des brevets visionnaires",
-      "numero": "Épisode 4",
-      "court": "4",
-      "publication": ""
-    },
-    {
-      "fichier": "L'ambition atomique",
-      "numero": "Épisode 5",
-      "court": "5",
-      "publication": ""
-    },
-    {
-      "fichier": "La bataille de France",
-      "numero": "Hors-série I",
-      "court": "HS I",
-      "hors_serie": true,
-      "publication": ""
-    },
-    {
-      "fichier": "Au-délà du monde connu",
-      "numero": "Hors-série II",
-      "court": "HS II",
-      "hors_serie": true,
-      "publication": ""
-    }
+ "titre": "Une brève histoire de l'atome",
+ "auteur": "Bertrand Pelloux",
+ "devise": "Ce jour-là, des atomes ont écrit l'histoire.",
+ "intro": "Cette série retrace l'extraordinaire histoire de l'énergie nucléaire à travers les femmes et les hommes qui l'ont façonnée. Un modeste hommage aux scientifiques visionnaires, aux citoyens courageux, à toutes celles et ceux qui ont marqué l'histoire de l'atome.",
+ "frise": {
+  "titre": "L'aventure atomique en quelques dates",
+  "_note": "Catalogue des événements. affiche : true = visible sur la frise, false = gardé dans le catalogue mais masqué. date : AAAA, AAAA-MM ou AAAA-MM-JJ ; court : étiquette sur la frise ; article : épisode lié (facultatif). Modifiable en ligne (mode édition > Frise).",
+  "evenements": [
+   {
+    "date": "1895",
+    "court": "Rayons X",
+    "titre": "Röntgen découvre les rayons X",
+    "texte": "Wilhelm Röntgen découvre un rayonnement capable de traverser la matière.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1896",
+    "court": "Radioactivité",
+    "titre": "Becquerel découvre la radioactivité",
+    "texte": "Henri Becquerel observe le rayonnement spontané des sels d'uranium.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1897",
+    "court": "Électron",
+    "titre": "Thomson découvre l'électron",
+    "texte": "Joseph John Thomson identifie l'électron, première particule élémentaire connue.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1911",
+    "court": "Noyau atomique",
+    "titre": "Rutherford découvre le noyau atomique",
+    "texte": "Ernest Rutherford montre que la masse de l'atome est concentrée dans un minuscule noyau.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1920",
+    "court": "Neutron imaginé",
+    "titre": "Rutherford imagine le neutron",
+    "texte": "Ernest Rutherford propose l'existence d'une particule neutre dans le noyau.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1930",
+    "court": "Bothe et Becker",
+    "titre": "Le mystérieux rayonnement de Bothe et Becker",
+    "texte": "En bombardant du béryllium avec des particules alpha, Walther Bothe et Herbert Becker observent un rayonnement très pénétrant, qu'ils interprètent mal.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1932-02",
+    "court": "Neutron",
+    "titre": "Chadwick découvre le neutron",
+    "texte": "À Cambridge, James Chadwick identifie le neutron, particule sans charge électrique du noyau atomique.",
+    "article": "une-nouvelle-ere",
+    "affiche": true
+   },
+   {
+    "date": "1934",
+    "court": "Expériences de Fermi",
+    "titre": "Fermi bombarde la matière avec des neutrons",
+    "texte": "Enrico Fermi montre que le bombardement par des neutrons peut transformer un élément en un élément plus lourd. Commence la quête des transuraniens.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1934-01",
+    "court": "Radioactivité artificielle",
+    "titre": "Irène et Frédéric Joliot-Curie créent la radioactivité artificielle",
+    "texte": "En bombardant de l'aluminium avec des particules alpha, le couple obtient un élément radioactif artificiel. Prix Nobel de chimie en 1935.",
+    "article": "une-nouvelle-ere",
+    "affiche": true
+   },
+   {
+    "date": "1938-12",
+    "court": "Nobel de Fermi",
+    "titre": "Prix Nobel de physique pour Enrico Fermi",
+    "texte": "Fermi est récompensé pour ses travaux de 1934 sur les éléments radioactifs produits par bombardement neutronique.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1938-12-22",
+    "court": "Fission",
+    "titre": "Hahn et Strassmann annoncent la fission",
+    "texte": "La revue Naturwissenschaften reçoit l'article d'Otto Hahn et Fritz Strassmann : bombardé par des neutrons, le noyau d'uranium s'est brisé.",
+    "article": "une-nouvelle-ere",
+    "affiche": true
+   },
+   {
+    "date": "1939-01-06",
+    "court": "Article de Hahn",
+    "titre": "Hahn et Strassmann publient leur découverte",
+    "texte": "Ils mettent en évidence du baryum, bien plus léger que l'uranium, parmi les produits du bombardement.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1939-01-30",
+    "court": "Preuve de Joliot",
+    "titre": "Joliot apporte la preuve physique de la fission",
+    "texte": "Au Collège de France, Frédéric Joliot mesure la radioactivité des fragments de fission. Jean Perrin présente les résultats à l'Académie des sciences.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1939-02-02",
+    "court": "Lettre de Szilard",
+    "titre": "Leo Szilard écrit à Joliot",
+    "texte": "Szilard propose aux Français de ne plus publier sur les neutrons de fission.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1939-02-11",
+    "court": "Meitner et Frisch",
+    "titre": "Lise Meitner et Otto Frisch interprètent la fission",
+    "texte": "Leur article, daté du 16 janvier, paraît dans Nature et donne son nom au phénomène.",
+    "article": "une-nouvelle-ere",
+    "affiche": false
+   },
+   {
+    "date": "1939-03-18",
+    "court": "Neutrons libérés",
+    "titre": "La fission libère des neutrons",
+    "texte": "Halban, Joliot et Kowarski publient dans Nature la preuve que la fission libère des neutrons, condition de la réaction en chaîne.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1939-04",
+    "court": "Programme allemand",
+    "titre": "L'Allemagne lance un programme atomique",
+    "texte": "L'Allemagne nazie s'engage dans des recherches atomiques et convoite l'eau lourde norvégienne.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1939-04-22",
+    "court": "3,5 neutrons",
+    "titre": "L'équipe Joliot estime le nombre de neutrons libérés",
+    "texte": "Dans Nature, l'équipe estime à 3,5 ± 0,7 le nombre de neutrons libérés par fission.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1939-05-01",
+    "court": "Brevets",
+    "titre": "Dépôt des brevets français sur l'énergie nucléaire",
+    "texte": "Joliot, Halban, Kowarski et Perrin déposent le premier d'une série de cinq brevets sur les applications civiles et militaires de l'énergie nucléaire.",
+    "article": "des-brevets-visionnaires",
+    "affiche": true
+   },
+   {
+    "date": "1939-05-04",
+    "court": "Charges explosives",
+    "titre": "Troisième brevet : « Perfectionnements aux charges explosives »",
+    "texte": "Le même jour, Joliot contacte l'Union minière du Haut-Katanga pour acheter de l'uranium. Cinq tonnes arrivent en mai.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1939-05-13",
+    "court": "Convention franco-belge",
+    "titre": "Projet de convention entre Français et Belges",
+    "texte": "Français et Belges arrêtent un projet de convention sur l'uranium du Katanga.",
+    "article": "des-bagages-radioactifs",
+    "affiche": false
+   },
+   {
+    "date": "1939-09-01",
+    "court": "Bohr et Wheeler",
+    "titre": "Bohr et Wheeler publient le mécanisme de la fission",
+    "texte": "Leur article prédit notamment le caractère fissile de certains noyaux lourds.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1939-09-03",
+    "court": "Déclaration de guerre",
+    "titre": "La France et le Royaume-Uni déclarent la guerre à l'Allemagne",
+    "texte": "Après l'invasion de la Pologne, début de la « drôle de guerre ».",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-03",
+    "court": "Mémorandum Frisch-Peierls",
+    "titre": "Le mémorandum Frisch-Peierls",
+    "texte": "Otto Frisch et Rudolf Peierls montrent qu'une bombe à l'uranium 235 est réalisable.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1940-03-12",
+    "court": "Eau lourde de Norvège",
+    "titre": "L'eau lourde norvégienne quitte Oslo",
+    "texte": "Jacques Allier et ses agents déjouent les Allemands et rapportent en France 185 kilogrammes d'eau lourde de la Norsk Hydro.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-04-09",
+    "court": "Norvège envahie",
+    "titre": "Invasion de la Norvège",
+    "texte": "Le Troisième Reich envahit la Norvège et s'empare de l'usine de Vemork.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-04-30",
+    "court": "Quatrième brevet",
+    "titre": "Quatrième brevet de l'équipe Joliot",
+    "texte": "« Perfectionnement aux dispositifs producteurs d'énergie », suivi le 1ᵉʳ mai 1940 d'un cinquième brevet.",
+    "article": "des-brevets-visionnaires",
+    "affiche": false
+   },
+   {
+    "date": "1940-05-10",
+    "court": "Bataille de France",
+    "titre": "Début de la bataille de France",
+    "texte": "La « drôle de guerre » prend fin : l'Allemagne lance son offensive à l'Ouest.",
+    "article": "la-bataille-de-france",
+    "affiche": true
+   },
+   {
+    "date": "1940-05-16",
+    "court": "Sedan",
+    "titre": "Percée de Sedan",
+    "texte": "Dautry prévient Joliot que le front est percé : l'eau lourde doit être mise en sûreté.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-05-20",
+    "court": "Abbeville",
+    "titre": "Les blindés allemands atteignent Abbeville",
+    "texte": "Les forces alliées sont coupées en deux.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-05-24",
+    "court": "Prison de Riom",
+    "titre": "L'eau lourde cachée à la prison de Riom",
+    "texte": "Les bidons sont transférés dans une cellule de la prison de Riom.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-05-27",
+    "court": "Élément 93",
+    "titre": "McMillan et Abelson découvrent le neptunium",
+    "texte": "À Berkeley, premier élément transuranien identifié.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-04",
+    "court": "Dunkerque",
+    "titre": "Fin de la bataille de Dunkerque",
+    "texte": "Les troupes alliées rembarquent pour l'Angleterre.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-14",
+    "court": "Paris occupé",
+    "titre": "Les Allemands entrent dans Paris",
+    "texte": "Le gouvernement se replie à Bordeaux.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-16",
+    "court": "Ordre de mission",
+    "titre": "Ordre de mission de Halban et Kowarski",
+    "texte": "Antidaté au 16 juin, il les charge de poursuivre les recherches outre-Manche. Démission du gouvernement Reynaud.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-17",
+    "court": "Uranium au Maroc",
+    "titre": "Les 130 caisses d'uranium quittent Bordeaux",
+    "texte": "Serge Gorodetzky embarque à Bordeaux sur un cargo pour le Maroc avec le stock d'uranium français.",
+    "article": "des-bagages-radioactifs",
+    "affiche": true
+   },
+   {
+    "date": "1940-06-17",
+    "court": "Discours de Pétain",
+    "titre": "Le maréchal Pétain demande l'arrêt des combats",
+    "texte": "Le même jour, le général de Gaulle part pour Londres.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-18",
+    "court": "Eau lourde en Angleterre",
+    "titre": "Halban et Kowarski embarquent sur le Broompark",
+    "texte": "Les deux physiciens de l'équipe Joliot partent pour le Royaume-Uni avec 26 bidons d'eau lourde.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": true
+   },
+   {
+    "date": "1940-06-18",
+    "court": "Appel du 18 juin",
+    "titre": "L'appel du général de Gaulle",
+    "texte": "Acte fondateur de la France libre, passé relativement inaperçu sur le moment.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-21",
+    "court": "Falmouth",
+    "titre": "Le Broompark atteint Falmouth",
+    "texte": "L'eau lourde arrive en Angleterre et rejoindra le laboratoire Cavendish de Cambridge.",
+    "article": "l-odyssee-du-moderateur",
+    "affiche": false
+   },
+   {
+    "date": "1940-06-22",
+    "court": "Armistice",
+    "titre": "Signature de l'armistice",
+    "texte": "De Gaulle prononce à la BBC le discours dont on garde l'enregistrement.",
+    "article": "la-bataille-de-france",
+    "affiche": false
+   },
+   {
+    "date": "1940-12-14",
+    "court": "Élément 94",
+    "titre": "Seaborg, Kennedy et Wahl produisent l'élément 94",
+    "texte": "À Berkeley, une expérience conduit à l'identification de l'élément 94, le futur plutonium.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": true
+   },
+   {
+    "date": "1941-02-24",
+    "court": "Plutonium identifié",
+    "titre": "Identification de l'élément 94",
+    "texte": "Dans la nuit du 23 au 24 février, Arthur Wahl réussit l'oxydation décisive. Le plutonium est né.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": false
+   },
+   {
+    "date": "1941-05-18",
+    "court": "Plutonium fissile",
+    "titre": "Le plutonium 239 est fissile",
+    "texte": "Segrè et Seaborg démontrent que le plutonium 239 fissionne mieux encore que l'uranium 235.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": false
+   },
+   {
+    "date": "1942-12-02",
+    "court": "CP-1",
+    "titre": "Divergence de la pile de Fermi",
+    "texte": "À Chicago, la Chicago Pile-1 d'Enrico Fermi est la première pile atomique au monde.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1944",
+    "court": "Actinides",
+    "titre": "Seaborg propose la famille des actinides",
+    "texte": "Découverte du curium puis de l'américium.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": false
+   },
+   {
+    "date": "1945-05-08",
+    "court": "Capitulation allemande",
+    "titre": "Fin de la guerre en Europe",
+    "texte": "L'Allemagne capitule.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1945-08-06",
+    "court": "Hiroshima",
+    "titre": "Bombe atomique sur Hiroshima",
+    "texte": "Suivie le 9 août d'une seconde bombe sur Nagasaki.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1945-09",
+    "court": "ZEEP",
+    "titre": "Divergence de ZEEP au Canada",
+    "texte": "Lew Kowarski a supervisé la construction de cette pile, modèle de Zoé.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1945-09-02",
+    "court": "Fin de la guerre",
+    "titre": "Capitulation du Japon",
+    "texte": "Fin de la Seconde Guerre mondiale.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1945-10-18",
+    "court": "CEA",
+    "titre": "Création du CEA",
+    "texte": "Le Commissariat à l'énergie atomique est créé par ordonnance du général de Gaulle.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1946-01-03",
+    "court": "Dautry et Joliot",
+    "titre": "Dautry et Joliot à la tête du CEA",
+    "texte": "Raoul Dautry est nommé administrateur général, Frédéric Joliot haut-commissaire.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1946-01-20",
+    "court": "Départ de De Gaulle",
+    "titre": "Le général de Gaulle quitte le pouvoir",
+    "texte": "Il démissionne de la présidence du Gouvernement provisoire.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1946-02-27",
+    "court": "Choix de la pile",
+    "titre": "Le Comité scientifique choisit sa première pile",
+    "texte": "Uranium naturel et eau lourde.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1946-04",
+    "court": "Retour de l'uranium",
+    "titre": "L'uranium caché au Maroc revient en France",
+    "texte": "Une opération secrète rapatrie les huit tonnes d'oxyde d'uranium.",
+    "article": "des-bagages-radioactifs",
+    "affiche": false
+   },
+   {
+    "date": "1946-05",
+    "court": "Eau lourde norvégienne",
+    "titre": "Accord avec la Norvège sur l'eau lourde",
+    "texte": "La France sécurise son approvisionnement auprès de la Norsk Hydro.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1947",
+    "court": "Chantier de Saclay",
+    "titre": "Début de la construction du centre de Saclay",
+    "texte": "Le centre d'études nucléaires entre progressivement en service à partir de 1952.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1947-10",
+    "court": "Usine du Bouchet",
+    "titre": "Premier uranium purifié au Bouchet",
+    "texte": "Les premiers kilogrammes d'oxyde d'uranium purifié sortent de l'usine du Bouchet.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1948-11-25",
+    "court": "Uranium de la Crouzille",
+    "titre": "Découverte du premier gisement d'uranium",
+    "texte": "Premier gisement d'uranium découvert en France, à la Crouzille (Haute-Vienne).",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1948-12-15",
+    "court": "Zoé",
+    "titre": "Divergence de Zoé",
+    "texte": "Au fort de Châtillon, ZOÉ, première pile atomique française, diverge.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1949-11-20",
+    "court": "Plutonium",
+    "titre": "Isolement des premiers milligrammes de plutonium",
+    "texte": "Les chimistes du CEA isolent les premiers milligrammes de plutonium français.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1950-01-31",
+    "court": "Bombe H",
+    "titre": "Truman lance la bombe thermonucléaire",
+    "texte": "Le président des États-Unis décide de développer la bombe H.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1950-03-19",
+    "court": "Appel de Stockholm",
+    "titre": "L'Appel de Stockholm",
+    "texte": "Le Mouvement mondial des partisans de la paix réclame l'interdiction de l'arme atomique.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1950-04-28",
+    "court": "Joliot révoqué",
+    "titre": "Frédéric Joliot révoqué",
+    "texte": "Georges Bidault le démet de ses fonctions de haut-commissaire après sa déclaration du 5 avril.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1951-04",
+    "court": "Francis Perrin",
+    "titre": "Francis Perrin haut-commissaire",
+    "texte": "Il succède à Joliot. Irène Curie n'est pas reconduite au Comité.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1951-08-21",
+    "court": "Mort de Dautry",
+    "titre": "Mort de Raoul Dautry",
+    "texte": "",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1951-11-08",
+    "court": "Guillaumat",
+    "titre": "Pierre Guillaumat administrateur général du CEA",
+    "texte": "Proposé par Félix Gaillard pour succéder à Raoul Dautry.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1951-12",
+    "court": "Nobel McMillan-Seaborg",
+    "titre": "Prix Nobel de chimie pour McMillan et Seaborg",
+    "texte": "Pour leurs découvertes sur la chimie des éléments transuraniens.",
+    "article": "au-dela-du-monde-connu",
+    "affiche": false
+   },
+   {
+    "date": "1952-07-24",
+    "court": "Plan Gaillard",
+    "titre": "Promulgation du plan Gaillard",
+    "texte": "Vincent Auriol promulgue la loi qui finance le premier plan de développement de l'énergie atomique.",
+    "article": "l-ambition-atomique",
+    "affiche": true
+   },
+   {
+    "date": "1952-10-27",
+    "court": "EL2",
+    "titre": "Mise en service de EL2 à Saclay",
+    "texte": "Réacteur expérimental à eau lourde.",
+    "article": "l-ambition-atomique",
+    "affiche": false
+   },
+   {
+    "date": "1954-11-04",
+    "court": "CEN et BEG",
+    "titre": "Création du CEN et du BEG",
+    "texte": "Novembre-décembre 1954.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1955-05-20",
+    "court": "1ᵉʳ protocole",
+    "titre": "Premier protocole armées-CEA",
+    "texte": "",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1956-01-05",
+    "court": "G1",
+    "titre": "Divergence de G1",
+    "texte": "À Marcoule, le réacteur G1 diverge.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1956-11-30",
+    "court": "2ᵉ protocole",
+    "titre": "Deuxième protocole armées-CEA",
+    "texte": "",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1957-07-15",
+    "court": "CSEM",
+    "titre": "Création du CSEM",
+    "texte": "Création du Centre saharien d'expérimentations militaires.",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1958-04-11",
+    "court": "Décision de l'essai",
+    "titre": "Décision du premier essai",
+    "texte": "",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1959-02-20",
+    "court": "Lingot de plutonium",
+    "titre": "Premier lingot de plutonium",
+    "texte": "",
+    "article": "",
+    "affiche": true
+   },
+   {
+    "date": "1960-02-13",
+    "court": "Gerboise bleue",
+    "titre": "Gerboise bleue",
+    "texte": "Premier essai nucléaire français, à Reggane, dans le Sahara.",
+    "article": "",
+    "affiche": true
+   }
   ],
-  "hors_series_titre": "Les hors-séries",
-  "accueil": {
-    "_note": "ordre : \"decroissant\" (dernier épisode en premier) ou \"croissant\". bandeau : vert, journal, affiche, atomique ou bichrome.",
-    "ordre": "croissant",
-    "bandeau": "vert",
-    "frise": "papier"
+  "version": 2
+ },
+ "episodes_titre": "Les épisodes",
+ "apropos_titre": "À propos",
+ "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage au cœur de l’incroyable épopée de l’énergie nucléaire. Chaque récit s’appuie sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à ceux qui veulent comprendre la physique derrière l’histoire. C’est toujours l’occasion d’y glisser quelques équations et formules.",
+ "apropos_encart": {
+  "kicker": "Les coulisses de la série",
+  "question": "Anatomie d’un épisode",
+  "paragraphes": [
+   "Lorsque je me suis lancé dans cette série en 2020, avant même d’écrire le premier article, je me suis fixé un défi : bâtir une structure commune à tous les épisodes, à la fois ludique et originale. En voici le secret (qui n’intéresse sans doute personne, mais que je suis heureux de partager).",
+   "D’abord, un titre légèrement humoristique, qui n’éclaire guère le sujet, voire pas du tout. Puis un sous-titre qui oriente le lecteur et attise sa curiosité, j’espère, sans trop en dévoiler.",
+   "Le premier paragraphe commence toujours par une date, trônant fièrement dans son enluminure : c’est le point de chute, la destination finale. Les premiers mots, eux, ne changent jamais : « Ce jour-là ». En quelques lignes, le décor est posé. Le récit mêle ensuite histoire, histoire des sciences et vulgarisation, dans des proportions variables selon le sujet (et selon l’humeur du moment).",
+   "Chaque épisode se referme enfin sur un épilogue, ponctué de la même phrase : « Ce jour-là, des atomes ont écrit l’histoire. » Car oui, les atomes font et défont ce que nous sommes.",
+   "L’idée n’est pas de révolutionner le domaine : sur chacun de ces sujets, des spécialistes en parlent bien mieux que moi. Il s’agit simplement de raconter l’histoire de l’énergie nucléaire de façon accessible, mais toujours rigoureuse, sur le plan historique comme scientifique. Et vous l’aurez sans doute remarqué, l’humour fait partie intégrante de la série."
+  ]
+ },
+ "apropos_encart_2": {
+  "kicker": "Les coulisses de la série",
+  "question": "Dans les archives",
+  "_note": "Texte à venir (Bap, 4/12). _brouillon = proposition de Claude, non affichée.",
+  "_brouillon": [
+   "Chaque épisode commence bien avant la première ligne, par une enquête. Mon fil rouge est simple : remonter au plus près des faits, donc des sources de l’époque.",
+   "D’abord, les publications scientifiques originales : articles parus dans les <em>Comptes rendus de l’Académie des sciences</em>, <em>Nature</em> ou la <em>Physical Review</em>, brevets, rapports et conférences. Lire les mots des chercheurs eux-mêmes, avec leurs hésitations et leurs fulgurances, permet d’éviter bien des légendes.",
+   "Viennent ensuite les archives et les témoignages : discours, enregistrements, photographies, correspondances et souvenirs des acteurs. Ils donnent chair au récit et rappellent que derrière chaque découverte, il y a des femmes et des hommes.",
+   "Enfin, les ouvrages de référence, signés par des historiens ou par des témoins directs comme Bertrand Goldschmidt, Margaret Gowing ou Michel Pinault, servent de boussole. Ils replacent chaque événement dans son contexte et permettent de croiser les informations.",
+   "Toutes ces sources sont citées à la fin de chaque épisode, sous la devise <em lang=\"la\">redde Caesari quae sunt Caesaris</em> : rendons à César ce qui est à César. Une façon de saluer celles et ceux qui ont fait le gros du travail, et d’inviter les plus Curie-eux à aller plus loin."
+  ],
+  "paragraphes": [
+   "Texte à venir."
+  ]
+ },
+ "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
+ "libelles": {
+  "lecture": "min de lecture",
+  "sommaire": "Sommaire",
+  "precedent": "Épisode précédent",
+  "suivant": "Épisode suivant",
+  "retour": "Tous les épisodes",
+  "lire_encart": "Lire l'encart complet",
+  "encart_dans": "Encart de l'épisode",
+  "publie": "Publié le",
+  "publication_manquante": "Publié le (date à renseigner)",
+  "par": "par",
+  "pour_aller_plus_loin": "L’ouvrage à lire absolument"
+ },
+ "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
+ "episodes": [
+  {
+   "fichier": "Des bagages radioactifs",
+   "numero": "Épisode 1",
+   "court": "1",
+   "publication": ""
   },
-  "article": {
-    "_note": "Réglages de la page article (true = afficher, false = masquer). date_ce_jour_la : \"ephemeride\", \"tampon\" ou \"aucune\".",
-    "couverture": false,
-    "numero": true,
-    "temps_de_lecture": true,
-    "sources_ouvertes": true,
-    "notes_ouvertes": true,
-    "date_ce_jour_la": "ephemeride"
+  {
+   "fichier": "L'odyssée du modérateur",
+   "numero": "Épisode 2",
+   "court": "2",
+   "publication": ""
   },
-  "copyright": {
-    "debut": 2020,
-    "titulaire": ""
+  {
+   "fichier": "Une nouvelle ère",
+   "numero": "Épisode 3",
+   "court": "3",
+   "publication": ""
   },
-  "auteur_lien": "https://www.linkedin.com/in/bpelloux"
+  {
+   "fichier": "Des brevets visionnaires",
+   "numero": "Épisode 4",
+   "court": "4",
+   "publication": ""
+  },
+  {
+   "fichier": "L'ambition atomique",
+   "numero": "Épisode 5",
+   "court": "5",
+   "publication": ""
+  },
+  {
+   "fichier": "La bataille de France",
+   "numero": "Hors-série I",
+   "court": "HS I",
+   "hors_serie": true,
+   "publication": ""
+  },
+  {
+   "fichier": "Au-délà du monde connu",
+   "numero": "Hors-série II",
+   "court": "HS II",
+   "hors_serie": true,
+   "publication": ""
+  }
+ ],
+ "hors_series_titre": "Les hors-séries",
+ "accueil": {
+  "_note": "ordre : \"decroissant\" (dernier épisode en premier) ou \"croissant\". bandeau : vert, journal, affiche, atomique ou bichrome.",
+  "ordre": "croissant",
+  "bandeau": "vert",
+  "frise": "papier"
+ },
+ "article": {
+  "_note": "Réglages de la page article (true = afficher, false = masquer). date_ce_jour_la : \"ephemeride\", \"tampon\" ou \"aucune\".",
+  "couverture": false,
+  "numero": true,
+  "temps_de_lecture": true,
+  "sources_ouvertes": true,
+  "notes_ouvertes": true,
+  "date_ce_jour_la": "ephemeride"
+ },
+ "copyright": {
+  "debut": 2020,
+  "titulaire": ""
+ },
+ "auteur_lien": "https://www.linkedin.com/in/bpelloux"
 }
