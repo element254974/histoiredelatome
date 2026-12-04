@@ -564,7 +564,7 @@ function placerRetour(id) {
 function revenirLecture() {
   if (!retour) return; const { slug, y } = retour; oublierLecture();
   if (ROUTE() === slug) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  else { pendingY = y; location.hash = slug; }
+  else { pendingY = y; ALLER(slug); }
 }
 
 /* ------------------------------------------------------------ bulles au survol */
