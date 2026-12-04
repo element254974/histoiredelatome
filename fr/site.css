@@ -525,3 +525,10 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .about .encart-apropos{margin-bottom:0}
 .about .encart-apropos+.encart-apropos{margin-top:14px}
 .about .encart-apropos .encart-body em{font-style:italic} /* encarts d'À propos en romain : titres de revues et latin en italique */
+
+/* éphéméride ancienne, version « C » choisie par Bap (4/12) : plus large, moins haute, en Jost */
+:root[data-date=ancienne] .post .ephemeride-ancienne{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;width:124px;padding:12px 8px 10px;column-gap:.35em}
+:root[data-date=ancienne] .epa-mois{order:1;border:none;padding:0;margin:0;align-self:baseline;font:500 .95rem var(--police-titre);text-transform:uppercase;letter-spacing:.1em}
+:root[data-date=ancienne] .epa-an{order:2;margin:0;font:600 .95rem var(--police-titre);letter-spacing:.1em}
+:root[data-date=ancienne] .epa-jour{order:3;flex-basis:100%;border-top:1px solid #b9a77c;margin-top:6px;padding-top:4px;font:600 2.8rem/1 var(--police-titre)}
+:root[data-date=ancienne] .epa-sem{order:4;flex-basis:100%;margin-top:3px;font:400 .9rem var(--police-titre)}
