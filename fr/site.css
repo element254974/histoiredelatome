@@ -264,7 +264,8 @@ details>summary::-webkit-details-marker{display:none}
 .encart summary::after,.fold summary::after,.sources summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:400 1.6rem/1 var(--police-titre);color:var(--sarcelle);transition:transform .2s}
 .encart[open] summary::after,.fold[open] summary::after,.sources[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 .encart-body{padding:0 20px 8px}
-.encart-body em{font-style:normal}
+.encart-body em{font-style:italic}
+.encart-body .formule-encart em{font-style:normal}  /* encarts : texte en romain, mots distingués en italique (Bap 4/12) */
 .preambule-liste{margin:.4em 0 .8em;padding-left:1.2em}.preambule-liste li{margin:.35em 0}.preambule-liste li::marker{color:var(--moutarde)}
 .encart.flash{outline:3px solid var(--moutarde);outline-offset:3px}
 .fold{margin:0}
