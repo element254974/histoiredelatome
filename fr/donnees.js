@@ -87,7 +87,7 @@ const D = {
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Découverte de la fission",
+    "court": "Fission nucléaire",
     "date": "1938-12-22",
     "texte": "La revue Naturwissenschaften reçoit l’article d’Otto Hahn et Fritz Strassmann. Bombardé par des neutrons, l’uranium donne du baryum, bien plus léger. Les deux chimistes eux-mêmes hésitent à y croire.",
     "titre": "Hahn et Strassmann découvrent la fission"
@@ -101,15 +101,15 @@ const D = {
     "titre": "Hahn et Strassmann publient leur découverte"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Preuve de Joliot",
     "date": "1939-01-30",
-    "texte": "Au Collège de France, Frédéric Joliot détecte les fragments projetés lors de l’éclatement du noyau d’uranium. La fission n’est plus seulement une déduction de chimistes.",
+    "texte": "Au Collège de France, Frédéric Joliot détecte les fragments projetés lors de l’éclatement du noyau d’uranium.",
     "titre": "Joliot apporte la preuve physique de la fission"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "Lettre de Szilard",
     "date": "1939-02-02",
@@ -125,7 +125,7 @@ const D = {
     "titre": "Lise Meitner et Otto Frisch interprètent la fission"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "Neutrons libérés",
     "date": "1939-03-18",
@@ -173,7 +173,7 @@ const D = {
     "titre": "Projet de convention entre Français et Belges"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "Bohr et Wheeler",
     "date": "1939-09-01",
@@ -189,11 +189,11 @@ const D = {
     "titre": "La France et le Royaume-Uni déclarent la guerre à l’Allemagne"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "Mémorandum Frisch-Peierls",
     "date": "1940-03",
-    "texte": "À Birmingham, Otto Frisch et Rudolf Peierls démontrent dans un mémorandum secret qu’une bombe à l’uranium 235 est réalisable. Le Royaume-Uni prend la menace très au sérieux.",
+    "texte": "À Birmingham, Otto Frisch et Rudolf Peierls démontrent dans un mémorandum secret qu’une bombe à l’uranium 235 est réalisable.",
     "titre": "Le mémorandum Frisch-Peierls"
    },
    {
@@ -349,7 +349,7 @@ const D = {
     "titre": "Identification de l’élément 94"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "au-dela-du-monde-connu",
     "court": "Plutonium fissile",
     "date": "1941-05-18",
@@ -357,7 +357,7 @@ const D = {
     "titre": "Le plutonium 239 est fissile"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "CP-1",
     "date": "1942-12-02",
@@ -381,7 +381,7 @@ const D = {
     "titre": "Fin de la guerre en Europe"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Hiroshima",
     "date": "1945-08-06",
@@ -406,14 +406,14 @@ const D = {
    },
    {
     "affiche": true,
-    "article": "",
-    "court": "Création du CEA",
+    "article": "l-ambition-atomique",
+    "court": "CEA",
     "date": "1945-10-18",
     "texte": "Le général de Gaulle crée par ordonnance le Commissariat à l’énergie atomique. Mission : mettre l’atome au service de la science, de l’industrie et de la défense nationale.",
     "titre": "Création du Commissariat à l’énergie atomique"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Dautry et Joliot",
     "date": "1946-01-03",
@@ -421,7 +421,7 @@ const D = {
     "titre": "Dautry et Joliot à la tête du CEA"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Départ de de Gaulle",
     "date": "1946-01-20",
@@ -501,7 +501,7 @@ const D = {
     "titre": "Truman lance la bombe thermonucléaire"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Appel de Stockholm",
     "date": "1950-03-19",
@@ -509,7 +509,7 @@ const D = {
     "titre": "L’Appel de Stockholm"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Joliot révoqué",
     "date": "1950-04-28",
@@ -517,7 +517,7 @@ const D = {
     "titre": "Frédéric Joliot révoqué"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Francis Perrin",
     "date": "1951-04",
@@ -525,7 +525,7 @@ const D = {
     "titre": "Francis Perrin haut-commissaire"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Mort de Dautry",
     "date": "1951-08-21",
@@ -533,7 +533,7 @@ const D = {
     "titre": "Mort de Raoul Dautry"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Guillaumat",
     "date": "1951-11-08",
@@ -629,9 +629,37 @@ const D = {
     "titre": "Gerboise bleue"
    }
   ],
-  "maj": "2026-12-04T14:35:00.000Z",
+  "maj": "2026-12-04T14:43:17.956Z",
   "titre": "L'aventure atomique en quelques dates",
   "version": 2
+ },
+ "reglages/images": {
+  "maj": "2026-12-02T22:11:56.719Z",
+  "tailles": {
+   "des-bagages-radioactifs/image5": "large",
+   "des-brevets-visionnaires/image5": "large",
+   "des-brevets-visionnaires/image6": "large"
+  }
+ },
+ "reglages/publications": {
+  "dates": {
+   "au-dela-du-monde-connu": "2022-09-10",
+   "des-bagages-radioactifs": "2020-11-08",
+   "des-brevets-visionnaires": "2022-01-21",
+   "l-ambition-atomique": "2026-06-14",
+   "l-odyssee-du-moderateur": "2021-01-16",
+   "la-bataille-de-france": "2020-12-13",
+   "une-nouvelle-ere": "2021-10-23"
+  },
+  "maj": "2026-12-02T19:07:02.112Z"
+ },
+ "reglages/theme": {
+  "maj": "2026-12-04T14:43:25.372Z",
+  "vars": {
+   "--taille-sources": "0.98em",
+   "bandeau": "vert",
+   "styles": {}
+  }
  }
 };
 const snap = (id, v) => ({ id, exists: v != null, data: () => JSON.parse(JSON.stringify(v)) });
