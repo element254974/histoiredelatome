@@ -481,7 +481,7 @@ const D = {
     "article": "l-ambition-atomique",
     "court": "Pile Zoé",
     "date": "1948-12-15",
-    "texte": "Au fort de Châtillon, ZOÉ, première pile atomique française, diverge.",
+    "texte": "Au fort de Châtillon, Zoé, première pile atomique française, diverge.",
     "titre": "Divergence de la pile Zoé"
    },
    {
@@ -562,7 +562,7 @@ const D = {
     "court": "EL2",
     "date": "1952-10-27",
     "texte": "Réacteur expérimental à eau lourde.",
-    "titre": "Mise en service de EL2 à Saclay"
+    "titre": "Mise en service d’EL2 à Saclay"
    },
    {
     "affiche": true,
