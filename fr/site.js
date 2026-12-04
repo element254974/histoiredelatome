@@ -412,7 +412,7 @@ function renderArticle(ep) {
     if (EPS[i - 1]) pg.append(mk(EPS[i - 1], '← ' + L.precedent, 'pv'));
     else { const a = el('a', 'pv'); a.href = '#episodes'; a.append(el('small', null, '←'), el('b', null, L.retour)); pg.append(a); }
     if (EPS[i + 1]) pg.append(mk(EPS[i + 1], L.suivant + ' →', 'nx'));
-    w.append(pg);
+    main.append(pg);   // centré sur le corps de l’article (Bap, 4/12)
     window.typoFr?.(w);   // espaces insécables : toujours appliquées, quel que soit le texte
     view.replaceChildren(w);
     document.body.dataset.vue = 'article';
