@@ -541,3 +541,6 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .post .sources p.lecture{font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte)}
 /* texte courant des encarts, « Au prochain numéro » et « L’ouvrage à lire » : 1rem, taille du texte de l’article (Bap 4/12, variante B) */
 .post .next .next-text{font-size:1rem}
+/* « L’ouvrage à lire absolument » sur le modèle de « Au prochain numéro » (Bap 4/12) : fond beige, sans barre, étiquette tomate */
+.post .sources p.lecture{background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px;box-shadow:none}
+.post .sources p.lecture .lecture-titre{color:var(--tomate);margin:0 0 6px}
