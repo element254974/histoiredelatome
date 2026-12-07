@@ -110,7 +110,7 @@ function render() {
   ed.onclick = () => { pan.hidden = true; btn.hidden = false; window.EDITION?.start(); };
   head.append(ed, x); pan.append(head);
   const tabs = el('div', 'rg-tabs');
-  for (const [k, lab] of [['couleurs', 'Couleurs'], ['polices', 'Polices'], ['tailles', 'Tailles'], ['contact', 'Contact']]) {
+  for (const [k, lab] of [['couleurs', 'Couleurs'], ['polices', 'Polices'], ['tailles', 'Tailles'], ['contact', 'Contact'], ['google', 'Google']]) {
     const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', k === onglet); b.onclick = () => { onglet = k; render(); }; tabs.append(b);
   }
   pan.append(tabs);
@@ -222,6 +222,62 @@ function render() {
       };
       body.append(sv, m2);
     }
+  }
+  if (onglet === 'google') {
+    // Résumés pour Google (balise « description » de chaque page du site public), 7/12.
+    // Enregistrés dans le document reglages/referencement ; publier.py les écrit dans les pages.
+    const A = window.ATOME;
+    const plat = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+    const coupe = (t, n = 160, maxi = 160) => {
+      let out = '';
+      for (const ph of (t.match(/.+?[.!?…](?=\s|$)|.+$/g) || [])) { if (out && out.length + ph.length > n) break; out = (out + ' ' + ph.trim()).trim(); }
+      if (out.length > maxi) out = out.slice(0, maxi - 1).replace(/\s+\S*$/, '').replace(/[ ,;:]+$/, '') + '…';
+      return out;
+    };
+    const auto = async slug => {
+      if (slug === 'accueil') {
+        const S = A.site(), T = { ...S, ...(A.TXT || {}) };
+        return coupe(plat(T.intro).split(/(?<=[.!?])\s/)[0] || '') || plat(T.devise);
+      }
+      const ep = A.episodes().find(e => e.slug === slug);
+      let h = A.OVR?.[slug]?.html;
+      if (!h) { try { h = await (await fetch('articles/' + slug + '.html')).text(); } catch (e) { h = ''; } }
+      const d = document.createElement('div'); d.innerHTML = h; const p = d.querySelector('p');
+      let t = p ? plat(p.innerHTML) : '';
+      if (ep?.date) t = t.replace(/^Ce jour-là/, 'Le ' + ep.date.replace('1ᵉʳ', '1er'));
+      t = t.replace(/\s*\(?👉[^)]*\)?/g, '');
+      return coupe(t) || ep?.subtitle || '';
+    };
+    const pages = [['accueil', 'Accueil']].concat((A?.episodes() || []).map(e => [e.slug, (e.numero ? e.numero + ' · ' : '') + e.title]));
+    body.append(el('p', 'rg-h', 'Résumés affichés par Google'));
+    body.append(el('p', null, 'Dans les résultats de recherche, Google affiche sous le titre de la page un court résumé, idéalement de 120 à 160 signes. Par défaut, c’est la première phrase de l’épisode, « Ce jour-là » étant remplacé par la date (pour l’accueil, la première phrase de la présentation). Écris un autre résumé pour le remplacer, ou laisse le champ vide pour garder le résumé automatique (affiché en gris).'));
+    const brouillon = {}, zone = el('div'); body.append(zone);
+    const sv = el('button', 'rg-save', 'Enregistrer les résumés'); sv.type = 'button'; sv.disabled = !canSave; sv.style.marginTop = '14px';
+    const m2 = el('p', 'rg-msg'); body.append(sv, m2);
+    (async () => {
+      let db = null, ref = {};
+      try { db = await window.claude?.use?.('db'); const d = await db?.doc('reglages/referencement').get(); if (d?.exists) ref = d.data().descriptions || {}; } catch (e) {}
+      for (const [k, lab] of pages) {
+        const row = el('label', 'rg-col'); row.append(el('span', null, lab));
+        const i = el('textarea'); i.rows = 3; i.value = ref[k] || ''; brouillon[k] = i.value;
+        i.style.cssText = 'font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--filet);border-radius:6px;background:var(--fond);color:var(--encre);width:100%;box-sizing:border-box';
+        const n = el('small'); n.style.cssText = 'opacity:.7';
+        const compte = () => { const v = i.value.trim() || i.placeholder; const L = v.length; n.textContent = L + ' signes' + (L > 165 ? ' : un peu long, Google risque de couper la fin' : L < 70 ? ' : un peu court' : ''); };
+        i.oninput = () => { brouillon[k] = i.value; compte(); };
+        row.append(i, n); zone.append(row);
+        auto(k).then(v => { i.placeholder = v; compte(); });
+      }
+    })();
+    sv.onclick = async () => {
+      sv.disabled = true; m2.textContent = 'Enregistrement…';
+      try {
+        const t = {}; Object.entries(brouillon).forEach(([k, v]) => { v = (v || '').trim().replace(/\s+/g, ' '); if (v) t[k] = window.typoTexte ? window.typoTexte(v) : v; });
+        const db = await window.claude?.use?.('db');
+        await db.doc('reglages/referencement').set({ descriptions: t, maj: new Date().toISOString() });
+        m2.textContent = 'Enregistré. Les résumés seront dans le site à la prochaine mise en ligne.';
+      } catch (e) { m2.textContent = 'Échec de l’enregistrement (' + (e?.code || 'erreur') + ').'; }
+      sv.disabled = !canSave;
+    };
   }
   const foot = el('div', 'rg-foot');
   const msg = el('p', 'rg-msg'); msg.id = 'rg-msg';

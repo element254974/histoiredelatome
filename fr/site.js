@@ -218,7 +218,7 @@ function renderHome(anchor) {
     const grid = grids[!!e.hors_serie];
     const a = el('a', 'card'); a.href = '#' + e.slug;
     const ph = el('div', 'ph');
-    if (e.cover) { const im = el('img'); im.src = e.cover; im.alt = ''; im.loading = 'lazy'; ph.append(im); }
+    if (e.cover) { const im = el('img'); im.src = e.cover; im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
     const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
@@ -364,7 +364,7 @@ function renderArticle(ep) {
     meta.append(el('span', ep.publication ? null : 'manque', (ep.publication ? pubFr(ep.publication) : L.publication_manquante) + par));
     if (A.temps_de_lecture !== false) meta.append(el('span', null, `${ep.minutes} ${L.lecture}`));
     head.append(meta, el('h1', null, ep.title), el('p', 'sub', ep.subtitle));
-    if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = ''; f.append(im); w.append(f); }
+    if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = `Couverture\u00a0: ${ep.numero ? ep.numero + ', ' : ''}«\u00a0${ep.title}\u00a0»`; f.append(im); w.append(f); }
 
     const lay = el('div', 'layout');
     const toc = el('nav', 'toc'); toc.append(el('p', null, L.sommaire));
@@ -428,6 +428,7 @@ function renderArticle(ep) {
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
     });
     { // « Une remarque sur cet épisode ? » : juste avant « Au prochain numéro » (Bap, 4/12)
+      main.querySelectorAll('.contact-ligne').forEach(n => n.remove());   // une version enregistrée en mode Texte peut en contenir une
       const cl = contactLigne(ep);
       if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
