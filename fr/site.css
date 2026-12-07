@@ -584,3 +584,4 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .fn-mot{white-space:nowrap}.fn-mot .fn-note{white-space:normal}
 .theme-btn svg.noyau-mode{width:22px;height:22px}.theme-btn .nm-anneau{fill:none;stroke:currentColor;stroke-width:1.4}.theme-btn .nm-plein,.theme-btn .nm-plein circle{fill:currentColor;stroke:none}
 .theme-btn .nm-vide{fill:none;stroke:currentColor;stroke-width:1.5}
+.sources summary .devise{color:inherit}   /* même noir que « Sources » (Bap, 7/12) */
