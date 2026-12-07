@@ -581,3 +581,4 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .post .contact-ligne{margin:-30px 0 0!important}
 .post .contact-ligne+details.sources{margin-top:32px}
 #lb p .credit{display:block;margin-top:4px;font-size:.85em;opacity:.8}#lb p a{color:inherit}
+.fn-mot{white-space:nowrap}.fn-mot .fn-note{white-space:normal}

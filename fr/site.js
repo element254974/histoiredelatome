@@ -449,6 +449,7 @@ function renderArticle(ep) {
     if (EPS[i + 1]) pg.append(mk(EPS[i + 1], L.suivant + ' →', 'nx'));
     main.append(pg);   // centré sur le corps de l’article (Bap, 4/12)
     window.typoFr?.(w);   // espaces insécables : toujours appliquées, quel que soit le texte
+    collerNotes(w);
     view.replaceChildren(w);
     document.body.dataset.vue = 'article';
     document.title = `${ep.title} · ${typo(SITE.titre)}`;
@@ -708,4 +709,20 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
 
 
 boot();
+}
+
+// Appel de note [n] : jamais seul en début de ligne (Bap, 7/12) — le dernier mot et la note forment un bloc insécable
+function collerNotes(root) {
+  root.querySelectorAll('.fn').forEach(fn => {
+    if (fn.parentElement.closest('.fn-mot')) return;
+    const p = fn.previousSibling; if (!p) return;
+    const box = document.createElement('span'); box.className = 'fn-mot';
+    if (p.nodeType === 3) {
+      const m = p.nodeValue.match(/(\S+)$/); if (!m) return;
+      const mot = p.splitText(p.nodeValue.length - m[1].length);
+      fn.before(box); box.append(mot, fn);
+    } else if (p.nodeType === 1 && !p.matches('.fn, .fn-mot') && (p.textContent || '').length < 60) {
+      fn.before(box); box.append(p, fn);
+    }
+  });
 }
