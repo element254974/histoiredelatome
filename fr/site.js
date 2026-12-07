@@ -522,8 +522,8 @@ document.addEventListener('click', ev => {
 // rapide (1 MeV) glissent de gauche à droite. Vitesse ∝ √E : le rapide va √(1 MeV / 0,025 eV)
 // ≈ 6 325 fois plus vite que le lent. Rapport respecté : le lent met NL.lent secondes à
 // traverser, le rapide NL.lent / 6 325 (une fraction de seconde : un éclair).
-const NL = { actif: false, lent: 60, rapport: Math.sqrt(1e6 / 0.025), pause: 10 };
-function ligneNeutrons() {
+const NL = { actif: false, pied: false, lent: 10, rapport: Math.sqrt(1e6 / 0.025), pause: 10 };   // pied : sur la ligne du haut du pied de page (Bap, 7/12)
+function ligneNeutrons(permanent) {
   const box = el('div', 'ligne-neutrons'); box.setAttribute('aria-hidden', 'true');
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg'); box.append(svg);
@@ -553,9 +553,11 @@ function ligneNeutrons() {
     sillage.style.opacity = k <= 1 ? .7 : Math.max(0, .7 - apres * 1.2);
     eRapide.setAttribute('x', Math.min(box.clientWidth - 50, Math.max(56, xf - 8)).toFixed(1)); eRapide.style.opacity = vis;
     raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick); cleanup.push(() => cancelAnimationFrame(raf));
+  raf = requestAnimationFrame(tick); if (!permanent) cleanup.push(() => cancelAnimationFrame(raf));
   return box;
 }
+// pied de page : posée une seule fois, elle reste d'une page à l'autre
+if (NL.pied) { const f = document.querySelector('footer'); if (f) { f.querySelector('.ligne-neutrons')?.remove(); f.prepend(ligneNeutrons(true)); } }
 
 /* ------------------------------------------------------------ retour à la lecture */
 // quand on suit un encart, on garde l'endroit où l'on lisait : un bouton se place juste sous

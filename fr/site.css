@@ -586,3 +586,4 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .theme-btn .nm-vide{fill:none;stroke:currentColor;stroke-width:1.5}
 .sources summary .devise{color:inherit}   /* même noir que « Sources » (Bap, 7/12) */
 @media (max-width:600px){.encart summary .q{flex-basis:100%}}   /* sur mobile, le titre de l’encart toujours sous l’étiquette (Bap, 7/12) */
+footer{position:relative}footer .ligne-neutrons{position:absolute;left:0;right:0;top:0}
