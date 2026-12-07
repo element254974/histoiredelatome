@@ -503,7 +503,7 @@ document.addEventListener('click', ev => {
     return;
   }
   const im = ev.target.closest('.post figure:not(.eq) img');
-  if (im) { $('#lb img').src = im.src; $('#lb p').textContent = im.closest('figure').querySelector('figcaption')?.textContent || ''; $('#lb').showModal(); return; }
+  if (im) { $('#lb img').src = im.src; const fc = im.closest('figure').querySelector('figcaption'); $('#lb p').replaceChildren(...(fc ? [...fc.childNodes].map(n => n.cloneNode(true)) : [])); $('#lb').showModal(); document.activeElement?.blur?.(); return; }
   if (ev.target.closest('#lb')) { $('#lb').close(); return; }
   if (!ev.target.closest('.pop')) hidePop(true);
 });
