@@ -681,8 +681,9 @@ const D = {
   "maj": "2026-12-02T19:07:02.112Z"
  },
  "reglages/theme": {
-  "maj": "2026-12-07T14:22:22.427Z",
+  "maj": "2026-12-07T15:56:15.574Z",
   "vars": {
+   "--taille-legende": "0.85rem",
    "--taille-sources": "0.98em",
    "bandeau": "vert",
    "styles": {}
