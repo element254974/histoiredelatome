@@ -381,6 +381,7 @@ function renderArticle(ep) {
       for (const list of [ol, ol2]) { const li = el('li', niveau === 3 ? 'sous' : null); const a = el('a', null, typo(label)); a.href = '#' + ep.slug; a.dataset.anchor = id; li.append(a); list.append(li); }
     });
     const main = el('div'); main.innerHTML = html;   // contenu produit par build.py (ou modifié en ligne)
+    main.querySelectorAll('svg.reaction-chaine').forEach(s => { s.replaceChildren(); window.reactionChaine?.(s, cleanup); });   // animation réaction en chaîne (chaine.js)
     if (o?.html) {
       // sommaire recalculé à partir des intertitres modifiés ; polices choisies dans le texte chargées
       for (const list of [ol, ol2]) list.replaceChildren();

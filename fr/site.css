@@ -587,3 +587,6 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .sources summary .devise{color:inherit}   /* même noir que « Sources » (Bap, 7/12) */
 @media (max-width:600px){.encart summary .q{flex-basis:100%}}   /* sur mobile, le titre de l’encart toujours sous l’étiquette (Bap, 7/12) */
 footer{position:relative}footer .ligne-neutrons{position:absolute;left:0;right:0;top:0}
+
+.post figure.chaine svg{display:block;width:100%;height:auto;aspect-ratio:600/360;cursor:pointer}.post figure.chaine svg text{font-family:var(--police-legende,inherit)}
+.post figure.chaine .chaine-etape{font-family:var(--police-legende,inherit);font-weight:500;font-size:.95rem;color:var(--sarcelle);margin:.4em 0 0;text-align:center}
