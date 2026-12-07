@@ -618,7 +618,7 @@ function ouvrirContact(ep) {
     + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
     + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
     + '<div class="ct-champ"><span>' + (C.label_fichier || 'Des fichiers') + ' <i>' + (C.fichier_aide || '(facultatif : images ou PDF, 10 Mo au total)') + '</i></span>'
-    + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>Joindre des fichiers</b><em></em></label></div>'
+    + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>Joindre</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
     + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
     + '<p class="ct-statut" role="status"></p>'

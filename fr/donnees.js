@@ -16,6 +16,15 @@ const D = {
    "titre": "Une brève histoire de l’atome"
   }
  },
+ "reglages/contact": {
+  "maj": "2026-12-07T10:01:27.011Z",
+  "textes": {
+   "facultatif": "(facultative, pour te répondre)",
+   "label_email": "Ton adresse email",
+   "label_fichier": "Tes fichiers",
+   "placeholder": "Une question, une précision, une coquille, une idée…"
+  }
+ },
  "reglages/frise": {
   "evenements": [
    {
@@ -668,7 +677,7 @@ const D = {
   "maj": "2026-12-02T19:07:02.112Z"
  },
  "reglages/theme": {
-  "maj": "2026-12-04T14:43:25.372Z",
+  "maj": "2026-12-07T10:01:25.443Z",
   "vars": {
    "--taille-sources": "0.98em",
    "bandeau": "vert",
