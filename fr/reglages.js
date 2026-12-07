@@ -110,7 +110,7 @@ function render() {
   ed.onclick = () => { pan.hidden = true; btn.hidden = false; window.EDITION?.start(); };
   head.append(ed, x); pan.append(head);
   const tabs = el('div', 'rg-tabs');
-  for (const [k, lab] of [['couleurs', 'Couleurs'], ['polices', 'Polices'], ['tailles', 'Tailles']]) {
+  for (const [k, lab] of [['couleurs', 'Couleurs'], ['polices', 'Polices'], ['tailles', 'Tailles'], ['contact', 'Contact']]) {
     const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', k === onglet); b.onclick = () => { onglet = k; render(); }; tabs.append(b);
   }
   pan.append(tabs);
@@ -190,6 +190,38 @@ function render() {
       r.oninput = () => { val.textContent = (+r.value).toFixed(2).replace(/\.?0+$/, '') + u; set(k, r.value + u); };
       row.append(top, r); body.append(row);
     });
+  }
+
+  if (onglet === 'contact') {
+    const A = window.ATOME, T = A?.contact; if (!T) { body.append(el('p', null, 'Le contact n’est pas disponible ici.')); }
+    else {
+      const CHAMPS = [['phrase', 'Phrase sous l’épisode'], ['lien', 'Lien cliquable'], ['kicker', 'Petit titre de la fenêtre'],
+        ['label_message', 'Intitulé du message'], ['placeholder', 'Texte d’aide dans le message'], ['label_email', 'Intitulé de l’adresse mail'], ['facultatif', 'Précision sous l’adresse mail'],
+        ['label_fichier', 'Intitulé du fichier'], ['fichier_aide', 'Précision sous le fichier'], ['envoyer', 'Bouton d’envoi'], ['merci', 'Message de remerciement'], ['merci_suite', 'Suite du remerciement']];
+      const brouillon = { ...T.def, ...(A.site().contact || {}), ...T.textes };
+      body.append(el('p', 'rg-h', 'Textes du formulaire de contact'));
+      body.append(el('p', null, 'Modifie les textes ci-dessous, puis « Enregistrer les textes ». Laisse un champ vide pour revenir au texte d’origine.'));
+      CHAMPS.forEach(([k, lab]) => {
+        const row = el('label', 'rg-col'); row.append(el('span', null, lab));
+        const i = el(k === 'placeholder' || k === 'merci_suite' ? 'textarea' : 'input'); if (i.tagName === 'INPUT') i.type = 'text'; else i.rows = 2;
+        i.value = brouillon[k] || ''; i.style.cssText = 'font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--filet);border-radius:6px;background:var(--fond);color:var(--encre);width:100%;box-sizing:border-box';
+        i.oninput = () => { brouillon[k] = i.value; };
+        row.append(i); body.append(row);
+      });
+      const sv = el('button', 'rg-save', 'Enregistrer les textes'); sv.type = 'button'; sv.disabled = !canSave; sv.style.marginTop = '14px';
+      const m2 = el('p', 'rg-msg');
+      sv.onclick = async () => {
+        sv.disabled = true; m2.textContent = 'Enregistrement…';
+        try {
+          const t = {}; CHAMPS.forEach(([k]) => { const v = (brouillon[k] || '').trim(); if (v && v !== T.def[k]) t[k] = window.typoTexte ? window.typoTexte(v) : v; });
+          const db = await window.claude?.use?.('db');
+          await db.doc('reglages/contact').set({ textes: t, maj: new Date().toISOString() });
+          T.set(t); A.rerender(); m2.textContent = 'Enregistré. Les textes du contact sont à jour.';
+        } catch (e) { m2.textContent = 'Échec de l’enregistrement (' + (e?.code || 'erreur') + ').'; }
+        sv.disabled = !canSave;
+      };
+      body.append(sv, m2);
+    }
   }
   const foot = el('div', 'rg-foot');
   const msg = el('p', 'rg-msg'); msg.id = 'rg-msg';

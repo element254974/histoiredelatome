@@ -36,6 +36,14 @@ const typo = s => s.replace(/'/g, '’');
 const OVR = {};
 let FRISE_OVR = null;
 const TXT = {};   // textes de l'accueil modifiés en ligne (document reglages/accueil)
+const CT_DEF = {
+  phrase: 'Une remarque sur cet épisode ?', lien: 'Écris-moi', kicker: 'Une remarque',
+  label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
+  label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
+  label_fichier: 'Un fichier', fichier_aide: '(facultatif : image ou PDF, 8 Mo au maximum)',
+  envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.' };
+const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
+const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
 const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
 const TAILLES = {};   // taille des images choisie en ligne (document reglages/images {tailles:{'slug/image3':'large'|'pleine'}})
 const PUB = {};   // dates de publication saisies en ligne (document reglages/publications)   // frise modifiée en ligne (document reglages/frise)
@@ -50,6 +58,9 @@ async function loadOverrides() {
     if (f?.exists) FRISE_OVR = f.data();
     const ac = await Promise.race([db.doc('reglages/accueil').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
     if (ac?.exists) Object.assign(TXT, ac.data().textes || {});
+    if (TXT.titre) TXT.titre = TXT.titre.replace(/(\S)(de\s+l[’']atome)$/i, '$1 $2');   // titre enregistré sans l'espace du retour à la ligne
+    const ct = await Promise.race([db.doc('reglages/contact').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (ct?.exists) Object.assign(CTXT, ct.data().textes || {});
     const pb = await Promise.race([db.doc('reglages/publications').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
     if (pb?.exists) Object.assign(PUB, pb.data().dates || {});
     const im = await Promise.race([db.doc('reglages/images').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
@@ -78,6 +89,7 @@ window.ATOME = { OVR, patchEps, rerender: () => route(), episode: () => EPS.find
   friseOrigine: () => JSON.parse(JSON.stringify({ titre: SITE.frise.titre, evenements: SITE.frise.evenements || [], version: SITE.frise.version })),
   placeFrise: () => placeFrise(), TXT, site: () => SITE, TAILLES, cleImage: f => cleImage(f), tailles: () => appliquerTailles(),
   setTaille: (k, v) => { if (v) TAILLES[k] = v; else delete TAILLES[k]; appliquerTailles(); },
+  contact: { def: CT_DEF, textes: CTXT, set: t => { Object.keys(CTXT).forEach(k => delete CTXT[k]); Object.assign(CTXT, t); } },
   setTextes: t => { Object.assign(TXT, t); TXT_CLES.forEach(k => { SITE[k] = TXT[k] ?? SITE._orig[k]; }); } };
 let FRISE = null;
 /* ---- taille des images : actuelle (colonne), plus large, pleine largeur ---- */
@@ -228,8 +240,18 @@ function renderHome(anchor) {
   const ae = SITE[cle];
   if (ae && ae.paragraphes && ae.paragraphes.length) {
     const d = el('details', 'encart encart-apropos'); d.id = id;
-    const s = el('summary'); s.append(el('span', 'kicker', ae.kicker || ''), el('span', 'q', typo(ae.question || '')));
-    const b = el('div', 'encart-body'); ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
+    // chaque texte de l'encart est modifiable à la main (mode Texte) : clés « <id>.k », « <id>.q », « <id>.p0 »… (Bap, 7/12)
+    const ov = (k, def) => (TXT[id + '.' + k] != null ? [TXT[id + '.' + k], true] : [def, false]);
+    const tag = (n, k, plain) => { n.dataset.texte = id + '.' + k; n.dataset.orig = plain; return n; };
+    const s = el('summary');
+    { const [kt] = ov('k', ae.kicker || ''), [qt] = ov('q', ae.question || '');
+      const sk = el('span', 'kicker', typo(kt)), sq = el('span', 'q', typo(qt));
+      s.append(tag(sk, 'k', sk.textContent), tag(sq, 'q', sq.textContent)); }
+    // le corps de l'encart est un seul bloc modifiable : « Entrée » y crée un nouveau paragraphe (clé « <id>.corps », paragraphes séparés par une ligne vide)
+    const b = el('div', 'encart-body'); const [corps, surcharge] = ov('corps', null);
+    if (surcharge) String(corps).split(/\n{2,}/).map(x => x.trim()).filter(Boolean).forEach(t => b.append(el('p', null, typo(t))));
+    else ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
+    tag(b, 'corps', [...b.children].map(p => p.textContent).join('\n\n'));
     d.append(s, b); w3.append(d);
   }
   }
@@ -383,6 +405,8 @@ function renderArticle(ep) {
     const A2 = SITE.article || {};
     main.querySelectorAll('details.sources:not(.notes)').forEach(d => d.open = A2.sources_ouvertes !== false);
     main.querySelectorAll('details.notes').forEach(d => d.open = A2.notes_ouvertes !== false);
+    // bloc « Notes » en fin d'article : masqué (Bap, 7/12) ; chaque note reste lisible au survol, au clic sur [n] et dans la marge. Rétablir : site.json article.bloc_notes = true
+    if (A2.bloc_notes === false) main.querySelectorAll('details.notes').forEach(d => d.remove());
     // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
     // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
@@ -576,7 +600,7 @@ function revenirLecture() {
 // Envoi par FormSubmit (site.json « contact.action » = https://formsubmit.co/ajax/<code>) : l'adresse de Bap n'est jamais dans la page.
 const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
 function contactLigne(ep) {
-  const C = SITE.contact; if (!C) return null;
+  if (!SITE.contact) return null; const C = contactCfg();
   const p = el('p', 'contact-ligne');
   p.append((C.phrase || 'Une remarque sur cet épisode ?') + ' ');
   const b = el('button', 'contact-lien'); b.type = 'button'; b.innerHTML = CT_PLUME; b.append(el('span', null, C.lien || 'Écris-moi'));
@@ -585,7 +609,7 @@ function contactLigne(ep) {
 }
 let ctDlg = null;
 function ouvrirContact(ep) {
-  const C = SITE.contact || {};
+  const C = contactCfg();
   if (!ctDlg) { ctDlg = el('dialog', 'contact-dlg'); document.body.append(ctDlg); ctDlg.addEventListener('click', e => { if (e.target === ctDlg) ctDlg.close(); }); }
   const d = ctDlg, MAX = 8 * 1024 * 1024;
   d.innerHTML = '<form class="contact-form" enctype="multipart/form-data">'
@@ -668,7 +692,9 @@ document.addEventListener('mouseout', e => {
   if (!matchMedia('(hover: hover)').matches) return;
   if (e.target.closest(POPS + ', .pop')) hidePop(false);
 });
-addEventListener('scroll', () => { if (popFor && matchMedia('(hover: hover)').matches) hidePop(true); }, { passive: true });
+// au doigt aussi : la bulle se ferme dès qu'on fait défiler la page (sinon elle reste collée à l'écran)
+let popY = 0; new MutationObserver(() => { if (!pop.hidden) popY = scrollY; }).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
+addEventListener('scroll', () => { if (popFor && (matchMedia('(hover: hover)').matches || Math.abs(scrollY - popY) > 60)) hidePop(true); }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
 
 

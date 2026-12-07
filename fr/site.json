@@ -738,7 +738,8 @@
   "temps_de_lecture": true,
   "sources_ouvertes": true,
   "notes_ouvertes": true,
-  "date_ce_jour_la": "ephemeride-ancienne"
+  "date_ce_jour_la": "ephemeride-ancienne",
+  "bloc_notes": false
  },
  "copyright": {
   "debut": 2020,

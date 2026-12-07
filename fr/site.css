@@ -575,3 +575,5 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .ct-envoyer:disabled{opacity:.6;cursor:default}
 @media (max-width:600px){.contact-form{padding:24px 20px 20px}}
 .post .contact-ligne,.contact-ligne{text-align:center;hyphens:none}
+/* notes dans la marge et dans la bulle : alignées à gauche, jamais justifiées (Bap 7/12) */
+.post .fn-note,.post .fn-note *,.pop .fn-note,.pop .fn-note *{text-align:left!important;hyphens:manual}

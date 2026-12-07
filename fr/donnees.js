@@ -2,6 +2,20 @@
    Généré par publier.py : ne pas modifier à la main. */
 (() => {
 const D = {
+ "reglages/accueil": {
+  "maj": "2026-12-07T08:36:08.383Z",
+  "textes": {
+   "apropos": "Passionné d’histoire, de géopolitique et de physique nucléaire, je vous propose un voyage au cœur de l’incroyable épopée de l’énergie nucléaire. Chaque récit s’appuie sur les archives, les publications scientifiques et les témoignages de l’époque, cités à la fin de chaque épisode. Les encarts « Pour les Curie-eux » s’adressent à celles et ceux qui souhaitent aller plus loin, notamment pour comprendre la physique derrière l’histoire. C’est aussi l’occasion d’y glisser quelques équations et formules.",
+   "apropos_titre": "À propos",
+   "devise": "Ce jour-là, des atomes ont écrit l’histoire.",
+   "encart-recherches.corps": "Pour rédiger un article, je m’appuie autant que possible sur les sources primaires : publications scientifiques, rapports techniques, témoignages, comptes rendus de presse de l’époque. J’ai adopté cette méthode progressivement, après avoir constaté que certaines interprétations reprises dans des sources secondaires (livres, sites internet…) pouvaient être imprécises, incomplètes, voire contredites par les documents d’époque.\n\nIl existe bien sûr d’excellents ouvrages de référence, dont l’analyse, la synthèse et la mise en perspective sont souvent irremplaçables. Je les consulte beaucoup, mais j’essaie d’abord de remonter aux documents d’origine pour me forger ma propre compréhension du sujet. Cela permet de vérifier les faits, et aussi de mieux saisir le contexte, les connaissances et l’état d’esprit du moment.\n\nAvant d’écrire, il y a donc surtout beaucoup de lecture. Et c’est souvent là que naissent les angles les plus inattendus, parfois loin du plan initial.",
+   "episodes_titre": "Les épisodes",
+   "hors_series_titre": "Les hors-séries",
+   "intro": "Cette série d’articles retrace l’extraordinaire épopée de l’énergie nucléaire à travers les femmes et les hommes qui l’ont façonnée. Un modeste hommage à toutes celles et ceux qui ont marqué l’histoire de l’atome.",
+   "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
+   "titre": "Une brève histoire de l’atome"
+  }
+ },
  "reglages/frise": {
   "evenements": [
    {
@@ -629,8 +643,8 @@ const D = {
     "titre": "Gerboise bleue"
    }
   ],
-  "maj": "2026-12-04T14:43:17.956Z",
-  "titre": "L'aventure atomique en quelques dates",
+  "maj": "2026-12-07T08:26:12.022Z",
+  "titre": "L’aventure atomique en quelques dates",
   "version": 2
  },
  "reglages/images": {
