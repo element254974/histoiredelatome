@@ -68,7 +68,7 @@
   --taille-legende: .765rem;   /* légendes des images */
   --taille-note-marge: .9rem;  /* notes dans la marge */
   --taille-sources: 1em;       /* sources et notes de fin d'article */
-  --taille-signature: 1.41rem; /* « Ce jour-là, des atomes ont écrit l'histoire. » */
+  --taille-signature: 1.41rem;
   --interligne: 1.62;
   --largeur-texte: 40rem;      /* largeur de la colonne de lecture */
   --largeur-site: 76rem;
