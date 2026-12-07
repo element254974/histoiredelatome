@@ -40,7 +40,7 @@ const CT_DEF = {
   phrase: 'Une remarque sur cet épisode ?', lien: 'Écris-moi', kicker: 'Une remarque',
   label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
   label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
-  label_fichier: 'Un fichier', fichier_aide: '(facultatif : image ou PDF, 8 Mo au maximum)',
+  label_fichier: 'Un fichier', fichier_aide: '(facultatif : image ou PDF, 10 Mo au maximum)',
   envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.' };
 const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
 const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
@@ -611,13 +611,13 @@ let ctDlg = null;
 function ouvrirContact(ep) {
   const C = contactCfg();
   if (!ctDlg) { ctDlg = el('dialog', 'contact-dlg'); document.body.append(ctDlg); ctDlg.addEventListener('click', e => { if (e.target === ctDlg) ctDlg.close(); }); }
-  const d = ctDlg, MAX = 8 * 1024 * 1024;
+  const d = ctDlg, MAX = 10 * 1024 * 1024;
   d.innerHTML = '<form class="contact-form" enctype="multipart/form-data">'
     + '<button type="button" class="ct-x" aria-label="Fermer">×</button>'
     + '<p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre"></h2>'
     + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
     + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
-    + '<div class="ct-champ"><span>' + (C.label_fichier || 'Un fichier') + ' <i>' + (C.fichier_aide || '(facultatif : image ou PDF, 8 Mo au maximum)') + '</i></span>'
+    + '<div class="ct-champ"><span>' + (C.label_fichier || 'Un fichier') + ' <i>' + (C.fichier_aide || '(facultatif : image ou PDF, 10 Mo au maximum)') + '</i></span>'
     + '<label class="ct-fichier"><input type="file" name="attachment" accept="image/*,.pdf"><b>Joindre un fichier</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
     + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
@@ -628,7 +628,7 @@ function ouvrirContact(ep) {
   f.sujet.value = 'À propos de : ' + ep.title; f.episode.value = ep.title;
   const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
   f.querySelector('.ct-x').onclick = () => d.close();
-  f.attachment.onchange = () => { const x = f.attachment.files[0]; nom.textContent = x ? x.name : ''; if (x && x.size > MAX) { say('Ce fichier dépasse 8 Mo : choisis-en un plus léger.', true); f.attachment.value = ''; nom.textContent = ''; } else say(''); };
+  f.attachment.onchange = () => { const x = f.attachment.files[0]; nom.textContent = x ? x.name : ''; if (x && x.size > MAX) { say('Ce fichier dépasse 10 Mo : choisis-en un plus léger.', true); f.attachment.value = ''; nom.textContent = ''; } else say(''); };
   f.onsubmit = async ev => {
     ev.preventDefault();
     if (!C.action) { say('Aperçu : l’envoi sera branché avant la mise en ligne.'); return; }
