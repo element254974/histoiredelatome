@@ -17,9 +17,11 @@ const D = {
   }
  },
  "reglages/contact": {
-  "maj": "2026-12-07T10:01:27.011Z",
+  "maj": "2026-12-07T10:05:55.193Z",
   "textes": {
    "facultatif": "(facultative, pour te répondre)",
+   "fichier_aide": "(facultatifs : images ou PDF, 10 Mo au total)",
+   "kicker": "Courrier des lecteurs",
    "label_email": "Ton adresse email",
    "label_fichier": "Tes fichiers",
    "placeholder": "Une question, une précision, une coquille, une idée…"
@@ -677,7 +679,7 @@ const D = {
   "maj": "2026-12-02T19:07:02.112Z"
  },
  "reglages/theme": {
-  "maj": "2026-12-07T10:01:25.443Z",
+  "maj": "2026-12-07T10:06:12.516Z",
   "vars": {
    "--taille-sources": "0.98em",
    "bandeau": "vert",
