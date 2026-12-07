@@ -403,6 +403,10 @@ function renderArticle(ep) {
       }
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
     });
+    { // « Une remarque sur cet épisode ? » : juste avant « Au prochain numéro » (Bap, 4/12)
+      const cl = contactLigne(ep);
+      if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
+    }
     lay.append(toc, main, el('div'));
     w.append(lay);
 
@@ -565,6 +569,56 @@ function revenirLecture() {
   if (!retour) return; const { slug, y } = retour; oublierLecture();
   if (ROUTE() === slug) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   else { pendingY = y; ALLER(slug); }
+}
+
+/* ------------------------------------------------------------ contact : une remarque sur l'épisode (Bap, 4/12) */
+// une ligne discrète avant « Au prochain numéro » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
+// Envoi par FormSubmit (site.json « contact.action » = https://formsubmit.co/ajax/<code>) : l'adresse de Bap n'est jamais dans la page.
+const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
+function contactLigne(ep) {
+  const C = SITE.contact; if (!C) return null;
+  const p = el('p', 'contact-ligne');
+  p.append((C.phrase || 'Une remarque sur cet épisode ?') + ' ');
+  const b = el('button', 'contact-lien'); b.type = 'button'; b.innerHTML = CT_PLUME; b.append(el('span', null, C.lien || 'Écris-moi'));
+  b.onclick = () => ouvrirContact(ep);
+  p.append(b); return p;
+}
+let ctDlg = null;
+function ouvrirContact(ep) {
+  const C = SITE.contact || {};
+  if (!ctDlg) { ctDlg = el('dialog', 'contact-dlg'); document.body.append(ctDlg); ctDlg.addEventListener('click', e => { if (e.target === ctDlg) ctDlg.close(); }); }
+  const d = ctDlg, MAX = 8 * 1024 * 1024;
+  d.innerHTML = '<form class="contact-form" enctype="multipart/form-data">'
+    + '<button type="button" class="ct-x" aria-label="Fermer">×</button>'
+    + '<p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre"></h2>'
+    + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
+    + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
+    + '<div class="ct-champ"><span>' + (C.label_fichier || 'Un fichier') + ' <i>' + (C.fichier_aide || '(facultatif : image ou PDF, 8 Mo au maximum)') + '</i></span>'
+    + '<label class="ct-fichier"><input type="file" name="attachment" accept="image/*,.pdf"><b>Joindre un fichier</b><em></em></label></div>'
+    + '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
+    + '<input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="box">'
+    + '<input type="hidden" name="_subject"><input type="hidden" name="episode">'
+    + '<p class="ct-statut" role="status"></p>'
+    + '<div class="ct-actions"><button type="submit" class="ct-envoyer">' + (C.envoyer || 'Envoyer') + '</button></div></form>';
+  const f = d.querySelector('form'), st = d.querySelector('.ct-statut'), nom = f.querySelector('.ct-fichier em');
+  d.querySelector('.ct-titre').textContent = ep.title;
+  f._subject.value = 'À propos de : ' + ep.title; f.episode.value = ep.title;
+  const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
+  f.querySelector('.ct-x').onclick = () => d.close();
+  f.attachment.onchange = () => { const x = f.attachment.files[0]; nom.textContent = x ? x.name : ''; if (x && x.size > MAX) { say('Ce fichier dépasse 8 Mo : choisis-en un plus léger.', true); f.attachment.value = ''; nom.textContent = ''; } else say(''); };
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    if (!C.action) { say('Aperçu : l’envoi sera branché avant la mise en ligne.'); return; }
+    const b = f.querySelector('.ct-envoyer'); b.disabled = true; say('Envoi en cours…');
+    try {
+      const r = await fetch(C.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">Fermer</button></div>';
+      f.querySelectorAll('.ct-x,.ct-envoyer').forEach(x => x.onclick = () => d.close());
+    } catch (e) { b.disabled = false; say('L’envoi n’a pas abouti. Réessaie dans un instant.', true); }
+  };
+  d.showModal(); f.message.focus();
 }
 
 /* ------------------------------------------------------------ bulles au survol */

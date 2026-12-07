@@ -544,3 +544,34 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 /* « L’ouvrage à lire absolument » sur le modèle de « Au prochain numéro » (Bap 4/12) : fond beige, sans barre, étiquette tomate */
 .post .sources p.lecture{background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px;box-shadow:none}
 .post .sources p.lecture .lecture-titre{color:var(--tomate);margin:0 0 6px}
+
+/* contact : une remarque sur l'épisode (Bap 4/12) — ligne discrète + petite fenêtre */
+.contact-ligne{text-align:center;font:400 .95rem var(--police-titre);color:var(--encre-douce);margin:34px 0 -6px}
+.contact-lien{font:inherit;color:var(--sarcelle);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.contact-lien .ct-plume{width:18px;height:18px;vertical-align:-3px;margin-right:7px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.contact-lien:hover{color:var(--tomate)}
+.contact-dlg{border:0;padding:0;border-radius:var(--rayon);width:min(560px,calc(100vw - 32px));background:var(--papier-article);color:var(--encre);box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:calc(100dvh - 32px)}
+.contact-dlg::backdrop{background:rgba(20,24,24,.45)}
+.contact-form{position:relative;padding:28px 28px 24px;font-family:var(--police-titre)}
+.ct-x{position:absolute;top:10px;right:14px;border:0;background:none;font:300 1.9rem/1 var(--police-titre);color:var(--encre-douce);cursor:pointer;padding:4px 8px}
+.ct-kicker{margin:0 0 6px;font:600 .765rem var(--police-titre);letter-spacing:.08em;text-transform:uppercase;color:var(--tomate)}
+.ct-titre{margin:0 28px 18px 0;font:500 1.3rem/1.25 var(--police-titre);color:var(--encre)}
+.ct-merci{margin:0 0 18px;font:400 1rem/1.55 var(--police-titre)}
+.ct-champ{display:block;margin:0 0 16px}
+.ct-champ>span{display:block;margin-bottom:6px;font:500 .9rem var(--police-titre)}
+.ct-champ i{font-style:normal;font-weight:400;color:var(--encre-douce)}
+.ct-champ textarea,.ct-champ input[type=email]{width:100%;box-sizing:border-box;font:400 1rem/1.5 var(--police-titre);color:var(--encre);background:var(--papier);border:1px solid var(--filet);border-radius:8px;padding:10px 12px;resize:vertical}
+.ct-champ textarea:focus,.ct-champ input[type=email]:focus{outline:2px solid color-mix(in srgb,var(--sarcelle) 55%,transparent);outline-offset:1px;border-color:var(--sarcelle)}
+.ct-fichier{display:flex;align-items:center;gap:12px;cursor:pointer}
+.ct-fichier input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ct-fichier b{font:500 .9rem var(--police-titre);color:var(--sarcelle);border:1px dashed var(--sarcelle);border-radius:99px;padding:7px 16px}
+.ct-fichier:hover b,.ct-fichier input:focus-visible+b{background:var(--sarcelle-pale)}
+.ct-fichier em{font:400 .88rem var(--police-titre);font-style:normal;color:var(--encre-douce);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ct-piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-statut{min-height:1.3em;margin:0 0 10px;font:400 .9rem var(--police-titre);color:var(--encre-douce)}
+.ct-statut.err{color:var(--tomate)}
+.ct-actions{display:flex;justify-content:flex-end}
+.ct-envoyer{font:500 .95rem var(--police-titre);background:var(--sarcelle);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer}
+.ct-envoyer:disabled{opacity:.6;cursor:default}
+@media (max-width:600px){.contact-form{padding:24px 20px 20px}}
+.post .contact-ligne,.contact-ligne{text-align:center;hyphens:none}
