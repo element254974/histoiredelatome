@@ -224,7 +224,7 @@ function renderHome(anchor) {
     const grid = grids[!!e.hors_serie];
     const a = el('a', 'card'); a.href = '#' + e.slug;
     const ph = el('div', 'ph');
-    if (e.cover) { const im = el('img'); im.src = e.cover; im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
+    if (e.cover) { const im = el('img'); im.src = e.cover.replace(/\.jpg$/, '-vignette.jpg'); im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
     const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
