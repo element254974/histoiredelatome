@@ -745,5 +745,10 @@
   "debut": 2020,
   "titulaire": ""
  },
- "auteur_lien": "https://www.linkedin.com/in/bpelloux"
+ "auteur_lien": "https://www.linkedin.com/in/bpelloux",
+ "contact": {
+  "phrase": "Une remarque sur cet épisode ?",
+  "lien": "Écris-moi",
+  "action": "https://usebasin.com/f/db9859f7c897"
+ }
 }

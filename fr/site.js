@@ -597,7 +597,7 @@ function revenirLecture() {
 
 /* ------------------------------------------------------------ contact : une remarque sur l'épisode (Bap, 4/12) */
 // une ligne discrète avant « Au prochain numéro » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
-// Envoi par FormSubmit (site.json « contact.action » = https://formsubmit.co/ajax/<code>) : l'adresse de Bap n'est jamais dans la page.
+// Envoi par Basin (site.json « contact.action » = https://usebasin.com/f/<id>) : l'adresse de Bap n'est jamais dans la page.
 const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
 function contactLigne(ep) {
   if (!SITE.contact) return null; const C = contactCfg();
@@ -619,14 +619,13 @@ function ouvrirContact(ep) {
     + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
     + '<div class="ct-champ"><span>' + (C.label_fichier || 'Un fichier') + ' <i>' + (C.fichier_aide || '(facultatif : image ou PDF, 8 Mo au maximum)') + '</i></span>'
     + '<label class="ct-fichier"><input type="file" name="attachment" accept="image/*,.pdf"><b>Joindre un fichier</b><em></em></label></div>'
-    + '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
-    + '<input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="box">'
-    + '<input type="hidden" name="_subject"><input type="hidden" name="episode">'
+    + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
+    + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
     + '<p class="ct-statut" role="status"></p>'
     + '<div class="ct-actions"><button type="submit" class="ct-envoyer">' + (C.envoyer || 'Envoyer') + '</button></div></form>';
   const f = d.querySelector('form'), st = d.querySelector('.ct-statut'), nom = f.querySelector('.ct-fichier em');
   d.querySelector('.ct-titre').textContent = ep.title;
-  f._subject.value = 'À propos de : ' + ep.title; f.episode.value = ep.title;
+  f.sujet.value = 'À propos de : ' + ep.title; f.episode.value = ep.title;
   const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
   f.querySelector('.ct-x').onclick = () => d.close();
   f.attachment.onchange = () => { const x = f.attachment.files[0]; nom.textContent = x ? x.name : ''; if (x && x.size > MAX) { say('Ce fichier dépasse 8 Mo : choisis-en un plus léger.', true); f.attachment.value = ''; nom.textContent = ''; } else say(''); };
@@ -634,8 +633,10 @@ function ouvrirContact(ep) {
     ev.preventDefault();
     if (!C.action) { say('Aperçu : l’envoi sera branché avant la mise en ligne.'); return; }
     const b = f.querySelector('.ct-envoyer'); b.disabled = true; say('Envoi en cours…');
+    const fd = new FormData(f); const piege = fd.get('site_web'); fd.delete('site_web');   // champ piège : rempli seulement par les robots
+    if (!fd.get('attachment')?.size) fd.delete('attachment');
     try {
-      const r = await fetch(C.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      const r = piege ? { ok: true, json: async () => ({}) } : await fetch(C.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
       f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">Fermer</button></div>';
