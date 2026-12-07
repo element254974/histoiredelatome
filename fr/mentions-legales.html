@@ -21,6 +21,7 @@
   a { color: var(--sarcelle); }
   .retour { font: 500 .95rem var(--police-titre); text-decoration: none; display: inline-block; margin-bottom: 2rem; }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="dfec6ea7-c8d7-46ab-bc73-3be81fe321c7" data-domains="histoiredelatome.com" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <main>
@@ -38,11 +39,66 @@
   <p>Les textes, illustrations et mises en page de ce site sont la propriété de leur auteur, sauf mention contraire. Les documents d’archives reproduits restent la propriété de leurs détenteurs, cités dans les sources de chaque article. Toute reproduction sans autorisation est interdite, à l’exception des courtes citations accompagnées de leur source.</p>
 
   <h2>Données personnelles</h2>
-  <p>Ce site ne dépose aucun cookie et ne contient aucun outil de mesure d’audience ni de publicité. Les polices de caractères sont hébergées sur le site lui-même. Comme tout hébergeur, GitHub conserve temporairement des journaux techniques (adresse IP, page demandée) pour assurer le fonctionnement et la sécurité du service.</p>
+  <p>Ce site ne dépose aucun cookie et ne contient aucune publicité. Les polices de caractères sont hébergées sur le site lui-même. Comme tout hébergeur, GitHub conserve temporairement des journaux techniques (adresse IP, page demandée) pour assurer le fonctionnement et la sécurité du service.</p>
+  <p id="audience"><strong>Mesure d’audience.</strong> Pour savoir quels épisodes sont lus et jusqu’où, ce site utilise Umami (umami.is), un outil de mesure d’audience qui ne dépose aucun cookie et n’enregistre rien sur votre appareil. Il compte les pages vues, le site d’où vous venez, le type d’appareil et de navigateur, la langue et le pays, ainsi que quelques actions anonymes : progression de la lecture d’un épisode, clic sur un appel de note, ouverture et envoi du formulaire de contact. Les données sont anonymisées par Umami : elles ne permettent pas de vous identifier ni de vous suivre d’un site à l’autre, et ne servent qu’à produire des statistiques de fréquentation pour l’auteur. Elles ne sont ni cédées ni croisées avec d’autres données. Elles sont hébergées par Umami Cloud, dont les serveurs sont situés aux États-Unis et dans l’Union européenne, et conservées au plus six mois. Vous pouvez bloquer cette mesure avec le bloqueur de contenu de votre navigateur, sans aucune conséquence sur la lecture du site.</p>
   <p id="contact"><strong>Formulaire de contact.</strong> Seules les données que vous choisissez d’envoyer avec le formulaire « Une remarque sur cet épisode ? » sont collectées : votre message, l’épisode concerné, et, si vous les fournissez, votre adresse électronique et des fichiers joints. Elles servent uniquement à lire votre message et, si vous le souhaitez, à vous répondre. Elles ne sont ni publiées, ni cédées, ni utilisées à d’autres fins. Le formulaire est transmis par le service Basin (usebasin.com), qui conserve les messages pour le compte de l’auteur ; ils peuvent être hébergés hors de l’Union européenne. Les messages sont supprimés lorsqu’ils ne sont plus utiles, et au plus tard deux ans après le dernier échange.</p>
   <p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et libertés », vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant via ce même formulaire. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p>
 </main>
 <script src="typo.js"></script>
 <script>window.typoFr && window.typoFr(document.body);</script>
+<script>/* Mesure d'audience (Umami, sans cookie) : quelques événements anonymes.
+   Ajouté par publier.py au site public seulement (jamais dans la maquette Claude).
+   Noms visibles dans Umami > Événements : « Lecture 25 % », « Lecture 50 % », « Lecture 75 % »,
+   « Lecture complète », « Clic Écris-moi », « Message envoyé », « Clic note ». */
+(function () {
+  var file = [];
+  function envoie(nom, donnees) {
+    if (window.umami && umami.track) umami.track(nom, donnees);
+    else if (file.length < 20) file.push([nom, donnees]);   // le script Umami n'est pas encore chargé
+  }
+  var attente = setInterval(function () {
+    if (window.umami && umami.track) { clearInterval(attente); file.splice(0).forEach(function (e) { umami.track(e[0], e[1]); }); }
+  }, 1000);
+  setTimeout(function () { clearInterval(attente); }, 30000);   // bloqué (bloqueur de publicité…) : on abandonne
+  function episode() { var a = document.querySelector('#view article.post[data-slug]'); return a ? a.dataset.slug : ''; }
+
+  // Profondeur de lecture : 25, 50, 75 et 100 % du récit (jusqu'aux notes et sources), une fois par page vue.
+  var post = null, faits = {}, prevu = false;
+  function lecture() {
+    prevu = false;
+    var a = document.querySelector('#view article.post[data-slug]');
+    if (!a) { post = null; return; }
+    if (a !== post) { post = a; faits = {}; }   // nouvel épisode affiché (ou même épisode rouvert) : nouvelle page vue
+    var fin = a.querySelector('.contact-ligne, details.notes, details.sources, aside.next');
+    var r = a.getBoundingClientRect(), bas = fin ? fin.getBoundingClientRect().top : r.bottom, h = bas - r.top;
+    if (h <= 0) return;
+    var p = (innerHeight - r.top) / h;   // part du récit déjà passée au-dessus du bas de l'écran
+    [25, 50, 75, 100].forEach(function (s) {
+      if (p >= s / 100 && !faits[s]) { faits[s] = 1; envoie(s === 100 ? 'Lecture complète' : 'Lecture ' + s + ' %', { episode: a.dataset.slug }); }
+    });
+  }
+  addEventListener('scroll', function () { if (!prevu) { prevu = true; requestAnimationFrame(lecture); } }, { passive: true });
+
+  // Clics sur « Écris-moi » et sur un appel de note [n]
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('.contact-lien, .fn-ref');
+    if (!t) return;
+    if (t.classList.contains('contact-lien')) envoie('Clic Écris-moi', { episode: episode() });
+    else envoie('Clic note', { episode: episode(), note: (t.textContent || '').replace(/\D/g, '') });
+  }, true);
+
+  // Message envoyé : la fenêtre de contact affiche son « Merci » seulement après un envoi réussi
+  var merci = null;
+  function guette(d) {
+    new MutationObserver(function () {
+      var m = d.querySelector('.ct-merci');
+      if (m && m !== merci) { merci = m; envoie('Message envoyé', { episode: episode() }); }
+    }).observe(d, { childList: true, subtree: true });
+  }
+  new MutationObserver(function () {
+    var d = document.querySelector('body > dialog.contact-dlg');
+    if (d && !d.dataset.mesure) { d.dataset.mesure = '1'; guette(d); }
+  }).observe(document.body, { childList: true });
+})();</script>
 </body>
 </html>

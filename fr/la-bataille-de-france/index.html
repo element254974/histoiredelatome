@@ -34,6 +34,7 @@
 <style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 #view:empty{min-height:100vh}body:has(#view:empty)>header,body:has(#view:empty)>footer{visibility:hidden}
 footer .mentions{font-size:.8rem;opacity:.75;padding-top:.3rem}footer .mentions a{color:inherit}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="dfec6ea7-c8d7-46ab-bc73-3be81fe321c7" data-domains="histoiredelatome.com" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body data-vue="article">
 <header class="bar">
@@ -65,5 +66,59 @@ Demain, comme aujourd’hui, je parlerai à la Radio de Londres.</p>
 <script src="emblem.js"></script>
 <script src="site.js"></script>
 <script src="reglages.js"></script>
+<script>/* Mesure d'audience (Umami, sans cookie) : quelques événements anonymes.
+   Ajouté par publier.py au site public seulement (jamais dans la maquette Claude).
+   Noms visibles dans Umami > Événements : « Lecture 25 % », « Lecture 50 % », « Lecture 75 % »,
+   « Lecture complète », « Clic Écris-moi », « Message envoyé », « Clic note ». */
+(function () {
+  var file = [];
+  function envoie(nom, donnees) {
+    if (window.umami && umami.track) umami.track(nom, donnees);
+    else if (file.length < 20) file.push([nom, donnees]);   // le script Umami n'est pas encore chargé
+  }
+  var attente = setInterval(function () {
+    if (window.umami && umami.track) { clearInterval(attente); file.splice(0).forEach(function (e) { umami.track(e[0], e[1]); }); }
+  }, 1000);
+  setTimeout(function () { clearInterval(attente); }, 30000);   // bloqué (bloqueur de publicité…) : on abandonne
+  function episode() { var a = document.querySelector('#view article.post[data-slug]'); return a ? a.dataset.slug : ''; }
+
+  // Profondeur de lecture : 25, 50, 75 et 100 % du récit (jusqu'aux notes et sources), une fois par page vue.
+  var post = null, faits = {}, prevu = false;
+  function lecture() {
+    prevu = false;
+    var a = document.querySelector('#view article.post[data-slug]');
+    if (!a) { post = null; return; }
+    if (a !== post) { post = a; faits = {}; }   // nouvel épisode affiché (ou même épisode rouvert) : nouvelle page vue
+    var fin = a.querySelector('.contact-ligne, details.notes, details.sources, aside.next');
+    var r = a.getBoundingClientRect(), bas = fin ? fin.getBoundingClientRect().top : r.bottom, h = bas - r.top;
+    if (h <= 0) return;
+    var p = (innerHeight - r.top) / h;   // part du récit déjà passée au-dessus du bas de l'écran
+    [25, 50, 75, 100].forEach(function (s) {
+      if (p >= s / 100 && !faits[s]) { faits[s] = 1; envoie(s === 100 ? 'Lecture complète' : 'Lecture ' + s + ' %', { episode: a.dataset.slug }); }
+    });
+  }
+  addEventListener('scroll', function () { if (!prevu) { prevu = true; requestAnimationFrame(lecture); } }, { passive: true });
+
+  // Clics sur « Écris-moi » et sur un appel de note [n]
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('.contact-lien, .fn-ref');
+    if (!t) return;
+    if (t.classList.contains('contact-lien')) envoie('Clic Écris-moi', { episode: episode() });
+    else envoie('Clic note', { episode: episode(), note: (t.textContent || '').replace(/\D/g, '') });
+  }, true);
+
+  // Message envoyé : la fenêtre de contact affiche son « Merci » seulement après un envoi réussi
+  var merci = null;
+  function guette(d) {
+    new MutationObserver(function () {
+      var m = d.querySelector('.ct-merci');
+      if (m && m !== merci) { merci = m; envoie('Message envoyé', { episode: episode() }); }
+    }).observe(d, { childList: true, subtree: true });
+  }
+  new MutationObserver(function () {
+    var d = document.querySelector('body > dialog.contact-dlg');
+    if (d && !d.dataset.mesure) { d.dataset.mesure = '1'; guette(d); }
+  }).observe(document.body, { childList: true });
+})();</script>
 </body>
 </html>
