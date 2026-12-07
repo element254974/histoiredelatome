@@ -663,6 +663,17 @@
    "Texte à venir."
   ]
  },
+ "apropos_encart_3": {
+  "kicker": "Les coulisses de la série",
+  "question": "Un clin d’œil",
+  "paragraphes": [
+   "Le titre de la série est un clin d’œil à <em>Une brève histoire du temps</em>, de Stephen Hawking, l’un des plus grands physiciens théoriciens du XXe siècle. J’ai toujours admiré sa façon de rendre accessibles les idées scientifiques les plus ardues, sans jamais sacrifier la rigueur.",
+   "Qu’on se rassure : il ne s’agit en aucun cas de me comparer à lui ! Ce titre est un hommage, rien de plus. Cette série naît simplement de la même envie : raconter l’épopée de l’énergie nucléaire de façon claire, accessible et agréable à lire, pour que chacun puisse la suivre, qu’il soit passionné de sciences ou simplement curieux."
+  ],
+  "liens": {
+   "Une brève histoire du temps": "https://editions.flammarion.com/une-breve-histoire-du-temps/9782081452015"
+  }
+ },
  "pied": "Écrit, illustré et mis en page par Bertrand Pelloux",
  "libelles": {
   "lecture": "min de lecture",

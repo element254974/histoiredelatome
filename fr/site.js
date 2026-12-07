@@ -242,7 +242,7 @@ function renderHome(anchor) {
   const w3 = el('div', 'wrap'); ab.append(w3);
   w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
   // encarts dépliables d'À propos : site.json « apropos_encart », « apropos_encart_2 »…
-  for (const [cle, id] of [['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
+  for (const [cle, id] of [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
   const ae = SITE[cle];
   if (ae && ae.paragraphes && ae.paragraphes.length) {
     const d = el('details', 'encart encart-apropos'); d.id = id;
@@ -258,6 +258,7 @@ function renderHome(anchor) {
     if (surcharge) String(corps).split(/\n{2,}/).map(x => x.trim()).filter(Boolean).forEach(t => b.append(el('p', null, typo(t))));
     else ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
     tag(b, 'corps', [...b.children].map(p => p.textContent).join('\n\n'));
+    lienEncart(b, ae.liens);   // titres d'ouvrages : italique + lien, même après une retouche en mode Texte
     d.append(s, b); w3.append(d);
   }
   }
@@ -449,6 +450,7 @@ function renderArticle(ep) {
     if (EPS[i + 1]) pg.append(mk(EPS[i + 1], L.suivant + ' →', 'nx'));
     main.append(pg);   // centré sur le corps de l’article (Bap, 4/12)
     window.typoFr?.(w);   // espaces insécables : toujours appliquées, quel que soit le texte
+    collerNotes(w);
     view.replaceChildren(w);
     document.body.dataset.vue = 'article';
     document.title = `${ep.title} · ${typo(SITE.titre)}`;
@@ -708,4 +710,35 @@ addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
 
 
 boot();
+}
+
+// Appel de note [n] : jamais seul en début de ligne (Bap, 7/12) — le dernier mot et la note forment un bloc insécable
+function collerNotes(root) {
+  root.querySelectorAll('.fn').forEach(fn => {
+    if (fn.parentElement.closest('.fn-mot')) return;
+    const p = fn.previousSibling; if (!p) return;
+    const box = document.createElement('span'); box.className = 'fn-mot';
+    if (p.nodeType === 3) {
+      const m = p.nodeValue.match(/(\S+)$/); if (!m) return;
+      const mot = p.splitText(p.nodeValue.length - m[1].length);
+      fn.before(box); box.append(mot, fn);
+    } else if (p.nodeType === 1 && !p.matches('.fn, .fn-mot') && (p.textContent || '').length < 60) {
+      fn.before(box); box.append(p, fn);
+    }
+  });
+}
+
+// Encarts d'À propos : « liens » de site.json = { "texte exact": "url" } → première occurrence en italique et cliquable
+function lienEncart(root, liens) {
+  for (const [txt, url] of Object.entries(liens || {})) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      const i = n.nodeValue.indexOf(txt); if (i < 0 || n.parentElement.closest('a')) continue;
+      const mid = n.splitText(i); mid.splitText(txt.length);
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      if (mid.parentElement.closest('em, i')) { mid.before(a); a.append(mid); }
+      else { const em = document.createElement('em'); mid.before(a); a.append(em); em.append(mid); }
+      break;
+    }
+  }
 }
