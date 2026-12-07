@@ -64,6 +64,12 @@ L’uranium naturel est composé principalement de deux isotopes, l’uranium 23
    Noms visibles dans Umami > Événements : « Lecture 25 % », « Lecture 50 % », « Lecture 75 % »,
    « Lecture complète », « Clic Écris-moi », « Message envoyé », « Clic note ». */
 (function () {
+  // Ne pas compter ses propres visites (Bap, 7/12) : ouvrir une fois histoiredelatome.com/fr/?ne-pas-me-compter
+  // sur chaque appareil et navigateur ; ?me-compter annule. Umami lit ce réglage (localStorage umami.disabled).
+  try {
+    if (/[?&]ne-pas-me-compter\b/.test(location.search)) localStorage.setItem('umami.disabled', '1');
+    if (/[?&]me-compter\b/.test(location.search) && !/ne-pas-me-compter/.test(location.search)) localStorage.removeItem('umami.disabled');
+  } catch (e) {}
   var file = [];
   function envoie(nom, donnees) {
     if (window.umami && umami.track) umami.track(nom, donnees);
