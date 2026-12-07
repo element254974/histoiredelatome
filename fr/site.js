@@ -621,7 +621,6 @@ function ouvrirContact(ep) {
     + '<label class="ct-fichier"><input type="file" name="attachment" accept="image/*,.pdf"><b>Joindre un fichier</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
     + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
-    + '<p class="ct-rgpd">' + C.rgpd + ' <a href="mentions-legales.html#contact" target="_blank" rel="noopener">En savoir plus</a></p>'
     + '<p class="ct-statut" role="status"></p>'
     + '<div class="ct-actions"><button type="submit" class="ct-envoyer">' + (C.envoyer || 'Envoyer') + '</button></div></form>';
   const f = d.querySelector('form'), st = d.querySelector('.ct-statut'), nom = f.querySelector('.ct-fichier em');
