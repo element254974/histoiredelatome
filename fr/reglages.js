@@ -197,7 +197,8 @@ function render() {
     else {
       const CHAMPS = [['phrase', 'Phrase sous l’épisode'], ['lien', 'Lien cliquable'], ['kicker', 'Petit titre de la fenêtre'],
         ['label_message', 'Intitulé du message'], ['placeholder', 'Texte d’aide dans le message'], ['label_email', 'Intitulé de l’adresse mail'], ['facultatif', 'Précision sous l’adresse mail'],
-        ['label_fichier', 'Intitulé du fichier'], ['fichier_aide', 'Précision sous le fichier'], ['envoyer', 'Bouton d’envoi'], ['merci', 'Message de remerciement'], ['merci_suite', 'Suite du remerciement']];
+        ['label_fichier', 'Intitulé du fichier'], ['fichier_aide', 'Précision sous le fichier'], ['joindre', 'Bouton pour joindre'], ['envoyer', 'Bouton d’envoi'],
+        ['kicker_merci', 'Après envoi : petit titre (vide = le même qu’avant)'], ['merci', 'Après envoi : titre'], ['merci_suite', 'Après envoi : texte'], ['fermer', 'Après envoi : bouton']];
       const brouillon = { ...T.def, ...(A.site().contact || {}), ...T.textes };
       body.append(el('p', 'rg-h', 'Textes du formulaire de contact'));
       body.append(el('p', null, 'Modifie les textes ci-dessous, puis « Enregistrer les textes ». Laisse un champ vide pour revenir au texte d’origine.'));

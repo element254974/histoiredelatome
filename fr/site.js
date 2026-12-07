@@ -41,7 +41,7 @@ const CT_DEF = {
   label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
   label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
   label_fichier: 'Des fichiers', fichier_aide: '(facultatif : images ou PDF, 10 Mo au total)',
-  rgpd: 'Ton message est transmis par le service Basin et sert seulement à te répondre.', envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.' };
+  rgpd: 'Ton message est transmis par le service Basin et sert seulement à te répondre.', envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Fermer', joindre: 'Joindre' };
 const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
 const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
 const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
@@ -163,9 +163,15 @@ function ALLER(cible) {
 }
 document.addEventListener('click', ev => {
   if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-  const a = ev.target.closest('a[href^="#"]'); if (!a || a.dataset.anchor) return;
-  ev.preventDefault(); ALLER(a.getAttribute('href').slice(1));
+  const a = ev.target.closest('a[href^="#"], a[href^="/fr/"]'); if (!a || a.dataset.anchor) return;
+  const h = a.getAttribute('href'), m = h.match(/^\/fr\/([a-z0-9-]+)\/$/);
+  if (h[0] !== '#' && !(m && EPS.some(e => e.slug === m[1]))) return;
+  ev.preventDefault(); ALLER(h[0] === '#' ? h.slice(1) : m[1]);
 });
+// Référencement (7/12) : les liens vers un épisode deviennent de vraies adresses (/fr/slug/), que Google suit.
+const LIENS_PROPRES = root => root.querySelectorAll('a[href^="#"]:not([data-anchor])').forEach(a => {
+  const s = a.getAttribute('href').slice(1); if (EPS.some(e => e.slug === s)) a.setAttribute('href', '/fr/' + s + '/'); });
+new MutationObserver(() => LIENS_PROPRES(view)).observe(view, { childList: true, subtree: true });
 addEventListener('popstate', route);
 addEventListener('hashchange', () => { if (EPS.some(e => e.slug === location.hash.slice(1))) history.replaceState(null, '', '/fr/' + location.hash.slice(1) + '/'); route(); });
 // ancienne adresse /#slug : on passe à /slug/
@@ -619,7 +625,7 @@ function ouvrirContact(ep) {
     + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
     + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
     + '<div class="ct-champ"><span>' + (C.label_fichier || 'Des fichiers') + ' <i>' + (C.fichier_aide || '(facultatif : images ou PDF, 10 Mo au total)') + '</i></span>'
-    + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>Joindre</b><em></em></label></div>'
+    + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>' + (C.joindre || 'Joindre') + '</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
     + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
     + '<p class="ct-statut" role="status"></p>'
@@ -641,7 +647,7 @@ function ouvrirContact(ep) {
       const r = piege ? { ok: true, json: async () => ({}) } : await fetch(C.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
-      f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">Fermer</button></div>';
+      f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker_merci || C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">' + (C.fermer || 'Fermer') + '</button></div>';
       f.querySelectorAll('.ct-x,.ct-envoyer').forEach(x => x.onclick = () => d.close());
     } catch (e) { b.disabled = false; say('L’envoi n’a pas abouti. Réessaie dans un instant.', true); }
   };
@@ -664,7 +670,7 @@ function showPop(t) {
     if (ep && ep.slug !== ROUTE()) f.append(document.createTextNode(` (${L.encart_dans} « ${ep.title} »)`));
     pop.append(f);
   } else if (t.classList.contains('xref')) {
-    const ep = EPS.find(e => '#' + e.slug === t.getAttribute('href')); if (!ep) return;
+    const ep = EPS.find(e => ['#' + e.slug, '/fr/' + e.slug + '/'].includes(t.getAttribute('href'))); if (!ep) return;
     if (ep.cover) { const im = el('img'); im.src = ep.cover; im.alt = ''; pop.append(im); }
     pop.append(el('span', 'from', `${ep.numero} · ${ep.date}`), el('b', null, ep.title), document.createTextNode(ep.subtitle));
   } else if (t.classList.contains('fn-ref')) {
