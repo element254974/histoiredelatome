@@ -92,7 +92,7 @@ function fission(svg, o) {
     if (o.eclat) {
       const h = seg(t, .44, .7), r = seg(t, .46, .8);
       place(halo, x, y, .3 + ease(h) * 1.1, t > .44 ? Math.sin(h * Math.PI) : 0);
-      place(onde, x, y, .4 + ease(r) * 1.9, t > .46 ? (1 - r) * .9 : 0); onde.setAttribute('stroke-width', (3.5 * (1 - r) + .5).toFixed(2));
+      place(onde, x, y, .4 + ease(r) * 1.7, t > .46 ? (1 - r) * .9 : 0); onde.setAttribute('stroke-width', (3.5 * (1 - r) + .5).toFixed(2));
     }
     const f = seg(t, .45, .62); place(star, x, y, .3 + ease(f) * .9, o.etoile !== false && t > .45 ? Math.sin(f * Math.PI) : 0);   // B : pas d'étoile (Bap, 7/12)
     gam.forEach(p => p.setAttribute('stroke-dashoffset', (p.L * (1 - ease(seg(t, .46, .7)))).toFixed(1)));
@@ -125,19 +125,20 @@ window.reactionChaine = (svg, cleanup) => {
 { const s = svg; defs(s); svg.parentNode.querySelector('.chaine-etape')?.remove();
   const cpt = document.createElement('p'); cpt.className = 'chaine-etape'; cpt.setAttribute('aria-live', 'off'); svg.after(cpt);
   const D = 3000, CAP = .3 * D, V = .17, vit = V * D;   // durée d'une fission (ms), capture, vitesse (px/ms)
+  const NR = 28, NN = 54;   // tous les noyaux de la même taille (Bap, 7/12)
   const G1 = [145, 200];
   const G2 = [[290, 110], [290, 290]];
-  const G3 = [[467, 55, 0], [467, 165, 0], [467, 305, 1]];          // x, y, noyau de 2e génération d'où vient le neutron
+  const G3 = [[467, 64, 0], [467, 160, 0], [467, 298, 1]];          // x, y, noyau de 2e génération d'où vient le neutron
   const fuites2 = [[[640, 110]], [[640, 230], [640, 400]]];        // neutrons de 2e génération qui s'échappent
   const base = { etoile: false, style: 'plat', gamma: false, fade: .8, trail: false, entre: true, eclat: true, lin: true, rn: 6, vit };
   const ev = [];   // [début (ms), fonction]
-  ev.push([0, fission(s, { ...base, from: [G1[0] - .3 * vit, G1[1]], at: G1, R: 34, n: 70, seed: 5, axe: -60, dist: 26,
+  ev.push([0, fission(s, { ...base, from: [G1[0] - .3 * vit, G1[1]], at: G1, R: NR, n: NN, seed: 5, axe: -60, dist: 20,
     outs: [...G2, [640, 200]] })]);
   const outs2 = G2.map((c, i) => [...G3.filter(g => g[2] === i).map(([a, b]) => [a, b]), ...fuites2[i]]);
-  G2.forEach(([x, y], i) => ev.push([ev[0][0] + ev[0][1].arr[i] * D - CAP, fission(s, { ...base, cache: true, from: G1, at: [x, y], R: 27, n: 50, seed: 21 + i * 5, axe: -60 + i * 70, dist: 20,
+  G2.forEach(([x, y], i) => ev.push([ev[0][0] + ev[0][1].arr[i] * D - CAP, fission(s, { ...base, cache: true, from: G1, at: [x, y], R: NR, n: NN, seed: 21 + i * 5, axe: -60 + i * 70, dist: 20,
     outs: outs2[i] })]));
   G3.forEach(([x, y, i], j) => { const [t1, f1] = ev[1 + i], rang = outs2[i].findIndex(c => c[0] === x && c[1] === y);
-    ev.push([t1 + f1.arr[rang] * D - CAP, fission(s, { ...base, cache: true, from: G2[i], at: [x, y], R: 22, n: 38, rn: 5, seed: 40 + j * 7, axe: -70 + j * 40, dist: 16,
+    ev.push([t1 + f1.arr[rang] * D - CAP, fission(s, { ...base, cache: true, from: G2[i], at: [x, y], R: NR, n: NN, seed: 40 + j * 7, axe: -70 + j * 40, dist: 20,
       outs: [-26, 0, 26].map(d => [640, y + d * 1.4]) })]); });
   const total = Math.max(...ev.map(([t0, f]) => t0 + D * Math.max(1, ...f.arr))) + 600;
   boucle(s, total, t => {
