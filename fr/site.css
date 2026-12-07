@@ -577,3 +577,4 @@ footer #foot a.lien-auteur{color:inherit;text-decoration:underline;text-underlin
 .post .contact-ligne,.contact-ligne{text-align:center;hyphens:none}
 /* notes dans la marge et dans la bulle : alignées à gauche, jamais justifiées (Bap 7/12) */
 .post .fn-note,.post .fn-note *,.pop .fn-note,.pop .fn-note *{text-align:left!important;hyphens:manual}
+.ct-rgpd{margin:4px 0 10px;font:400 .8rem/1.45 var(--police-titre);color:var(--encre-douce)}.ct-rgpd a{color:inherit}

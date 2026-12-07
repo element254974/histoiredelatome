@@ -41,7 +41,7 @@ const CT_DEF = {
   label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
   label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
   label_fichier: 'Un fichier', fichier_aide: '(facultatif : image ou PDF, 10 Mo au maximum)',
-  envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.' };
+  rgpd: 'Ton message est transmis par le service Basin et sert seulement à te répondre.', envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.' };
 const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
 const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
 const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
@@ -621,6 +621,7 @@ function ouvrirContact(ep) {
     + '<label class="ct-fichier"><input type="file" name="attachment" accept="image/*,.pdf"><b>Joindre un fichier</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
     + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
+    + '<p class="ct-rgpd">' + C.rgpd + ' <a href="mentions-legales.html#contact" target="_blank" rel="noopener">En savoir plus</a></p>'
     + '<p class="ct-statut" role="status"></p>'
     + '<div class="ct-actions"><button type="submit" class="ct-envoyer">' + (C.envoyer || 'Envoyer') + '</button></div></form>';
   const f = d.querySelector('form'), st = d.querySelector('.ct-statut'), nom = f.querySelector('.ct-fichier em');
