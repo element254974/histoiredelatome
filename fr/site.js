@@ -419,10 +419,13 @@ function renderArticle(ep) {
     // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
     // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
-    main.querySelectorAll('.renvoi').forEach(n => n.replaceWith('👉'));   // versions retouchées en ligne enregistrées avec la flèche
+    main.querySelectorAll('.renvoi').forEach(n => n.replaceWith((n.querySelector('.renvoi-av')?.textContent || '') + '👉'));   // versions retouchées en ligne enregistrées avec la flèche
     { const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('👉') ? 1 : 2 }); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
-      ns.forEach(n => { const parts = n.nodeValue.split('👉'); const f = document.createDocumentFragment();
-        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi"><span class="fl-renvoi" role="img" aria-label="voir" style="display:inline-block;width:.95em;height:.95em;border-radius:.23em;background:#1f6461;background:var(--sarcelle,#1f6461);vertical-align:-.12em;margin-left:.3em;position:relative"></span>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
+      // la parenthèse (ou le crochet) ouvrante qui précède la flèche reste collée à elle : jamais « ( » seule en fin de ligne (Bap, 8/12)
+      ns.forEach(n => { const parts = n.nodeValue.split('👉'); const f = document.createDocumentFragment(); let av = '';
+        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi">' + (av ? '<span class="renvoi-av">' + av + '</span>' : '') + '<span class="fl-renvoi" role="img" aria-label="voir" style="display:inline-block;width:.95em;height:.95em;border-radius:.23em;background:#1f6461;background:var(--sarcelle,#1f6461);vertical-align:-.12em;margin-left:.3em;position:relative"></span>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
+          av = '';
+          if (i < parts.length - 1) { const m = x.match(/[(\[][\s\u00a0\u202f]*$/); if (m) { av = m[0].trim(); x = x.slice(0, m.index); } }
           if (x) f.append(x); });
         n.replaceWith(f); }); }
     // flèche façon emoji ➡️ : SVG en ligne, net à toutes les tailles
