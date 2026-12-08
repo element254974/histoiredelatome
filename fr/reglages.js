@@ -53,7 +53,7 @@ const TAILLES = [
 const GRAISSES = [['--graisse-titre', 'Épaisseur des titres'], ['--graisse-sous-titre', 'Épaisseur du sous-titre']];
 
 let saved = {}, cur = {}, dbDoc = null, canSave = false;
-const style = el('style'); document.body.append(style);   // après theme.css pour l'emporter
+const style = el('style'); style.id = 'rg-style'; document.body.append(style);   // après theme.css pour l'emporter
 const fontsLoaded = new Set(['Jost', 'Newsreader']);
 
 function loadFont(name) {
