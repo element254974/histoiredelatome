@@ -134,6 +134,7 @@ function boot() {
       }
       // style du bandeau d'accueil (site.json, remplacé par les Réglages s'ils en ont un)
       window.SITE_BANDEAU = s.accueil?.bandeau || 'vert';
+      window.SITE_DATE = s.article?.date_ce_jour_la === 'ephemeride-ancienne' ? 'ancienne' : '';
       if (!window.RG?.cur?.bandeau) document.documentElement.dataset.bandeau = window.SITE_BANDEAU;
       window.SITE_FRISE = s.accueil?.frise || 'papier';
       if (!window.RG?.cur?.frise) document.documentElement.dataset.frise = window.SITE_FRISE;

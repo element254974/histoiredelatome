@@ -72,7 +72,9 @@ function apply(vars) {
     if (k.startsWith('--police-')) { const f = String(v).match(/^"([^"]+)"/); if (f) loadFont(f[1]); }
     (COULEURS.some(c => c[0] === k) ? light : all).push(`${k}:${clean(v)}`);
   }
-  if (vars.date) document.documentElement.dataset.date = vars.date; else delete document.documentElement.dataset.date;
+  // date par défaut = celle de site.json (SITE_DATE) ; tant qu'elle n'est pas connue, garder celle posée dans la page (évite le flash de l'ancienne éphéméride, Bap 8/12)
+  const dd = vars.date || window.SITE_DATE;
+  if (dd) document.documentElement.dataset.date = dd; else if (window.SITE_DATE !== undefined) delete document.documentElement.dataset.date;
   document.documentElement.dataset.bandeau = vars.bandeau || window.SITE_BANDEAU || 'vert';
   document.documentElement.dataset.frise = vars.frise || window.SITE_FRISE || 'papier'; window.ATOME?.placeFrise?.();
   if (vars.rubrique) document.documentElement.dataset.rubrique = vars.rubrique; else delete document.documentElement.dataset.rubrique;
