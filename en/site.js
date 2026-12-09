@@ -373,6 +373,7 @@ function renderArticle(ep) {
     meta.append(el('span', ep.publication ? null : 'manque', (ep.publication ? pubFr(ep.publication) : L.publication_manquante) + par));
     if (A.temps_de_lecture !== false) meta.append(el('span', null, `${ep.minutes} ${L.lecture}`));
     head.append(meta, el('h1', null, ep.title), el('p', 'sub', ep.subtitle));
+    if (ep.fr) { const o = el('p', 'original', (L.ecrit_en_francais || 'Originally written in French') + ' · '); const a = el('a', null, L.lire_original || 'Read the original'); a.href = '/fr/' + ep.fr + '/'; a.hreflang = 'fr'; o.append(a); head.append(o); }
     if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = `Cover: ${ep.numero ? ep.numero + ', ' : ''}“${ep.title}”`; f.append(im); w.append(f); }
 
     const lay = el('div', 'layout');
