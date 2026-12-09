@@ -1,0 +1,753 @@
+{
+/* Une brève histoire de l'atome : navigation, frise, bulles, notes, sommaire.
+   Les textes du site viennent de site.json, la liste des épisodes de articles/index.json
+   (généré par build.py à partir des fichiers Word). */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const view = $('#view');
+let SITE = {}, EPS = [], pendingAnchor = null, pendingY = null, cleanup = [];
+const typo = s => s.replace(/'/g, '’');
+
+/* Bouton mode clair / sombre (en-tête) : suit l'appareil par défaut ; le choix du lecteur est retenu.
+   Attribut propre (data-mode) + color-scheme en style : la page hôte peut gérer data-theme de son côté. */
+(() => {
+  const b = $('#theme-btn'); if (!b) return;
+  const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  const sombre = () => {
+    if (root.dataset.mode) return root.dataset.mode === 'dark';
+    const cs = getComputedStyle(root).colorScheme.trim();
+    return cs === 'dark' ? true : cs === 'light' ? false : mq.matches;
+  };
+  const maj = () => { const d = sombre(); root.classList.toggle('mode-sombre', d); b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); };
+  b.onclick = () => {
+    const t = sombre() ? 'light' : 'dark';
+    root.dataset.mode = t; root.style.setProperty('color-scheme', t, 'important');
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    maj();
+  };
+  mq.addEventListener?.('change', maj);
+  new MutationObserver(maj).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  maj();
+})();
+
+
+/* Textes modifiés en ligne (mode édition) : stockés dans la base, collection « articles ».
+   Ils remplacent la version issue du fichier Word tant qu'ils existent. */
+const OVR = {};
+let FRISE_OVR = null;
+const TXT = {};   // textes de l'accueil modifiés en ligne (document reglages/accueil)
+const CT_DEF = {
+  phrase: 'Une remarque sur cet épisode ?', lien: 'Écris-moi', kicker: 'Une remarque',
+  label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
+  label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
+  label_fichier: 'Des fichiers', fichier_aide: '(facultatif : images ou PDF, 10 Mo au total)',
+  rgpd: 'Ton message est transmis par le service Basin et sert seulement à te répondre.', envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Close', joindre: 'Joindre' };
+const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
+const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
+const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
+const TAILLES = {};   // taille des images choisie en ligne (document reglages/images {tailles:{'slug/image3':'large'|'pleine'}})
+const PUB = {};   // dates de publication saisies en ligne (document reglages/publications)   // frise modifiée en ligne (document reglages/frise)
+async function loadOverrides() {
+  try {
+    const use = window.claude?.use; if (!use) return;
+    const db = await Promise.race([use('db'), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (!db) return;
+    const q = await Promise.race([db.collection('articles').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    q?.docs.forEach(d => { if (d.exists) OVR[d.id] = d.data(); });
+    const f = await Promise.race([db.doc('reglages/frise').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (f?.exists) FRISE_OVR = f.data();
+    const ac = await Promise.race([db.doc('reglages/accueil').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (ac?.exists) Object.assign(TXT, ac.data().textes || {});
+    if (TXT.titre) TXT.titre = TXT.titre.replace(/(\S)(of\s+the\s+atom)$/i, '$1 $2');   // titre enregistré sans l'espace du retour à la ligne
+    const ct = await Promise.race([db.doc('reglages/contact').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (ct?.exists) Object.assign(CTXT, ct.data().textes || {});
+    const pb = await Promise.race([db.doc('reglages/publications').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (pb?.exists) Object.assign(PUB, pb.data().dates || {});
+    const im = await Promise.race([db.doc('reglages/images').get(), new Promise(r => setTimeout(() => r(null), 4000))]);
+    if (im?.exists) Object.assign(TAILLES, im.data().tailles || {});
+  } catch (e) {}
+}
+function patchEps() {
+  EPS.forEach(e => {
+    if (!e._orig) e._orig = { title: e.title, subtitle: e.subtitle, publication: e.publication };
+    e.publication = PUB[e.slug] ?? e._orig.publication;
+    const o = OVR[e.slug];
+    e.title = o?.titre || e._orig.title; e.subtitle = o?.sous_titre ?? e._orig.subtitle;
+  });
+}
+// nettoie un HTML enregistré : pas de script, pas d'attribut on…, pas de lien javascript:
+function sanitize(html) {
+  const t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll('script,iframe,object,embed,link,meta,style,form,input,textarea').forEach(n => n.remove());
+  t.content.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+    if (/^on/i.test(a.name) || (/^(href|src|xlink:href)$/i.test(a.name) && /^\s*(javascript|data:text)/i.test(a.value))) n.removeAttribute(a.name);
+  }));
+  return t.innerHTML;
+}
+window.ATOME = { OVR, patchEps, rerender: () => route(), episode: () => EPS.find(e => e.slug === ROUTE()),
+  frise: () => FRISE, PUB, setFrise: f => { FRISE = f; redrawFrise(); }, episodes: () => EPS, redrawFrise: () => redrawFrise(),
+  friseOrigine: () => JSON.parse(JSON.stringify({ titre: SITE.frise.titre, evenements: SITE.frise.evenements || [], version: SITE.frise.version })),
+  placeFrise: () => placeFrise(), TXT, site: () => SITE, TAILLES, cleImage: f => cleImage(f), tailles: () => appliquerTailles(),
+  setTaille: (k, v) => { if (v) TAILLES[k] = v; else delete TAILLES[k]; appliquerTailles(); },
+  contact: { def: CT_DEF, textes: CTXT, set: t => { Object.keys(CTXT).forEach(k => delete CTXT[k]); Object.assign(CTXT, t); } },
+  setTextes: t => { Object.assign(TXT, t); TXT_CLES.forEach(k => { SITE[k] = TXT[k] ?? SITE._orig[k]; }); } };
+let FRISE = null;
+/* ---- taille des images : actuelle (colonne), plus large, pleine largeur ---- */
+function cleImage(fig) {
+  const src = fig.querySelector('img')?.getAttribute('src') || '';
+  const m = src.match(/img\/([^/]+)\/([^/.]+)\.\w+$/); return m ? m[1] + '/' + m[2] : null;
+}
+function geometrieImages() {
+  const post = document.querySelector('article.post'); if (!post) return;
+  const r = post.getBoundingClientRect(), vw = document.documentElement.clientWidth, g = vw < 600 ? 16 : 24;
+  const pos = W => { const left = Math.min(Math.max(g, r.left + r.width / 2 - W / 2), vw - g - W); return left - r.left; };
+  const WL = Math.min(vw - 2 * g, Math.max(r.width, r.width * 1.5));
+  post.style.setProperty('--img-large-w', WL + 'px'); post.style.setProperty('--img-large-ml', pos(WL) + 'px');
+  post.style.setProperty('--img-pleine-w', vw + 'px'); post.style.setProperty('--img-pleine-ml', -r.left + 'px');
+}
+function appliquerTailles() {
+  document.querySelectorAll('article.post > figure').forEach(f => {
+    const k = cleImage(f), v = k && TAILLES[k];
+    if (v) f.dataset.taille = v; else delete f.dataset.taille;
+  });
+  geometrieImages();
+}
+addEventListener('resize', () => { geometrieImages(); centrerToc(); });
+// sommaire flottant (ordinateur) : centré verticalement dans la fenêtre, sous la barre du haut
+function centrerToc() {
+  const t = document.querySelector('.toc'); if (!t || !t.offsetHeight) return;
+  const barre = document.querySelector('header.bar')?.offsetHeight || 60;
+  t.style.top = Math.max(barre + 16, barre + (innerHeight - barre - t.offsetHeight) / 2) + 'px';
+}
+
+function boot() {
+  Promise.all([fetch('site.json').then(r => r.json()), fetch('articles/index.json').then(r => r.json()), loadOverrides()])
+    .then(([s, e]) => {
+      SITE = s; EPS = e; patchEps();
+      SITE._orig = {}; TXT_CLES.forEach(k => { SITE._orig[k] = s[k]; if (TXT[k] != null) s[k] = TXT[k]; });
+      FRISE = JSON.parse(JSON.stringify(FRISE_OVR || { titre: s.frise.titre, evenements: s.frise.evenements || [], version: s.frise.version }));
+      // frise enregistrée avant l'ajout du catalogue : on y ajoute, masqués, les événements qui lui manquent
+      if (FRISE_OVR && (FRISE.version || 1) < (s.frise.version || 1)) {
+        const vu = new Set(FRISE.evenements.map(e => e.date + '|' + (e.court || '')));
+        (s.frise.evenements || []).forEach(e => { if (!vu.has(e.date + '|' + (e.court || ''))) FRISE.evenements.push({ ...e, affiche: false }); });
+        FRISE.version = s.frise.version;
+      }
+      // style du bandeau d'accueil (site.json, remplacé par les Réglages s'ils en ont un)
+      window.SITE_BANDEAU = s.accueil?.bandeau || 'vert';
+      window.SITE_DATE = s.article?.date_ce_jour_la === 'ephemeride-ancienne' ? 'ancienne' : '';
+      if (!window.RG?.cur?.bandeau) document.documentElement.dataset.bandeau = window.SITE_BANDEAU;
+      window.SITE_FRISE = s.accueil?.frise || 'papier';
+      if (!window.RG?.cur?.frise) document.documentElement.dataset.frise = window.SITE_FRISE;
+      $('#brand-name').textContent = typo(s.titre); $('#foot').textContent = typo(s.pied); $('#foot').dataset.texte = 'pied';
+      // nom de l'auteur cliquable vers son LinkedIn (Bap 3/12)
+      if (s.auteur && s.auteur_lien) { const f = $('#foot'), t = f.textContent, i = t.indexOf(s.auteur);
+        if (i >= 0) { const a = el('a', 'lien-auteur', t.slice(i, i + s.auteur.length)); a.href = s.auteur_lien; a.target = '_blank'; a.rel = 'noopener';
+          f.textContent = ''; f.append(t.slice(0, i), a, t.slice(i + s.auteur.length)); } }
+      // copyright : de l'année de création à l'année en cours (calculée automatiquement)
+      if (s.copyright) { const an = new Date().getFullYear(), d = s.copyright.debut || an;
+        const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c);
+        // pied centré (choix de Bap 3/12) : emblème, titre, ligne d'auteur, puis « © … · Mentions légales »
+        const m = $('footer .mentions'); if (m) { c.append(' · ', ...m.childNodes); m.remove(); } }
+      if (!$('footer .foot-emb')) { const fe = el('div', 'foot-emb'); fe.innerHTML = '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31.5" fill="var(--sceau-rouge)"/><circle cx="32" cy="32" r="27" fill="var(--sceau-creme)"/><circle cx="17.60" cy="32.00" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="24.80" cy="44.47" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="24.80" cy="19.53" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="32.00" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="39.20" cy="44.47" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="39.20" cy="19.53" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="46.40" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/></svg>'; // noyau du favicon (Bap 3/12)
+        $('#foot').before(fe, el('div', 'wrap foot-titre', typo(s.titre))); } document.title = typo(s.titre);
+      window.typoFr?.($('header.bar')); window.typoFr?.($('footer'));
+      route();
+    })
+    .catch(() => { view.textContent = 'Unable to load the page.'; });
+}
+// Site public : chaque épisode a sa propre adresse (/slug/), les ancres de l'accueil restent en #.
+const ROUTE = () => { const m = location.pathname.match(/^\/en\/([a-z0-9-]+)\/?$/); return m ? m[1] : location.hash.slice(1); };
+function ALLER(cible) {
+  const ep = EPS.find(e => e.slug === cible);
+  history.pushState(null, '', ep ? '/en/' + cible + '/' : '/en/' + (cible ? '#' + cible : ''));
+  route();
+}
+document.addEventListener('click', ev => {
+  if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  const a = ev.target.closest('a[href^="#"], a[href^="/en/"]'); if (!a || a.dataset.anchor) return;
+  const h = a.getAttribute('href'), m = h.match(/^\/en\/([a-z0-9-]+)\/$/);
+  if (h[0] !== '#' && !(m && EPS.some(e => e.slug === m[1]))) return;
+  ev.preventDefault(); ALLER(h[0] === '#' ? h.slice(1) : m[1]);
+});
+// Référencement (7/12) : les liens vers un épisode deviennent de vraies adresses (/fr/slug/), que Google suit.
+const LIENS_PROPRES = root => root.querySelectorAll('a[href^="#"]:not([data-anchor])').forEach(a => {
+  const s = a.getAttribute('href').slice(1); if (EPS.some(e => e.slug === s)) a.setAttribute('href', '/en/' + s + '/'); });
+new MutationObserver(() => LIENS_PROPRES(view)).observe(view, { childList: true, subtree: true });
+addEventListener('popstate', route);
+addEventListener('hashchange', () => { if (EPS.some(e => e.slug === location.hash.slice(1))) history.replaceState(null, '', '/en/' + location.hash.slice(1) + '/'); route(); });
+// ancienne adresse /#slug : on passe à /slug/
+{ const h = location.hash.slice(1); if (/^\/(en\/?)?$/.test(location.pathname) && /^[a-z0-9-]+$/.test(h)) window.__ancienne = h; }
+
+function route() {
+  if (window.__ancienne && EPS.some(e => e.slug === window.__ancienne)) { history.replaceState(null, '', '/en/' + window.__ancienne + '/'); } window.__ancienne = null;
+  cleanup.forEach(f => f()); cleanup = []; hidePop(true);
+  const slug = ROUTE();
+  const ep = EPS.find(e => e.slug === slug);
+  if (ep) renderArticle(ep); else { renderHome(slug); window.typoFr?.(view); }
+}
+
+/* ------------------------------------------------------------ accueil */
+function renderHome(anchor) {
+  document.body.dataset.vue = 'accueil';
+  $('#progress').style.width = '0';
+  document.title = typo(SITE.titre);
+  view.replaceChildren();
+  const hero = el('section', 'hero');
+  const w = el('div', 'wrap'); hero.append(w);
+  const g = el('div', 'hero-grid'); w.append(g);
+  const txt = el('div');
+  const T = (tag, cls, k) => { const n = el(tag, cls, typo(SITE[k] || '')); n.dataset.texte = k; return n; };
+  // grand titre : « de l’atome » toujours sur une deuxième ligne (demande de Bap, 3/12)
+  const h1 = T('h1', null, 'titre'); const mt = h1.textContent.match(/^(.*\S)\s+(of\s+the\s+atom)$/i);
+  if (mt) h1.replaceChildren(mt[1], el('br'), mt[2]);
+  txt.append(h1, T('p', 'devise', 'devise'), T('p', 'intro', 'intro'));
+  const emb = el('div', 'emblem'); window.fission?.(emb, cleanup);
+  g.append(txt, emb);
+  const cap = el('p', 'frise-cap', typo(FRISE.titre || '')); cap.dataset.texte = 'frise';
+  const fr = el('div', 'frise');
+  const det = el('div', 'frise-detail'); det.setAttribute('aria-live', 'polite');
+  // la frise se place dans le bandeau ou dans sa propre bande (Réglages > Couleurs > Frise)
+  const zone = el('section', 'frise-zone'); const wz = el('div', 'wrap'); zone.append(wz);
+  friseZone = { hero: w, zone, wz, els: [cap, fr, det] };
+  view.append(hero, ...(NL.actif ? [ligneNeutrons()] : []), zone); placeFrise();
+
+  const sec = el('section', 'episodes'); sec.id = 'episodes';
+  const w2 = el('div', 'wrap'); sec.append(w2);
+  const grids = {}; const TOUS = SITE.accueil_eps ? SITE.accueil_eps.map(x => EPS.find(e => e.slug === x.slug) || x) : EPS;
+  for (const [k, cle, id] of [[false, 'episodes_titre', ''], [true, 'hors_series_titre', 'hors-series']]) {
+    if (!TOUS.some(e => !!e.hors_serie === k)) continue;
+    const h = el('h2', 'section-title', SITE[cle]); h.dataset.texte = cle; if (id) { h.id = id; h.style.marginTop = '56px'; }
+    grids[k] = el('div', 'grid'); w2.append(h, grids[k]);
+  }
+  // ordre des vignettes : site.json « accueil.ordre » = "decroissant" (dernier épisode en premier) ou "croissant"
+  const liste = (SITE.accueil?.ordre || 'decroissant') === 'croissant' ? TOUS : [...TOUS].reverse();
+  liste.forEach((e, i) => {
+    const grid = grids[!!e.hors_serie];
+    const a = el('a', 'card'); a.href = e.vf ? '/fr/' + e.slug + '/' : '#' + e.slug; if (e.vf) { a.hreflang = 'fr'; a.classList.add('card-vf'); }
+    const ph = el('div', 'ph');
+    if (e.cover) { const im = el('img'); im.src = e.cover.replace(/\.jpg$/, '-vignette.jpg'); im.alt = `Cover: ${e.numero ? e.numero + ', ' : ''}“${e.title}”`; im.loading = 'lazy'; ph.append(im); }
+    // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
+    const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle)); if (e.vf) ph.append(el('span', 'vf', SITE.libelles.en_francais || 'In French'));
+    a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
+    grid.append(a);
+  });
+  view.append(sec);
+  // pas de séparateur sous la dernière rangée de vignettes de chaque section (demande de Bap, 4/12)
+  const derniereRangee = () => Object.values(grids).forEach(g => {
+    const c = [...g.children]; if (!c.length) return; const haut = c.at(-1).offsetTop;
+    c.forEach(x => x.classList.toggle('derniere-rangee', Math.abs(x.offsetTop - haut) < 4));
+  });
+  requestAnimationFrame(derniereRangee); addEventListener('resize', derniereRangee); addEventListener('load', derniereRangee);
+
+  const ab = el('section', 'about'); ab.id = 'a-propos';
+  const w3 = el('div', 'wrap'); ab.append(w3);
+  w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
+  // encarts dépliables d'À propos : site.json « apropos_encart », « apropos_encart_2 »…
+  for (const [cle, id] of [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
+  const ae = SITE[cle];
+  if (ae && ae.paragraphes && ae.paragraphes.length) {
+    const d = el('details', 'encart encart-apropos'); d.id = id;
+    // chaque texte de l'encart est modifiable à la main (mode Texte) : clés « <id>.k », « <id>.q », « <id>.p0 »… (Bap, 7/12)
+    const ov = (k, def) => (TXT[id + '.' + k] != null ? [TXT[id + '.' + k], true] : [def, false]);
+    const tag = (n, k, plain) => { n.dataset.texte = id + '.' + k; n.dataset.orig = plain; return n; };
+    const s = el('summary');
+    { const [kt] = ov('k', ae.kicker || ''), [qt] = ov('q', ae.question || '');
+      const sk = el('span', 'kicker', typo(kt)), sq = el('span', 'q', typo(qt));
+      s.append(tag(sk, 'k', sk.textContent), tag(sq, 'q', sq.textContent)); }
+    // le corps de l'encart est un seul bloc modifiable : « Entrée » y crée un nouveau paragraphe (clé « <id>.corps », paragraphes séparés par une ligne vide)
+    const b = el('div', 'encart-body'); const [corps, surcharge] = ov('corps', null);
+    if (surcharge) String(corps).split(/\n{2,}/).map(x => x.trim()).filter(Boolean).forEach(t => b.append(el('p', null, typo(t))));
+    else ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
+    tag(b, 'corps', [...b.children].map(p => p.textContent).join('\n\n'));
+    lienEncart(b, ae.liens);   // titres d'ouvrages : italique + lien, même après une retouche en mode Texte
+    d.append(s, b); w3.append(d);
+  }
+  }
+  view.append(ab);
+
+  drawFrise(fr, det, cap);
+  const t = anchor && document.getElementById(anchor);
+  if (t) t.scrollIntoView(); else scrollTo(0, 0);
+}
+
+/* Frise : événements de l'histoire de l'atome (site.json « frise.evenements »,
+   ou version modifiée en ligne). Espacement régulier, étiquettes en quinconce. */
+const MOIS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MOIS_C = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+function dateFr(d, court) {
+  const [y, m, j] = String(d || '').split('-').map(Number); if (!y) return '';
+  const M = court ? MOIS_C : MOIS;
+  return (j ? j + ' ' : '') + (m ? M[m - 1] + ' ' : '') + y;
+}
+// date de publication → « Publié le jj/mm/aaaa » (accepte 2025-03-12, 12/03/2025 ou 12 mars 2025)
+function pubFr(v) {
+  const s = String(v).trim(); let d, m, y, k;
+  if ((k = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [y, m, d] = [k[1], k[2], k[3]];
+  else if ((k = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/))) [d, m, y] = [k[1], k[2], k[3]];
+  else if ((k = s.match(/^(\d{1,2})(?:er|ᵉʳ)?\s+(\S+)\s+(\d{4})$/i)) && MOIS.indexOf(k[2].toLowerCase()) >= 0) [d, m, y] = [k[1], MOIS.indexOf(k[2].toLowerCase()) + 1, k[3]];
+  else return `${SITE.libelles.publie} ${s}`;
+  const z = n => String(n).padStart(2, '0');
+  return `${SITE.libelles.publie} ${+d} ${MOIS[m - 1]} ${y}`;
+}
+let friseCtx = null, friseZone = null;
+function placeFrise() {
+  const z = friseZone; if (!z || !document.body.contains(z.zone)) return;
+  const dans = (document.documentElement.dataset.frise || 'papier') === 'bandeau';
+  (dans ? z.hero : z.wz).append(...z.els); z.zone.hidden = dans;
+}
+function redrawFrise() { if (friseCtx && document.body.contains(friseCtx.box)) drawFrise(friseCtx.box, friseCtx.det, friseCtx.cap); }
+function drawFrise(box, det, cap) {
+  friseCtx = { box, det, cap };
+  if (cap) cap.textContent = typo(FRISE.titre || '');
+  const evs = [...(FRISE.evenements || [])].filter(e => e.affiche !== false && /^\d{4}/.test(e.date || '')).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  box.replaceChildren(); det.replaceChildren();
+  if (!evs.length) { box.hidden = true; return; } box.hidden = false;
+  const track = el('div', 'frise-track'); const axe = el('div', 'frise-axe'); track.append(axe); box.append(track);
+  const NIV = ['haut-1', 'bas-1', 'haut-2', 'bas-2'];
+  const btns = evs.map((e, i) => {
+    const b = el('button', 'frise-ev ' + NIV[i % 4]); b.type = 'button';
+    b.append(el('span', 'fe-date', dateFr(e.date, true)), el('span', 'fe-nom', typo(e.court || e.titre || '')));
+    let prevY = i && evs[i - 1].date.slice(0, 4);
+    if (!i || prevY !== e.date.slice(0, 4)) b.classList.add('an');   // première date de l'année : point plus marqué
+    b.onclick = () => show(i, true);
+    track.append(b); return b;
+  });
+  function show(i, fix) {
+    const e = evs[i];
+    btns.forEach((b, k) => b.classList.toggle('on', k === i));
+    det.replaceChildren(); det.classList.remove('vide');
+    const c = el('div', 'fd-card');
+    c.append(el('span', 'fd-date', dateFr(e.date)), el('b', null, typo(e.titre || e.court || '')));
+    if (e.texte) c.append(el('p', null, typo(e.texte)));
+    const ep = e.article && EPS.find(x => x.slug === e.article);
+    if (ep) { const a = el('a', null, `${ep.numero}: ${ep.title} →`); a.href = '#' + ep.slug; c.append(a); }
+    else if (e.article && SITE.episodes_fr?.[e.article]) { const x = SITE.episodes_fr[e.article]; const a = el('a', null, `${x.numero}: ${x.title} (in French) →`); a.href = '/fr/' + e.article + '/'; a.hreflang = 'fr'; c.append(a); }
+    det.append(c, aide); window.typoFr?.(c);
+    if (fix && !matchMedia('(hover: hover)').matches) btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }
+  // espacement : « mixte » (par défaut, choix de Bap 3/12 : moitié rang, moitié temps), « reguliere » ou « temps » (à l'échelle)
+  const echelle = new URLSearchParams(location.search).get('frise') || FRISE.echelle || 'mixte';
+  const tps = e => { const [y, m, j] = e.date.split('-').map(Number); return y + ((m || 1) - 1) / 12 + ((j || 1) - 1) / 365; };
+  const layout = () => {
+    const W = box.clientWidth, n = evs.length, pad = 56;
+    let xs;
+    if (echelle === 'reguliere' || n < 2) {
+      const step = Math.max(n > 1 ? (W - 2 * pad) / (n - 1) : 0, 54);
+      xs = evs.map((e, i) => n > 1 ? pad + i * step : W / 2);
+    } else {
+      const a = echelle === 'temps' ? 0 : 0.5, t0 = tps(evs[0]), t1 = tps(evs[n - 1]) || t0 + 1, ecart = echelle === 'temps' ? 8 : 54;
+      // on resserre la largeur de base tant que les écarts minimum font déborder la frise
+      let L = W - 2 * pad;
+      for (let k = 0; k < 12; k++) {
+        xs = evs.map((e, i) => pad + (a * i / (n - 1) + (1 - a) * (tps(e) - t0) / (t1 - t0)) * L);
+        for (let i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + ecart);
+        const trop = xs[n - 1] - (W - pad); if (trop <= 0.5 || L < ecart * (n - 1)) break;
+        L -= trop;
+      }
+    }
+    track.style.width = Math.max(W, xs[n - 1] + pad) + 'px';
+    requestAnimationFrame(() => box.classList.toggle('defile', box.scrollWidth > box.clientWidth + 2));
+    btns.forEach((b, i) => {
+      const g = Math.min(i ? xs[i] - xs[i - 1] : 1e9, i < n - 1 ? xs[i + 1] - xs[i] : 1e9);
+      b.style.left = xs[i] + 'px'; b.style.setProperty('--lmax', Math.max(40, Math.min(240, g * 2 - 14)) + 'px');
+    });
+  };
+  layout(); const ro = new ResizeObserver(layout); ro.observe(box); cleanup.push(() => ro.disconnect());
+  // l'encart du premier événement est affiché d'emblée ; un clic (ou un toucher) sur un autre le remplace
+  // aucun encart tant qu'on n'a pas cliqué : seulement l'invitation ; après un clic, l'encart et l'aide
+  const aide = el('p', 'fd-aide', typo('Click on an event to find out more.'));
+  det.classList.add('vide'); det.append(el('p', 'fd-aide fd-invite', typo('Click on an event to find out more.')));
+}
+
+/* ------------------------------------------------------------ article */
+function renderArticle(ep) {
+  const o = OVR[ep.slug];
+  (o?.html ? Promise.resolve(sanitize(o.html)) : fetch(`articles/${ep.slug}.html`).then(r => r.text())).then(html => {
+    const i = EPS.indexOf(ep), L = SITE.libelles;
+    const w = el('div', 'wrap');
+    const head = el('header', 'post-head');
+    const meta = el('div', 'meta'); const A = SITE.article || {};
+    if (A.numero !== false) meta.append(el('span', 'num', ep.numero));
+    // « Publié le jj/mm/aaaa par Auteur » (date manquante : texte de rappel)
+    const par = SITE.auteur ? ` ${L.par || 'par'} ${SITE.auteur}` : '';
+    meta.append(el('span', ep.publication ? null : 'manque', (ep.publication ? pubFr(ep.publication) : L.publication_manquante) + par));
+    if (A.temps_de_lecture !== false) meta.append(el('span', null, `${ep.minutes} ${L.lecture}`));
+    head.append(meta, el('h1', null, ep.title), el('p', 'sub', ep.subtitle));
+    if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = `Cover: ${ep.numero ? ep.numero + ', ' : ''}“${ep.title}”`; f.append(im); w.append(f); }
+
+    const lay = el('div', 'layout');
+    const toc = el('nav', 'toc'); toc.append(el('p', null, L.sommaire));
+    const ol = el('ol'); toc.append(ol);
+    const tm = el('details', 'toc-mobile'); tm.append(el('summary', null, L.sommaire)); const ol2 = el('ol'); tm.append(ol2);
+    ep.toc.forEach(([id, label, niveau]) => {
+      for (const list of [ol, ol2]) { const li = el('li', niveau === 3 ? 'sous' : null); const a = el('a', null, typo(label)); a.href = '#' + ep.slug; a.dataset.anchor = id; li.append(a); list.append(li); }
+    });
+    const main = el('div'); main.innerHTML = html;   // contenu produit par build.py (ou modifié en ligne)
+    main.querySelectorAll('svg.reaction-chaine').forEach(s => { s.replaceChildren(); window.reactionChaine?.(s, cleanup); });   // animation réaction en chaîne (chaine.js)
+    if (o?.html) {
+      // sommaire recalculé à partir des intertitres modifiés ; polices choisies dans le texte chargées
+      for (const list of [ol, ol2]) list.replaceChildren();
+      main.querySelectorAll('.post h2[id], .post h3[id]').forEach(h => {
+        const c = h.cloneNode(true); c.querySelectorAll('.h-icon').forEach(x => x.remove());
+        for (const list of [ol, ol2]) { const li = el('li', h.tagName === 'H3' ? 'sous' : null); const a = el('a', null, c.textContent.trim()); a.href = '#' + ep.slug; a.dataset.anchor = h.id; li.append(a); list.append(li); }
+      });
+      (html.match(/font-family:\s*&quot;([^&]+)&quot;|font-family:\s*"([^"]+)"/g) || []).forEach(m => { const f = m.match(/(?:&quot;|")([^&"]+)/); if (f) window.RG?.loadFont(f[1]); });
+    }
+    // la date « Ce jour-là », en tampon, ouvre l'article
+    const art = main.querySelector('.post'), styleDate = (A.date_ce_jour_la || 'ephemeride').startsWith('ephemeride') ? 'ephemeride' : A.date_ce_jour_la;
+    if ((A.date_ce_jour_la || '') === 'ephemeride-ancienne' && !document.documentElement.dataset.date) document.documentElement.dataset.date = 'ancienne';
+    if (styleDate === 'tampon') { const tp = el('p', 'tampon'); tp.append(el('span', null, ep.date)); art.prepend(tp); }
+    else if (styleDate === 'ephemeride') {
+      // feuille d'éphéméride : mois, jour, année
+      const m = ep.date.match(/^(\S+)\s+(\S+)\s+(\d{4})$/);
+      if (m) {
+        const f = el('div', 'ephemeride'); f.setAttribute('role', 'img'); f.setAttribute('aria-label', ep.date);
+        f.append(el('span', 'eph-mois', m[2]), el('span', 'eph-jour', m[1]), el('span', 'eph-an', m[3]));
+        // variante « ancienne » : feuille jaunie, jour de la semaine, chiffres Didot
+        const [y, mo, d] = ep.iso.split('-').map(Number);
+        const jourSem = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
+        const g = el('div', 'ephemeride-ancienne'); g.setAttribute('role', 'img'); g.setAttribute('aria-label', `${jourSem} ${ep.date}`);
+        g.append(el('span', 'epa-an', m[3]), el('span', 'epa-mois', m[2]), el('span', 'epa-jour', m[1]), el('span', 'epa-sem', jourSem));
+        art.prepend(f, g);
+      }
+    }
+    main.prepend(head, tm);   // titre et sous-titre alignés sur la colonne de texte
+    const A2 = SITE.article || {};
+    main.querySelectorAll('details.sources:not(.notes)').forEach(d => d.open = A2.sources_ouvertes !== false);
+    main.querySelectorAll('details.notes').forEach(d => d.open = A2.notes_ouvertes !== false);
+    // bloc « Notes » en fin d'article : masqué (Bap, 7/12) ; chaque note reste lisible au survol, au clic sur [n] et dans la marge. Rétablir : site.json article.bloc_notes = true
+    if (A2.bloc_notes === false) main.querySelectorAll('details.notes').forEach(d => d.remove());
+    // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
+    main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
+    // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
+    main.querySelectorAll('.renvoi').forEach(n => n.replaceWith((n.querySelector('.renvoi-av')?.textContent || '') + '👉'));   // versions retouchées en ligne enregistrées avec la flèche
+    { const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes('👉') ? 1 : 2 }); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+      // la parenthèse (ou le crochet) ouvrante qui précède la flèche reste collée à elle : jamais « ( » seule en fin de ligne (Bap, 8/12)
+      ns.forEach(n => { const parts = n.nodeValue.split('👉'); const f = document.createDocumentFragment(); let av = '';
+        parts.forEach((x, i) => { if (i) { const t = document.createElement('template'); t.innerHTML = '<span class="renvoi">' + (av ? '<span class="renvoi-av">' + av + '</span>' : '') + '<span class="fl-renvoi" role="img" aria-label="see" style="display:inline-block;width:.95em;height:.95em;border-radius:.23em;background:#1f6461;background:var(--sarcelle,#1f6461);vertical-align:-.12em;margin-left:.3em;position:relative"></span>\u00a0</span>'; f.append(t.content.firstChild); x = x.replace(/^[\s\u00a0\u202f]+/, ''); }
+          av = '';
+          if (i < parts.length - 1) { const m = x.match(/[(\[][\s\u00a0\u202f]*$/); if (m) { av = m[0].trim(); x = x.slice(0, m.index); } }
+          if (x) f.append(x); });
+        n.replaceWith(f); }); }
+    // flèche façon emoji ➡️ : SVG en ligne, net à toutes les tailles
+    main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { if (li.querySelector(':scope > .fl')) return;
+      const t = document.createElement('template'); t.innerHTML = '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5"/><path d="M5.5 12h12M12.5 6.5l5.5 5.5-5.5 5.5"/></svg>'; li.prepend(t.content.firstChild); });
+    main.querySelectorAll('details.sources:not(.notes)').forEach(d => {
+      let p = d.querySelector(':scope > ul + p');
+      const li = d.querySelector(':scope > ul > li:last-child');
+      if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit/i.test(li.textContent)) {
+        p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
+      }
+      if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Further reading')); }
+    });
+    { // « Une remarque sur cet épisode ? » : juste avant « Au prochain numéro » (Bap, 4/12)
+      main.querySelectorAll('.contact-ligne').forEach(n => n.remove());   // une version enregistrée en mode Texte peut en contenir une
+      const cl = contactLigne(ep);
+      if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
+    }
+    lay.append(toc, main, el('div'));
+    w.append(lay);
+
+    const pg = el('nav', 'pager');
+    const mk = (e, _lab, cls) => { const lab = (cls === 'pv' ? '← ' : '') + e.numero + (cls === 'nx' ? ' →' : ''); return mk2(e, lab, cls); };
+    const mk2 = (e, lab, cls) => { const a = el('a', cls); a.href = '#' + e.slug; a.append(el('small', null, lab), el('b', null, e.title)); return a; };
+    if (EPS[i - 1]) pg.append(mk(EPS[i - 1], '← ' + L.precedent, 'pv'));
+    else { const a = el('a', 'pv'); a.href = '#episodes'; a.append(el('small', null, '←'), el('b', null, L.retour)); pg.append(a); }
+    if (EPS[i + 1]) pg.append(mk(EPS[i + 1], L.suivant + ' →', 'nx'));
+    main.append(pg);   // centré sur le corps de l’article (Bap, 4/12)
+    window.typoFr?.(w);   // espaces insécables : toujours appliquées, quel que soit le texte
+    collerNotes(w);
+    view.replaceChildren(w);
+    document.body.dataset.vue = 'article';
+    document.title = `${ep.title} · ${typo(SITE.titre)}`;
+
+    appliquerTailles(); requestAnimationFrame(geometrieImages);
+    setupTocSpy(toc, main); requestAnimationFrame(centrerToc);
+    setupProgress(main);
+    if (pendingY !== null) { const y = pendingY; pendingY = null; requestAnimationFrame(() => scrollTo(0, y)); }
+    else if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; requestAnimationFrame(() => goAnchor(a)); } else scrollTo(0, 0);
+  });
+}
+
+function goAnchor(id) {
+  const t = document.getElementById(id); if (!t) return;
+  if (t.tagName === 'DETAILS') { t.open = true; t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); }
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  placerRetour(id);
+}
+
+function setupTocSpy(toc, main) {
+  const links = [...toc.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.anchor === e.target.id));
+  }), { rootMargin: '-10% 0px -75% 0px' });
+  main.querySelectorAll('h2[id], h3[id]').forEach(h => io.observe(h));
+  cleanup.push(() => io.disconnect());
+}
+
+function setupProgress(main) {
+  const bar = $('#progress');
+  // bouton « retour en haut » : apparaît une fois le début de l'article dépassé
+  let haut = $('#haut');
+  if (!haut) { haut = el('button', 'haut'); haut.id = 'haut'; haut.type = 'button'; haut.title = haut.ariaLabel = 'Back to top';
+    haut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>'; document.body.append(haut);
+    haut.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  const on = () => { const r = main.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); bar.style.width = (p * 100).toFixed(1) + '%';
+    haut.classList.toggle('vu', scrollY > innerHeight * 0.9); };
+  addEventListener('scroll', on, { passive: true }); on();
+  cleanup.push(() => { removeEventListener('scroll', on); haut.classList.remove('vu'); });
+}
+
+/* ------------------------------------------------------------ clics */
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[data-anchor]');
+  if (a && /^\/fr\//.test(a.getAttribute('href'))) { if (a.classList.contains('term') && matchMedia('(hover: none)').matches && popFor !== a) { ev.preventDefault(); showPop(a); } return; }
+  if (a) {
+    const touch = matchMedia('(hover: none)').matches;
+    if (a.classList.contains('term') && touch && popFor !== a) { ev.preventDefault(); showPop(a); return; }
+    const slug = a.getAttribute('href').slice(1), id = a.dataset.anchor;
+    const lien = a.classList.contains('term') ? a : a.closest('.pop') ? popFor : null;
+    ev.preventDefault(); hidePop(true);
+    if (lien) memoriserLecture(lien, slug, id);
+    if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
+    return;
+  }
+  const fn = ev.target.closest('.fn-ref');
+  if (fn) {
+    if (innerWidth >= 1320) { const f = fn.parentElement; f.classList.add('hl'); setTimeout(() => f.classList.remove('hl'), 1400); }
+    else if (popFor === fn) hidePop(true); else showPop(fn);
+    return;
+  }
+  const im = ev.target.closest('.post figure:not(.eq) img');
+  if (im) { $('#lb img').src = im.src; const fc = im.closest('figure').querySelector('figcaption'); $('#lb p').replaceChildren(...(fc ? [...fc.childNodes].map(n => n.cloneNode(true)) : [])); $('#lb').showModal(); document.activeElement?.blur?.(); return; }
+  if (ev.target.closest('#lb')) { $('#lb').close(); return; }
+  if (!ev.target.closest('.pop')) hidePop(true);
+});
+
+/* ------------------------------------------------------------ neutrons lent et rapide */
+// sur la ligne entre le bandeau et la page, un neutron thermique (0,025 eV) et un neutron
+// rapide (1 MeV) glissent de gauche à droite. Vitesse ∝ √E : le rapide va √(1 MeV / 0,025 eV)
+// ≈ 6 325 fois plus vite que le lent. Rapport respecté : le lent met NL.lent secondes à
+// traverser, le rapide NL.lent / 6 325 (une fraction de seconde : un éclair).
+const NL = { actif: false, pied: false, lent: 10, rapport: Math.sqrt(1e6 / 0.025), pause: 10 };   // pied : sur la ligne du haut du pied de page (Bap, 7/12)
+function ligneNeutrons(permanent) {
+  const box = el('div', 'ligne-neutrons'); box.setAttribute('aria-hidden', 'true');
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); box.append(svg);
+  const neutron = cls => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ln-n ' + cls);
+    g.innerHTML = '<line class="ln-trait" x1="-12" y1="-3" x2="-26" y2="-3"/><line class="ln-trait" x1="-12" y1="3" x2="-26" y2="3"/><circle r="7"/>'; svg.append(g); return g; };
+  const lent = neutron('ln-lent'), rapide = neutron('ln-rapide');
+  const etiquette = txt => { const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'ln-etiq'); t.setAttribute('y', 40); t.setAttribute('text-anchor', 'middle'); t.textContent = txt; svg.append(t); return t; };
+  const eLent = etiquette('slow neutron'), eRapide = etiquette('fast neutron'); eRapide.style.opacity = 0;
+  const sillage = document.createElementNS(NS, 'line'); sillage.setAttribute('class', 'ln-sillage'); sillage.setAttribute('y1', 12); sillage.setAttribute('y2', 12); sillage.style.opacity = 0; svg.prepend(sillage);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { lent.setAttribute('transform', 'translate(80 12)'); eLent.setAttribute('x', 72); rapide.style.display = 'none'; return box; }
+  const t0 = performance.now(); let raf, vuCycle = -1;
+  const tick = now => {
+    const W = box.clientWidth + 60, t = (now - t0) / 1000;
+    // lent : traverse en NL.lent s, en boucle
+    const xl = -30 + (t % NL.lent) / NL.lent * W;
+    lent.setAttribute('transform', `translate(${xl.toFixed(1)} 12)`); eLent.setAttribute('x', Math.max(46, xl - 8).toFixed(1));
+    // rapide : une traversée de NL.lent / rapport s, toutes les NL.pause s
+    // le passage dure moins d'une image (≈ 10 ms) : si aucune image ne tombe dedans, on le dessine à son arrivée
+    const dr = NL.lent / NL.rapport, cycle = Math.floor(t / NL.pause); let k = (t % NL.pause) / dr;
+    if (k > 1 && cycle !== vuCycle && t % NL.pause < 0.25) k = 1;
+    // même neutron que le lent ; il s'arrête au bord droit le temps qu'on le voie, puis s'efface
+    const xf = -30 + Math.min(k, 1) * (box.clientWidth - 10), apres = Math.max(0, (k - 1) * dr);
+    if (k <= 1) vuCycle = cycle;
+    const vis = k <= 1 ? 1 : Math.max(0, Math.min(1, 2.2 - apres));
+    rapide.style.opacity = vis; rapide.setAttribute('transform', `translate(${xf.toFixed(1)} 12)`);
+    sillage.setAttribute('x1', Math.max(-30, xf - 320)); sillage.setAttribute('x2', xf - 30);
+    sillage.style.opacity = k <= 1 ? .7 : Math.max(0, .7 - apres * 1.2);
+    eRapide.setAttribute('x', Math.min(box.clientWidth - 50, Math.max(56, xf - 8)).toFixed(1)); eRapide.style.opacity = vis;
+    raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick); if (!permanent) cleanup.push(() => cancelAnimationFrame(raf));
+  return box;
+}
+// pied de page : posée une seule fois, elle reste d'une page à l'autre
+if (NL.pied) { const f = document.querySelector('footer'); if (f) { f.querySelector('.ligne-neutrons')?.remove(); f.prepend(ligneNeutrons(true)); } }
+
+/* ------------------------------------------------------------ retour à la lecture */
+// quand on suit un encart, on garde l'endroit où l'on lisait : un bouton se place juste sous
+// l'encart, et une pastille flottante prend le relais dès que ce bouton sort de l'écran
+let retour = null, rlIO = null;
+const pastille = el('div', 'retour-lecture'); pastille.hidden = true; document.body.append(pastille);
+const RL_ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+function rlBouton(cls) {
+  const ep = EPS.find(e => e.slug === retour.slug);
+  const b = el('button', cls); b.type = 'button'; b.innerHTML = RL_ICONE;
+  const t = el('span', null); t.append(el('b', null, 'Back to where I was'), el('small', null, typo(ep.title))); b.append(t);
+  b.onclick = revenirLecture; return b;
+}
+function oublierLecture() {
+  retour = null; pastille.classList.remove('vu'); rlIO?.disconnect(); rlIO = null;
+  document.querySelectorAll('.rl-encart').forEach(e => e.remove());
+}
+// pas de bouton quand l'encart suit de près le mot (même article, moins de 3/4 d'écran d'écart)
+function encartProche(lien, slugCible, id) {
+  if (slugCible !== ROUTE() || !lien) return false;
+  const c = document.getElementById(id); if (!c) return false;
+  const r = lien.getBoundingClientRect(), e = c.getBoundingClientRect();
+  return e.top >= r.top - 40 && e.top - r.bottom < innerHeight * 0.75;
+}
+function memoriserLecture(lien, slugCible, id) {
+  const slug = ROUTE(); if (!EPS.some(e => e.slug === slug)) return;
+  oublierLecture(); if (encartProche(lien, slugCible, id)) return;
+  retour = { slug, y: scrollY };
+  const x = el('button', 'rl-x', '×'); x.type = 'button'; x.title = x.ariaLabel = 'Close'; x.onclick = oublierLecture;
+  pastille.replaceChildren(rlBouton('rl-go'), x); pastille.hidden = false;
+}
+// appelé une fois l'encart affiché : bouton sous l'encart + pastille si on s'en éloigne
+function placerRetour(id) {
+  if (!retour) return;
+  const cible = document.getElementById(id);
+  if (!cible || !cible.matches('.encart')) { pastille.classList.add('vu'); return; }
+  document.querySelectorAll('.rl-encart').forEach(e => e.remove());
+  const w = el('div', 'rl-encart'); w.append(rlBouton('rl-in')); cible.after(w);
+  rlIO?.disconnect();
+  rlIO = new IntersectionObserver(([e]) => pastille.classList.toggle('vu', !!retour && !e.isIntersecting));
+  rlIO.observe(w);
+}
+function revenirLecture() {
+  if (!retour) return; const { slug, y } = retour; oublierLecture();
+  if (ROUTE() === slug) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  else { pendingY = y; ALLER(slug); }
+}
+
+/* ------------------------------------------------------------ contact : une remarque sur l'épisode (Bap, 4/12) */
+// une ligne discrète avant « Au prochain numéro » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
+// Envoi par Basin (site.json « contact.action » = https://usebasin.com/f/<id>) : l'adresse de Bap n'est jamais dans la page.
+const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
+function contactLigne(ep) {
+  if (!SITE.contact) return null; const C = contactCfg();
+  const p = el('p', 'contact-ligne');
+  p.append((C.phrase || 'Une remarque sur cet épisode ?') + ' ');
+  const b = el('button', 'contact-lien'); b.type = 'button'; b.innerHTML = CT_PLUME; b.append(el('span', null, C.lien || 'Écris-moi'));
+  b.onclick = () => ouvrirContact(ep);
+  p.append(b); return p;
+}
+let ctDlg = null;
+function ouvrirContact(ep) {
+  const C = contactCfg();
+  if (!ctDlg) { ctDlg = el('dialog', 'contact-dlg'); document.body.append(ctDlg); ctDlg.addEventListener('click', e => { if (e.target === ctDlg) ctDlg.close(); }); }
+  const d = ctDlg, MAX = 10 * 1024 * 1024;
+  d.innerHTML = '<form class="contact-form" enctype="multipart/form-data">'
+    + '<button type="button" class="ct-x" aria-label="Close">×</button>'
+    + '<p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre"></h2>'
+    + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
+    + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
+    + '<div class="ct-champ"><span>' + (C.label_fichier || 'Des fichiers') + ' <i>' + (C.fichier_aide || '(facultatif : images ou PDF, 10 Mo au total)') + '</i></span>'
+    + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>' + (C.joindre || 'Joindre') + '</b><em></em></label></div>'
+    + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
+    + '<input type="hidden" name="sujet"><input type="hidden" name="episode">'
+    + '<p class="ct-statut" role="status"></p>'
+    + '<div class="ct-actions"><button type="submit" class="ct-envoyer">' + (C.envoyer || 'Envoyer') + '</button></div></form>';
+  const f = d.querySelector('form'), st = d.querySelector('.ct-statut'), nom = f.querySelector('.ct-fichier em');
+  d.querySelector('.ct-titre').textContent = ep.title;
+  f.sujet.value = 'À propos de (EN) : ' + ep.title; f.episode.value = ep.title;
+  const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
+  f.querySelector('.ct-x').onclick = () => d.close();
+  const pj = f.querySelector('input[type=file]');
+  pj.onchange = () => { const xs = [...pj.files], tot = xs.reduce((s, x) => s + x.size, 0); nom.textContent = xs.map(x => x.name).join(', '); if (tot > MAX) { say(xs.length > 1 ? 'These files exceed 10 MB in total: please choose fewer.' : 'This file exceeds 10 MB: please choose a smaller one.', true); pj.value = ''; nom.textContent = ''; } else say(''); };
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    if (!C.action) { say('Preview: sending will be enabled before going live.'); return; }
+    const b = f.querySelector('.ct-envoyer'); b.disabled = true; say('Sending…');
+    const fd = new FormData(f); const piege = fd.get('site_web'); fd.delete('site_web');   // champ piège : rempli seulement par les robots
+    if (!fd.getAll('attachments[]').some(x => x.size)) fd.delete('attachments[]');
+    try {
+      const r = piege ? { ok: true, json: async () => ({}) } : await fetch(C.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+      f.innerHTML = '<button type="button" class="ct-x" aria-label="Close">×</button><p class="ct-kicker">' + (C.kicker_merci || C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">' + (C.fermer || 'Close') + '</button></div>';
+      f.querySelectorAll('.ct-x,.ct-envoyer').forEach(x => x.onclick = () => d.close());
+    } catch (e) { b.disabled = false; say('Sending failed. Please try again in a moment.', true); }
+  };
+  d.showModal(); f.message.focus();
+}
+
+/* ------------------------------------------------------------ bulles au survol */
+const pop = el('div', 'pop'); pop.hidden = true; document.body.append(pop);
+let popFor = null, hideT = 0;
+function showPop(t) {
+  clearTimeout(hideT);
+  const L = SITE.libelles;
+  pop.replaceChildren();
+  if (t.classList.contains('term')) {
+    pop.append(el('b', null, t.dataset.term.replace(/^./, c => c.toUpperCase())), document.createTextNode(t.dataset.def));
+    const ep = EPS.find(e => e.slug === t.dataset.from);
+    const f = el('span', 'from');
+    const go = el('a', null, L.lire_encart + ' →'); go.href = t.getAttribute('href'); go.dataset.anchor = t.dataset.anchor;
+    f.append(go);
+    if (ep && ep.slug !== ROUTE()) f.append(document.createTextNode(` (${L.encart_dans} “${ep.title}”)`));
+    pop.append(f);
+  } else if (t.classList.contains('xref')) {
+    const ep = EPS.find(e => ['#' + e.slug, '/en/' + e.slug + '/'].includes(t.getAttribute('href'))); if (!ep) return;
+    if (ep.cover) { const im = el('img'); im.src = ep.cover; im.alt = ''; pop.append(im); }
+    pop.append(el('span', 'from', `${ep.numero} · ${ep.date}`), el('b', null, ep.title), document.createTextNode(ep.subtitle));
+  } else if (t.classList.contains('fn-ref')) {
+    if (innerWidth >= 1320) return;
+    const n = t.nextElementSibling.cloneNode(true); n.removeAttribute('id');
+    pop.append(n);
+  } else return;
+  popFor = t; pop.style.left = '0px'; pop.style.top = '0px'; pop.hidden = false;
+  const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+  const r = t.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = Math.min(Math.max(16, r.left + r.width / 2 - pw / 2), W - pw - 16);
+  let top = r.bottom + 10; if (top + ph > H - 10) top = r.top - ph - 10;
+  pop.style.left = left + 'px'; pop.style.top = Math.max(10, top) + 'px';
+}
+function hidePop(now) {
+  clearTimeout(hideT);
+  const h = () => { pop.hidden = true; popFor = null; };
+  if (now) h(); else hideT = setTimeout(h, 220);
+}
+const POPS = '.post a.term, .post a.xref, .fn-ref';
+document.addEventListener('mouseover', e => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  if (e.target.closest('.pop')) { clearTimeout(hideT); return; }
+  const t = e.target.closest(POPS);
+  if (t && t !== popFor) showPop(t); else if (t) clearTimeout(hideT);
+});
+document.addEventListener('mouseout', e => {
+  if (!matchMedia('(hover: hover)').matches) return;
+  if (e.target.closest(POPS + ', .pop')) hidePop(false);
+});
+// au doigt aussi : la bulle se ferme dès qu'on fait défiler la page (sinon elle reste collée à l'écran)
+let popY = 0; new MutationObserver(() => { if (!pop.hidden) popY = scrollY; }).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
+addEventListener('scroll', () => { if (popFor && (matchMedia('(hover: hover)').matches || Math.abs(scrollY - popY) > 60)) hidePop(true); }, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
+
+
+boot();
+}
+
+// Appel de note [n] : jamais seul en début de ligne (Bap, 7/12) — le dernier mot et la note forment un bloc insécable
+function collerNotes(root) {
+  root.querySelectorAll('.fn').forEach(fn => {
+    if (fn.parentElement.closest('.fn-mot')) return;
+    const p = fn.previousSibling; if (!p) return;
+    const box = document.createElement('span'); box.className = 'fn-mot';
+    if (p.nodeType === 3) {
+      const m = p.nodeValue.match(/(\S+)$/); if (!m) return;
+      const mot = p.splitText(p.nodeValue.length - m[1].length);
+      fn.before(box); box.append(mot, fn);
+    } else if (p.nodeType === 1 && !p.matches('.fn, .fn-mot') && (p.textContent || '').length < 60) {
+      fn.before(box); box.append(p, fn);
+    }
+  });
+}
+
+// Encarts d'À propos : « liens » de site.json = { "texte exact": "url" } → première occurrence en italique et cliquable
+function lienEncart(root, liens) {
+  for (const [txt, url] of Object.entries(liens || {})) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      const i = n.nodeValue.indexOf(txt); if (i < 0 || n.parentElement.closest('a')) continue;
+      const mid = n.splitText(i); mid.splitText(txt.length);
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      if (mid.parentElement.closest('em, i')) { mid.before(a); a.append(mid); }
+      else { const em = document.createElement('em'); mid.before(a); a.append(em); em.append(mid); }
+      break;
+    }
+  }
+}

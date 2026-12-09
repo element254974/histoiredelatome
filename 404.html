@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page introuvable · Une brève histoire de l’atome</title><meta name="robots" content="noindex">
-<script>(function(){var p=location.pathname;if(p.indexOf('/fr/')!==0&&p!=='/fr'){location.replace('/fr'+p+location.search+location.hash);}})();</script>
+<script>(function(){var p=location.pathname;if(!/^\/(fr|en)(\/|$)/.test(p)){location.replace('/fr'+p+location.search+location.hash);}})();</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
@@ -10,5 +10,5 @@
 <link rel="stylesheet" href="/fr/polices/polices.css"><link rel="stylesheet" href="/fr/theme.css">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--papier,#fff);color:var(--encre,#222);font-family:var(--police-texte,Georgia,serif);text-align:center;padding:24px;box-sizing:border-box}
 h1{font:600 1.6rem/1.2 var(--police-titre,sans-serif);margin:0 0 .6em}p{margin:0 0 1.4em}a{color:var(--sarcelle,#1f6461);font-family:var(--police-titre,sans-serif)}</style>
-</head><body><main><h1>Page introuvable</h1><p>Cette adresse ne correspond à aucune page du site.</p>
-<a href="/fr/">Retour à l’accueil</a></main></body></html>
+</head><body><main><h1>Page introuvable</h1><p>Cette adresse ne correspond à aucune page du site.<br><span lang="en">This address does not match any page on the site.</span></p>
+<a href="/fr/">Retour à l’accueil</a> · <a href="/en/" lang="en">Back to the home page</a></main></body></html>
