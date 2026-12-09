@@ -485,3 +485,8 @@ footer{position:relative}
 .encart[open] summary::after,.fold[open] summary::after,.sources[open] summary::after{transform:rotate(45deg)}
 .retour-lecture{left:0;right:0;margin:0 auto;width:max-content;transform:translateY(14px)}
 .retour-lecture.vu{transform:none}
+
+/* Renvoi vers un épisode : la flèche collée à la parenthèse ouvrante, sans espace (Bap 9/12) */
+.renvoi-av+.fl-renvoi{margin-left:.08em!important}
+/* Phrase en gras de fin de chapô : couleur du sous-titre, en écho (Bap 9/12) */
+.post .lede strong:not(:first-child){color:var(--encre-douce)}
