@@ -498,3 +498,10 @@ footer{position:relative}
 .formule-encart .t small{white-space:normal;max-width:5.2em;text-align:center;line-height:1.15;text-wrap:balance}
 .formule-encart .reac.long .sur{white-space:normal;max-width:6em;text-wrap:balance}
 }
+
+/* électron e⁻ et antineutrino ν̄ₑ : symboles droits, signe moins en exposant, barre au-dessus du ν, indice e (Bap 9/12) */
+.formule .part{font-style:normal}
+.formule-encart .m>sup{align-self:flex-start;margin-top:-.05em;margin-left:.02em}
+.formule .barre{display:inline-block;position:relative}
+.formule .barre::before{content:"";position:absolute;left:.08em;right:.06em;top:.3em;border-top:.055em solid currentColor}
+.formule .part sub{font-size:.55em;vertical-align:-.25em;line-height:1}
