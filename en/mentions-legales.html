@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal notice · A Brief History of the Atom</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { margin: 0; background: var(--papier-article); color: var(--encre); font: 400 1.05rem/1.6 var(--police-texte); }
+  main { max-width: 40rem; margin: 0 auto; padding: 3rem 16px 4rem; }
+  h1 { font: var(--graisse-titre) clamp(1.9rem, 5vw, 2.6rem)/1.15 var(--police-titre); margin: 0 0 2rem; }
+  h2 { font: 600 .82rem/1.3 var(--police-titre); letter-spacing: .12em; text-transform: uppercase; color: var(--sarcelle); margin: 2.2rem 0 .5rem; }
+  p { margin: 0 0 .8rem; }
+  a { color: var(--sarcelle); }
+  .retour { font: 500 .95rem var(--police-titre); text-decoration: none; display: inline-block; margin-bottom: 2rem; }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="dfec6ea7-c8d7-46ab-bc73-3be81fe321c7" data-domains="histoiredelatome.com" data-exclude-search="true" data-exclude-hash="true"></script>
+</head>
+<body>
+<main>
+  <a class="retour" href="./">← A Brief History of the Atom</a>
+  <h1>Legal notice</h1>
+
+  <h2>Publisher</h2>
+  <p>This is a personal, non-commercial website. Its texts are written by Bertrand Pelloux.</p>
+  <p>In accordance with Article 6, III, 2 of French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy, the publisher, a private individual acting in a non-professional capacity, has chosen not to make his personal contact details public. They have been provided to the host below.</p>
+
+  <h2>Hosting</h2>
+  <p>GitHub, Inc. (GitHub Pages service), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. <a href="https://pages.github.com">pages.github.com</a></p>
+
+  <h2>Intellectual property</h2>
+  <p>The texts, illustrations and layouts on this site are the property of their author unless otherwise stated. Reproduced archive documents remain the property of their holders, credited in the sources of each article. Any reproduction without permission is prohibited, except for short quotations accompanied by their source.</p>
+
+  <h2>Personal data</h2>
+  <p>This site sets no cookies and carries no advertising. Its fonts are hosted on the site itself. Like any host, GitHub temporarily keeps technical logs (IP address, page requested) to ensure the operation and security of the service.</p>
+  <p id="audience"><strong>Audience measurement.</strong> To find out which episodes are read, and how far, this site uses Umami (umami.is), an audience measurement tool that sets no cookies and stores nothing on your device. It counts page views, the site you came from, the type of device and browser, language and country, as well as a few anonymous actions: reading progress through an episode, clicks on a note reference, and opening and sending the contact form. The data are anonymised by Umami: they cannot be used to identify you or to follow you from one site to another, and serve only to produce visitor statistics for the author. They are neither passed on nor combined with other data. They are hosted by Umami Cloud, whose servers are located in the United States and the European Union, and kept for no more than six months. You can block this measurement with your browser’s content blocker, with no effect whatsoever on reading the site.</p>
+  <p id="contact"><strong>Contact form.</strong> Only the data you choose to send with the “Any thoughts on this episode?” form are collected: your message, the episode concerned and, if you provide them, your email address and attached files. They are used solely to read your message and, if you wish, to reply to you. They are never published, passed on or used for any other purpose. The form is sent through the Basin service (usebasin.com), which stores messages on the author’s behalf; they may be hosted outside the European Union. Messages are deleted once they are no longer needed, and at the latest two years after the last exchange.</p>
+  <p>Under the General Data Protection Regulation (GDPR) and the French Data Protection Act, you may ask to access, correct or delete your data by writing through the same form. You may also lodge a complaint with the CNIL, the French data protection authority (cnil.fr).</p>
+</main>
+<script src="typo.js"></script>
+<script>window.typoFr && window.typoFr(document.body);</script>
+<script>/* Mesure d'audience (Umami, sans cookie) : quelques événements anonymes.
+   Ajouté par publier.py au site public seulement (jamais dans la maquette Claude).
+   Noms visibles dans Umami > Événements : « Lecture 25 % », « Lecture 50 % », « Lecture 75 % »,
+   « Lecture complète », « Clic Écris-moi », « Message envoyé », « Clic note ». */
+(function () {
+  // Ne pas compter ses propres visites (Bap, 7/12) : ouvrir une fois histoiredelatome.com/fr/?ne-pas-me-compter
+  // sur chaque appareil et navigateur ; ?me-compter annule. Umami lit ce réglage (localStorage umami.disabled).
+  try {
+    if (/[?&]ne-pas-me-compter\b/.test(location.search)) localStorage.setItem('umami.disabled', '1');
+    if (/[?&]me-compter\b/.test(location.search) && !/ne-pas-me-compter/.test(location.search)) localStorage.removeItem('umami.disabled');
+  } catch (e) {}
+  var file = [];
+  function envoie(nom, donnees) {
+    if (window.umami && umami.track) umami.track(nom, donnees);
+    else if (file.length < 20) file.push([nom, donnees]);   // le script Umami n'est pas encore chargé
+  }
+  var attente = setInterval(function () {
+    if (window.umami && umami.track) { clearInterval(attente); file.splice(0).forEach(function (e) { umami.track(e[0], e[1]); }); }
+  }, 1000);
+  setTimeout(function () { clearInterval(attente); }, 30000);   // bloqué (bloqueur de publicité…) : on abandonne
+  function episode() { var a = document.querySelector('#view article.post[data-slug]'); return a ? a.dataset.slug : ''; }
+
+  // Profondeur de lecture : 25, 50, 75 et 100 % du récit (jusqu'aux notes et sources), une fois par page vue.
+  var post = null, faits = {}, prevu = false;
+  function lecture() {
+    prevu = false;
+    var a = document.querySelector('#view article.post[data-slug]');
+    if (!a) { post = null; return; }
+    if (a !== post) { post = a; faits = {}; }   // nouvel épisode affiché (ou même épisode rouvert) : nouvelle page vue
+    var fin = a.querySelector('.contact-ligne, details.notes, details.sources, aside.next');
+    var r = a.getBoundingClientRect(), bas = fin ? fin.getBoundingClientRect().top : r.bottom, h = bas - r.top;
+    if (h <= 0) return;
+    var p = (innerHeight - r.top) / h;   // part du récit déjà passée au-dessus du bas de l'écran
+    [25, 50, 75, 100].forEach(function (s) {
+      if (p >= s / 100 && !faits[s]) { faits[s] = 1; envoie(s === 100 ? 'Lecture complète' : 'Lecture ' + s + ' %', { episode: a.dataset.slug }); }
+    });
+  }
+  addEventListener('scroll', function () { if (!prevu) { prevu = true; requestAnimationFrame(lecture); } }, { passive: true });
+
+  // Clics sur « Écris-moi » et sur un appel de note [n]
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('.contact-lien, .fn-ref');
+    if (!t) return;
+    if (t.classList.contains('contact-lien')) envoie('Clic Écris-moi', { episode: episode() });
+    else envoie('Clic note', { episode: episode(), note: (t.textContent || '').replace(/\D/g, '') });
+  }, true);
+
+  // Message envoyé : la fenêtre de contact affiche son « Merci » seulement après un envoi réussi
+  var merci = null;
+  function guette(d) {
+    new MutationObserver(function () {
+      var m = d.querySelector('.ct-merci');
+      if (m && m !== merci) { merci = m; envoie('Message envoyé', { episode: episode() }); }
+    }).observe(d, { childList: true, subtree: true });
+  }
+  new MutationObserver(function () {
+    var d = document.querySelector('body > dialog.contact-dlg');
+    if (d && !d.dataset.mesure) { d.dataset.mesure = '1'; guette(d); }
+  }).observe(document.body, { childList: true });
+})();</script>
+</body>
+</html>

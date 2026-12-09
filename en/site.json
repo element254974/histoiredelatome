@@ -1,0 +1,440 @@
+{
+ "titre": "A Brief History of the Atom",
+ "auteur": "Bertrand Pelloux",
+ "devise": "On that day, atoms made history.",
+ "intro": "This series of articles traces the extraordinary saga of nuclear energy through the women and men who shaped it. A modest tribute to all those who left their mark on the history of the atom.",
+ "frise": {
+  "titre": "The atomic adventure at a glance",
+  "evenements": [
+   {
+    "date": "1895",
+    "court": "X-rays",
+    "titre": "Röntgen discovers X-rays",
+    "article": "une-nouvelle-ere",
+    "texte": "In his laboratory in Würzburg, Wilhelm Röntgen discovers an unknown radiation that passes through matter. His most famous radiograph? His wife’s hand, wedding ring and all.",
+    "affiche": true
+   },
+   {
+    "date": "1896",
+    "court": "Radioactivity",
+    "titre": "Becquerel discovers radioactivity",
+    "article": "une-nouvelle-ere",
+    "texte": "A cloudy sky thwarts Henri Becquerel’s experiment. Yet his uranium salts, put away in a drawer, still leave their mark on the photographic plate. They radiate all by themselves…",
+    "affiche": true
+   },
+   {
+    "date": "1897",
+    "court": "Electron",
+    "titre": "Thomson discovers the electron",
+    "article": "une-nouvelle-ere",
+    "texte": "While studying cathode rays, Joseph John Thomson identifies the electron. The atom, thought to be indivisible, therefore contains particles smaller than itself.",
+    "affiche": true
+   },
+   {
+    "date": "1911",
+    "court": "Atomic nucleus",
+    "titre": "Rutherford discovers the atomic nucleus",
+    "article": "une-nouvelle-ere",
+    "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
+    "affiche": true
+   },
+   {
+    "date": "1932-02",
+    "court": "Neutron",
+    "titre": "Chadwick discovers the neutron",
+    "article": "une-nouvelle-ere",
+    "texte": "In Cambridge, James Chadwick unravels the secret of Bothe and Becker’s radiation: it is the neutron, the neutral particle imagined twelve years earlier by Rutherford.",
+    "affiche": true
+   },
+   {
+    "date": "1934",
+    "court": "Fermi’s experiments",
+    "titre": "Fermi bombards matter with neutrons",
+    "article": "une-nouvelle-ere",
+    "texte": "In Rome, Enrico Fermi bombards the elements one by one with neutrons. With uranium, he believes he is creating new elements. In fact, he has just brushed past a far greater discovery.",
+    "affiche": true
+   },
+   {
+    "date": "1934-01",
+    "court": "Artificial radioactivity",
+    "titre": "The Joliot-Curies create artificial radioactivity",
+    "article": "une-nouvelle-ere",
+    "texte": "By bombarding aluminium with alpha particles, Irène and Frédéric Joliot-Curie produce a radioactive element that does not exist in nature. The Nobel Prize in Chemistry follows in 1935.",
+    "affiche": true
+   },
+   {
+    "date": "1938-12-22",
+    "court": "Nuclear fission",
+    "titre": "Hahn and Strassmann discover fission",
+    "article": "une-nouvelle-ere",
+    "texte": "The journal Naturwissenschaften receives Otto Hahn and Fritz Strassmann’s paper. Bombarded with neutrons, uranium yields barium, a far lighter element. The two chemists themselves can hardly believe it.",
+    "affiche": true
+   },
+   {
+    "date": "1939-01-30",
+    "court": "Joliot’s proof",
+    "titre": "Joliot provides the physical proof of fission",
+    "article": "une-nouvelle-ere",
+    "texte": "At the Collège de France, Frédéric Joliot detects the fragments thrown out when the uranium nucleus bursts apart.",
+    "affiche": true
+   },
+   {
+    "date": "1939-02-02",
+    "court": "Szilard’s letter",
+    "titre": "Leo Szilard writes to Joliot",
+    "article": "des-brevets-visionnaires",
+    "texte": "Fearing a German bomb, Leo Szilard asks Joliot to stop publishing anything on fission neutrons. Will Joliot play along with the secrecy?",
+    "affiche": true
+   },
+   {
+    "date": "1939-03-18",
+    "court": "Neutrons released",
+    "titre": "Fission releases neutrons",
+    "article": "des-brevets-visionnaires",
+    "texte": "Halban, Joliot and Kowarski show in Nature that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
+    "affiche": true
+   },
+   {
+    "date": "1939-05-01",
+    "court": "First patent",
+    "titre": "The first French patents on nuclear energy are filed",
+    "article": "des-brevets-visionnaires",
+    "texte": "Joliot, Halban, Kowarski and Perrin file the first of a series of visionary patents. Nuclear energy exists only on paper, but its applications are already there.",
+    "affiche": true
+   },
+   {
+    "date": "1939-09-01",
+    "court": "Bohr and Wheeler",
+    "titre": "Bohr and Wheeler publish the mechanism of fission",
+    "article": "des-brevets-visionnaires",
+    "texte": "Niels Bohr and John Wheeler describe the mechanism of fission. Their theory confirms Bohr’s intuition: it is uranium-235, a rare isotope, that fissions with slow neutrons.",
+    "affiche": true
+   },
+   {
+    "date": "1940-03",
+    "court": "Frisch–Peierls memorandum",
+    "titre": "The Frisch–Peierls memorandum",
+    "article": "des-brevets-visionnaires",
+    "texte": "In Birmingham, Otto Frisch and Rudolf Peierls show in a secret memorandum that a uranium-235 bomb is feasible.",
+    "affiche": true
+   },
+   {
+    "date": "1940-05-10",
+    "court": "Battle of France",
+    "titre": "The Battle of France begins",
+    "article": "la-bataille-de-france",
+    "texte": "The “Phoney War” is over. Germany attacks in the West, and its tanks burst out where no one expected them: in the Ardennes.",
+    "affiche": true
+   },
+   {
+    "date": "1940-06-17",
+    "court": "Uranium to safety",
+    "titre": "The 130 crates of uranium leave Bordeaux",
+    "article": "radioactive-luggage",
+    "texte": "His mission order authorises him to reach the United Kingdom. But it is for Casablanca that Serge Gorodetzky sails, with 130 crates of uranium in the hold.",
+    "affiche": true
+   },
+   {
+    "date": "1940-06-18",
+    "court": "Heavy water exfiltrated",
+    "titre": "Halban and Kowarski board the Broompark",
+    "article": "l-odyssee-du-moderateur",
+    "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water: the world’s entire stock. The ship heads down the Gironde in convoy.",
+    "affiche": true
+   },
+   {
+    "date": "1940-12-14",
+    "court": "Element 94",
+    "titre": "Seaborg, Kennedy and Wahl produce element 94",
+    "article": "au-dela-du-monde-connu",
+    "texte": "At Berkeley, Glenn Seaborg, Joseph Kennedy and Arthur Wahl bombard uranium with deuterons. Hidden in their sample is an element never seen before.",
+    "affiche": true
+   },
+   {
+    "date": "1941-05-18",
+    "court": "Fissile plutonium",
+    "titre": "Plutonium-239 is fissile",
+    "article": "au-dela-du-monde-connu",
+    "texte": "Segrè and Seaborg confirm it: plutonium-239 fissions even better than uranium-235. A second road to the bomb has just opened.",
+    "affiche": true
+   },
+   {
+    "date": "1942-12-02",
+    "court": "CP-1",
+    "titre": "Fermi’s pile goes critical",
+    "article": "l-ambition-atomique",
+    "texte": "Beneath the stands of a Chicago stadium, Enrico Fermi’s pile sustains the first controlled chain reaction. “The Italian navigator has landed in the New World.”",
+    "affiche": true
+   },
+   {
+    "date": "1945-08-06",
+    "court": "Hiroshima",
+    "titre": "Atomic bomb on Hiroshima",
+    "article": "l-ambition-atomique",
+    "texte": "A uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the power of the atom.",
+    "affiche": true
+   },
+   {
+    "date": "1945-10-18",
+    "court": "CEA",
+    "titre": "The French Atomic Energy Commission is created",
+    "article": "l-ambition-atomique",
+    "texte": "General de Gaulle creates the Commissariat à l’énergie atomique (CEA) by ordinance. Its mission: to put the atom at the service of science, industry and national defence.",
+    "affiche": true
+   },
+   {
+    "date": "1946-01-03",
+    "court": "Dautry and Joliot",
+    "titre": "Dautry and Joliot at the head of the CEA",
+    "article": "l-ambition-atomique",
+    "texte": "Raoul Dautry becomes Administrator General of the CEA, and Frédéric Joliot High Commissioner. A master builder and a communist scientist: will the partnership hold?",
+    "affiche": true
+   },
+   {
+    "date": "1946-01-20",
+    "court": "De Gaulle steps down",
+    "titre": "General de Gaulle leaves power",
+    "article": "l-ambition-atomique",
+    "texte": "Three months after creating the CEA, General de Gaulle resigns as head of the Provisional Government. He will not return until 1958.",
+    "affiche": true
+   },
+   {
+    "date": "1948-11-25",
+    "court": "La Crouzille deposit",
+    "titre": "The first uranium deposit is discovered",
+    "article": "l-ambition-atomique",
+    "texte": "CEA prospectors discover France’s first uranium deposit at La Crouzille, in the Haute-Vienne. France will no longer depend solely on pre-war stocks.",
+    "affiche": true
+   },
+   {
+    "date": "1948-12-15",
+    "court": "Zoé pile",
+    "titre": "The Zoé pile goes critical",
+    "article": "l-ambition-atomique",
+    "texte": "At the Fort de Châtillon, Zoé, the first French atomic pile, reaches criticality. Three years after its creation, the CEA scores its first great success.",
+    "affiche": true
+   },
+   {
+    "date": "1949-11-20",
+    "court": "Plutonium isolated",
+    "titre": "The first milligrams of plutonium are isolated",
+    "article": "l-ambition-atomique",
+    "texte": "From uranium irradiated in Zoé, CEA chemists isolate the first milligrams of French plutonium. A tiny quantity, with immense implications.",
+    "affiche": true
+   },
+   {
+    "date": "1950-03-19",
+    "court": "Stockholm Appeal",
+    "titre": "The Stockholm Appeal",
+    "article": "l-ambition-atomique",
+    "texte": "The world peace movement, chaired by Frédéric Joliot, calls for atomic weapons to be banned. The CEA’s High Commissioner finds himself on the front line.",
+    "affiche": true
+   },
+   {
+    "date": "1950-04-28",
+    "court": "Joliot dismissed",
+    "titre": "Frédéric Joliot is dismissed",
+    "article": "l-ambition-atomique",
+    "texte": "After his statement of 5 April, Georges Bidault’s government removes Frédéric Joliot from his post as High Commissioner. The CEA loses its scientific founder.",
+    "affiche": true
+   },
+   {
+    "date": "1951-04",
+    "court": "Francis Perrin",
+    "titre": "Francis Perrin becomes High Commissioner",
+    "article": "l-ambition-atomique",
+    "texte": "Francis Perrin succeeds Frédéric Joliot as scientific head of the CEA. Irène Curie, for her part, is not reappointed to the Atomic Energy Committee.",
+    "affiche": true
+   },
+   {
+    "date": "1951-08-21",
+    "court": "Death of Dautry",
+    "titre": "Death of Raoul Dautry",
+    "article": "l-ambition-atomique",
+    "texte": "Raoul Dautry, Administrator General of the CEA since its creation, dies. His succession will give the Commission a whole new impetus.",
+    "affiche": true
+   },
+   {
+    "date": "1951-11-08",
+    "court": "Guillaumat",
+    "titre": "Pierre Guillaumat becomes Administrator General of the CEA",
+    "article": "l-ambition-atomique",
+    "texte": "Put forward by Félix Gaillard, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA. The Commission is about to change scale.",
+    "affiche": true
+   },
+   {
+    "date": "1952-07-24",
+    "court": "Gaillard Plan",
+    "titre": "The Gaillard Plan becomes law",
+    "article": "l-ambition-atomique",
+    "texte": "Vincent Auriol promulgates the Gaillard Act, the first five-year plan for atomic energy. On the programme: two plutonium-producing reactors and a plant to extract it. Plutonium, but what for?",
+    "affiche": true
+   },
+   {
+    "date": "1954-11-04",
+    "court": "CEN and BEG",
+    "titre": "The CEN and the BEG are created",
+    "texte": "The Nuclear Explosives Committee (CEN), then the CEA’s General Studies Bureau (BEG), come into being. Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
+    "affiche": true
+   },
+   {
+    "date": "1955-05-20",
+    "court": "1st protocol",
+    "titre": "First armed forces–CEA protocol",
+    "texte": "Out of their own budget, the armed forces fund a third pile, a plutonium extraction plant and a nuclear-powered ship. All in the utmost secrecy.",
+    "affiche": true
+   },
+   {
+    "date": "1956-01-05",
+    "court": "G1 goes critical",
+    "titre": "G1 goes critical",
+    "texte": "At Marcoule, the G1 reactor reaches criticality. Its mission: to produce some ten kilograms of plutonium a year. Enough to fuel great ambitions.",
+    "affiche": true
+   },
+   {
+    "date": "1956-11-30",
+    "court": "2nd protocol",
+    "titre": "Second armed forces–CEA protocol",
+    "texte": "By government decision, the CEA will build a prototype nuclear weapon and carry out the experimental explosions. The armed forces will handle logistics. The bomb is no longer taboo.",
+    "affiche": true
+   },
+   {
+    "date": "1957-07-15",
+    "court": "CSEM created",
+    "titre": "The Saharan Military Experiments Centre is created",
+    "texte": "The army sets up the Saharan Military Experiments Centre (CSEM) near Reggane. It will soon host a test range for a weapon that does not yet exist.",
+    "affiche": true
+   },
+   {
+    "date": "1958-04-11",
+    "court": "Test decided",
+    "titre": "The first nuclear test is decided",
+    "texte": "Prime Minister Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
+    "affiche": true
+   },
+   {
+    "date": "1959-02-20",
+    "court": "Plutonium ingot",
+    "titre": "The first plutonium ingot",
+    "texte": "The CEA obtains its first ingot of plutonium metal. The raw material of the bomb is now in its hands.",
+    "affiche": true
+   },
+   {
+    "date": "1960-02-13",
+    "court": "Gerboise Bleue",
+    "titre": "Gerboise Bleue",
+    "texte": "At Reggane, in the Sahara, France detonates its first atomic bomb. “Hurrah for France!” de Gaulle cables. She becomes the world’s fourth nuclear power.",
+    "affiche": true
+   }
+  ],
+  "version": 2
+ },
+ "episodes_titre": "The episodes",
+ "apropos_titre": "About",
+ "apropos": "Passionate about history, geopolitics and nuclear physics, I invite you on a journey to the heart of the incredible saga of nuclear energy. Each story draws on archives, scientific publications and first-hand accounts from the time. The “For the Curie-ous” boxes are for those who want to dig deeper, especially to understand the physics behind the history.",
+ "apropos_encart": {
+  "kicker": "Behind the scenes",
+  "question": "Anatomy of an episode",
+  "paragraphes": [
+   "When I embarked on this series in 2020, before writing even the first article, I set myself a goal: to build a structure common to every episode, both playful and original. Although this is probably of no interest to anyone, I am happy to share with you the philosophy behind each article.",
+   "First, a slightly humorous title that sheds little or no light on the subject. Then a subtitle that steers the reader a little and piques their curiosity, without giving too much away.",
+   "The first paragraph always begins with a date, proudly enthroned in its illuminated frame: it is the landing point, the final destination. The opening words never change: “On that day”. The next few lines set the scene. Then the story really begins. Blending history, the history of science and popular science, in proportions that vary with the subject (and the mood of the moment), it retraces the path, sometimes a winding one, that led to that famous day.",
+   "Each episode closes with an epilogue, punctuated by the same sentence: “On that day, atoms made history.” Those atoms that make and unmake what we are.",
+   "Finally, one last box, “Coming up next”, lifts a corner of the veil on the next episode: just enough to whet your appetite, never enough to give it all away.",
+   "The articles make no claim to be exhaustive. For each subject covered, there are reference works and specialist studies that go much further. The aim here is simply to tell the story of nuclear energy in an accessible yet always rigorous way, both historically and scientifically. And, as you will no doubt have noticed, humour is an integral part of the series."
+  ]
+ },
+ "apropos_encart_2": {
+  "kicker": "Behind the scenes",
+  "question": "In the archives",
+  "paragraphes": [
+   "To write an article, I rely as much as possible on primary sources: scientific publications, technical reports, testimonies and contemporary accounts. I adopted this method gradually, after noticing that some interpretations, repeated in books or on websites, sometimes strayed from what the original documents actually said. It allows me to check the facts against the original source, but also to better grasp the context, the knowledge and the state of mind of the time.",
+   "Secondary sources nonetheless remain indispensable. There are excellent reference works, written by historians or direct witnesses, that provide an analysis, a synthesis and a perspective that the original documents cannot offer on their own. I consult them extensively too.",
+   "So before writing, there is above all a great deal of reading. And that is often where the most unexpected angles emerge, sometimes far from the original plan.",
+   "All the sources consulted are cited at the end of each article."
+  ]
+ },
+ "apropos_encart_3": {
+  "kicker": "Behind the scenes",
+  "question": "A nod and a wink",
+  "paragraphes": [
+   "The title of the series is a nod to <em>A Brief History of Time</em> by Stephen Hawking, one of the greatest theoretical physicists of the twentieth century. I have always admired the way he made the most demanding scientific ideas accessible without ever sacrificing rigour.",
+   "Far be it from me to compare myself to the master! This series simply springs from the same desire: to tell the story of nuclear energy in a way that is clear, accessible and enjoyable to read, so that everyone can follow it, whether they are passionate about science or simply curious."
+  ],
+  "liens": {
+   "A Brief History of Time": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time"
+  }
+ },
+ "pied": "Written, illustrated and designed by Bertrand Pelloux",
+ "libelles": {
+  "lecture": "min read",
+  "sommaire": "Contents",
+  "precedent": "Previous episode",
+  "suivant": "Next episode",
+  "retour": "All episodes",
+  "lire_encart": "Read the full box",
+  "encart_dans": "Box from the episode",
+  "publie": "Published",
+  "publication_manquante": "Published (date to come)",
+  "par": "by",
+  "pour_aller_plus_loin": "Essential reading"
+ },
+ "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
+ "hors_series_titre": "Specials",
+ "accueil": {
+  "_note": "ordre : \"decroissant\" (dernier épisode en premier) ou \"croissant\". bandeau : vert, journal, affiche, atomique ou bichrome.",
+  "ordre": "croissant",
+  "bandeau": "vert",
+  "frise": "papier"
+ },
+ "article": {
+  "_note": "Réglages de la page article (true = afficher, false = masquer). date_ce_jour_la : \"ephemeride\", \"tampon\" ou \"aucune\".",
+  "couverture": false,
+  "numero": true,
+  "temps_de_lecture": true,
+  "sources_ouvertes": true,
+  "notes_ouvertes": true,
+  "date_ce_jour_la": "ephemeride-ancienne",
+  "bloc_notes": false
+ },
+ "copyright": {
+  "debut": 2020,
+  "titulaire": ""
+ },
+ "auteur_lien": "https://www.linkedin.com/in/bpelloux",
+ "contact": {
+  "phrase": "Any thoughts on this episode?",
+  "lien": "Write to me",
+  "action": "https://usebasin.com/f/db9859f7c897"
+ },
+ "episodes_fr": {
+  "des-bagages-radioactifs": {
+   "numero": "Episode 1",
+   "title": "Radioactive Luggage"
+  },
+  "l-odyssee-du-moderateur": {
+   "numero": "Episode 2",
+   "title": "The Moderator’s Odyssey"
+  },
+  "une-nouvelle-ere": {
+   "numero": "Episode 3",
+   "title": "A New Era"
+  },
+  "des-brevets-visionnaires": {
+   "numero": "Episode 4",
+   "title": "Visionary Patents"
+  },
+  "l-ambition-atomique": {
+   "numero": "Episode 5",
+   "title": "Atomic Ambition"
+  },
+  "la-bataille-de-france": {
+   "numero": "Special I",
+   "title": "The Battle of France"
+  },
+  "au-dela-du-monde-connu": {
+   "numero": "Special II",
+   "title": "Beyond the Known World"
+  }
+ }
+}

@@ -460,3 +460,14 @@ footer{position:relative}
 .post figure.chaine svg{display:block;width:100%;height:auto;aspect-ratio:600/360;cursor:pointer}
 .post figure.chaine svg text{font-family:var(--police-legende,inherit)}
 .post figure.chaine .chaine-etape{font-family:var(--police-legende,inherit);font-weight:500;font-size:.95rem;color:var(--sarcelle);margin:.4em 0 0;text-align:center}
+
+/* langue : interrupteur FR | EN dans l'en-tête (anglais.py, choix de Bap 9/12) */
+.langue{flex:none;display:flex;align-items:center;margin:0 12px 0 22px}
+.langue .sw{display:flex;border:1.5px solid var(--encre-douce);border-radius:99px;overflow:hidden;font:600 .72rem/1 var(--police-titre);letter-spacing:.06em;color:var(--encre-douce)}
+.langue .sw b,.langue .sw a{padding:4px 8px 3px;text-decoration:none;color:inherit}
+.langue .sw b{background:var(--encre-douce);color:var(--papier)}
+.langue .sw a{font-weight:500;transition:color .2s}
+.langue .sw a:hover{color:var(--sarcelle)}
+.langue .sw a:focus-visible{outline:2px solid var(--sarcelle);outline-offset:-2px}
+@media (max-width:600px){.langue{margin:0 2px 0 auto}.langue .sw b,.langue .sw a{padding:4px 7px 3px}.bar .brand{font-size:.86rem;gap:8px}}
+@media (max-width:374px){.bar .brand{font-size:.74rem}}
