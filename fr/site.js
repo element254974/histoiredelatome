@@ -367,8 +367,8 @@ function renderArticle(ep) {
     const head = el('header', 'post-head');
     const meta = el('div', 'meta'); const A = SITE.article || {};
     if (A.numero !== false) meta.append(el('span', 'num', ep.numero));
-    // « Publié le jj/mm/aaaa par Auteur » (date manquante : texte de rappel)
-    const par = SITE.auteur ? ` ${L.par || 'par'} ${SITE.auteur}` : '';
+    // « Publié le jj/mm/aaaa », sans le nom de l'auteur (Bap 9/12) ; date manquante : texte de rappel
+    const par = '';
     meta.append(el('span', ep.publication ? null : 'manque', (ep.publication ? pubFr(ep.publication) : L.publication_manquante) + par));
     if (A.temps_de_lecture !== false) meta.append(el('span', null, `${ep.minutes} ${L.lecture}`));
     head.append(meta, el('h1', null, ep.title), el('p', 'sub', ep.subtitle));
