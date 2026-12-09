@@ -508,3 +508,17 @@ footer{position:relative}
 
 /* Formules tout en romain : particules n, d, γ, e, symboles X, Y, β⁻ (Bap 9/12) ; seul k (k_eff, grandeur) reste en italique */
 .formule :is(.par,.part,.sur){font-style:normal}
+
+/* coulisses d'À propos regroupées (plus de 3 sujets) : un seul encart sarcelle, étiquette une fois, sujets en liste (piste 3, Bap 9/12) */
+.about .coulisses{max-width:46rem;text-align:left;background:var(--sarcelle-pale);border-radius:var(--rayon);margin:1.8em 0 0;padding:14px 20px 12px;font-family:var(--police-encart)}
+.about .coulisses>.kicker{display:inline-block;font:600 .765rem var(--police-titre);color:var(--sarcelle);background:var(--fond);padding:3px 8px;border-radius:99px;margin-bottom:4px}
+.about .coulisses .encart-apropos.coulisse{background:none;border-radius:0;margin:0;border-bottom:1px solid color-mix(in srgb,var(--sarcelle) 22%,transparent)}
+.about .coulisses .encart-apropos.coulisse+.coulisse{margin-top:0}
+.about .coulisses .coulisse summary{padding:14px 40px 14px 0}
+.about .coulisses .coulisse summary::after{right:2px}
+.about .coulisses .coulisse summary .kicker{display:none}
+.about .coulisses .coulisse .encart-body{padding:0 0 8px}
+.about .coulisses .coulisse-cachee{display:none}
+.about .coulisses-tout{display:block;margin:12px auto 2px;background:none;border:0;padding:4px 8px;font:500 1rem var(--police-titre);color:var(--sarcelle);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.about .coulisses-tout:hover{color:var(--encre)}
+@media (max-width:600px){.about .coulisses{padding:12px 16px 10px}.about .coulisses .coulisse summary{padding:12px 34px 12px 0}}
