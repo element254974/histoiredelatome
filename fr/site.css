@@ -272,7 +272,7 @@ dialog.lb p{color:#eee;font:400 .9rem var(--police-titre);text-align:center;marg
 .reac{position:relative;display:inline-block;margin:0 .3em;line-height:1}
 .reac .sur{position:absolute;left:50%;bottom:.95em;transform:translateX(-50%);font-size:.62em;line-height:1}
 .formule .op{margin:0 .3em}
-.formule .par{font-style:italic}
+.formule .par{font-style:normal}
 .formule-bloc{display:block;text-align:center;font-size:1.45em;margin:1.2em 0 .3em;overflow-x:auto;padding:.2em 0}
 .formule-legende{text-align:center;font:400 .88rem/1.4 var(--police-legende);color:var(--encre-douce);margin:0 auto 1.6em;max-width:36rem}
 .formule-encart{margin:1.6em 0;padding:18px 20px 14px;background:var(--sarcelle-pale);border-left:3px solid var(--moutarde);border-radius:0 var(--rayon) var(--rayon) 0}
@@ -284,7 +284,7 @@ dialog.lb p{color:#eee;font:400 .9rem var(--police-titre);text-align:center;marg
 .formule-encart .op,.formule-encart .reac{margin-top:.12em}
 .formule-encart .m{display:inline-flex;align-items:center;white-space:nowrap}
 .formule-encart .reac.long{display:inline-flex;flex-direction:column;align-items:stretch;margin:-.55em .45em 0}
-.formule-encart .reac.long .sur{position:static;transform:none;font-size:.5em;font-style:italic;white-space:nowrap;padding:0 .3em .25em;text-align:center}
+.formule-encart .reac.long .sur{position:static;transform:none;font-size:.5em;font-style:normal;white-space:nowrap;padding:0 .3em .25em;text-align:center}
 .reac .trait{position:relative;display:block;height:.07em;min-height:1.5px;background:currentColor;margin-top:.42em}
 .reac .trait::after{content:"";position:absolute;right:-.02em;top:50%;width:.3em;height:.3em;border-top:.07em solid currentColor;border-right:.07em solid currentColor;transform:translateY(-50%) rotate(45deg)}
 .formule-encart .kick .nc{text-transform:none}
@@ -505,3 +505,6 @@ footer{position:relative}
 .formule .barre{display:inline-block;position:relative}
 .formule .barre::before{content:"";position:absolute;left:.08em;right:.06em;top:.3em;border-top:.055em solid currentColor}
 .formule .part sub{font-size:.55em;vertical-align:-.25em;line-height:1}
+
+/* Formules tout en romain : particules n, d, γ, e, symboles X, Y, β⁻ (Bap 9/12) ; seul k (k_eff, grandeur) reste en italique */
+.formule :is(.par,.part,.sur){font-style:normal}
