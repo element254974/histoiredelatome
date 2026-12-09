@@ -522,3 +522,4 @@ footer{position:relative}
 .about .coulisses-tout{display:block;margin:12px auto 2px;background:none;border:0;padding:4px 8px;font:500 1rem var(--police-titre);color:var(--sarcelle);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .about .coulisses-tout:hover{color:var(--encre)}
 @media (max-width:600px){.about .coulisses{padding:12px 16px 10px}.about .coulisses .coulisse summary{padding:12px 34px 12px 0}}
+.about .coulisses .coulisse:last-child{border-bottom:0}   /* pas de filet sous la dernière coulisse quand il n'y a pas de « Voir toutes » */

@@ -247,6 +247,7 @@ function renderHome(anchor) {
   const COUL = [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches'], ['apropos_encart_4', 'encart-ecrin']]
     .filter(([cle]) => SITE[cle] && SITE[cle].paragraphes && SITE[cle].paragraphes.length);
   const groupe = COUL.length > 3;
+  const VISIBLES = 4;   // jusqu'à 4 coulisses : toutes visibles, sans « Voir toutes » (Bap 9/12) ; au-delà, les 4 premières puis le lien
   let boite = w3;
   if (groupe) {
     boite = el('div', 'coulisses'); w3.append(boite);
@@ -257,7 +258,7 @@ function renderHome(anchor) {
   const ae = SITE[cle];
   {
     const d = el('details', groupe ? 'encart encart-apropos coulisse' : 'encart encart-apropos'); d.id = id;
-    if (groupe && rang >= 3) d.classList.add('coulisse-cachee');
+    if (groupe && COUL.length > VISIBLES && rang >= VISIBLES) d.classList.add('coulisse-cachee');
     // chaque texte de l'encart est modifiable à la main (mode Texte) : clés « <id>.k », « <id>.q », « <id>.p0 »… (Bap, 7/12)
     const ov = (k, def) => (TXT[id + '.' + k] != null ? [TXT[id + '.' + k], true] : [def, false]);
     const tag = (n, k, plain) => { n.dataset.texte = id + '.' + k; n.dataset.orig = plain; return n; };
@@ -274,7 +275,7 @@ function renderHome(anchor) {
     d.append(s, b); boite.append(d);
   }
   });
-  if (groupe) {
+  if (groupe && COUL.length > VISIBLES) {
     const tout = el('button', 'coulisses-tout', `${(SITE.libelles && SITE.libelles.coulisses_tout) || 'Voir toutes les coulisses'} (${COUL.length})`);
     tout.type = 'button';
     tout.onclick = () => { boite.querySelectorAll('.coulisse-cachee').forEach(x => x.classList.remove('coulisse-cachee')); tout.remove(); };
