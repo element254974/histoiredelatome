@@ -243,7 +243,7 @@ function renderHome(anchor) {
   const w3 = el('div', 'wrap'); ab.append(w3);
   w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
   // encarts dépliables d'À propos : site.json « apropos_encart », « apropos_encart_2 »…
-  for (const [cle, id] of [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
+  for (const [cle, id] of [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches'], ['apropos_encart_4', 'encart-ecrin']]) {
   const ae = SITE[cle];
   if (ae && ae.paragraphes && ae.paragraphes.length) {
     const d = el('details', 'encart encart-apropos'); d.id = id;
