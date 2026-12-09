@@ -469,5 +469,7 @@ footer{position:relative}
 .langue .sw a{font-weight:500;transition:color .2s}
 .langue .sw a:hover{color:var(--sarcelle)}
 .langue .sw a:focus-visible{outline:2px solid var(--sarcelle);outline-offset:-2px}
+.card .ph{position:relative}
+.card .vf{position:absolute;left:10px;bottom:10px;padding:3px 9px 2px;border-radius:99px;background:var(--encre-douce);color:var(--papier);font:600 .7rem/1.4 var(--police-titre);letter-spacing:.04em}
 @media (max-width:600px){.langue{margin:0 2px 0 auto}.langue .sw b,.langue .sw a{padding:4px 7px 3px}.bar .brand{font-size:.86rem;gap:8px}}
 @media (max-width:374px){.bar .brand{font-size:.74rem}}

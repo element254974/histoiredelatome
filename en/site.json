@@ -377,7 +377,8 @@
   "publie": "Published",
   "publication_manquante": "Published (date to come)",
   "par": "by",
-  "pour_aller_plus_loin": "Essential reading"
+  "pour_aller_plus_loin": "Essential reading",
+  "en_francais": "In French for now"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",
@@ -436,5 +437,72 @@
    "numero": "Special II",
    "title": "Beyond the Known World"
   }
- }
+ },
+ "accueil_eps": [
+  {
+   "slug": "radioactive-luggage"
+  },
+  {
+   "slug": "l-odyssee-du-moderateur",
+   "vf": true,
+   "title": "The Moderator’s Odyssey",
+   "subtitle": "The Homeric rescue of France’s strategic materials",
+   "numero": "Episode 2",
+   "cover": "/fr/img/l-odyssee-du-moderateur/image1.jpg",
+   "minutes": 10,
+   "publication": "2021-01-16"
+  },
+  {
+   "slug": "une-nouvelle-ere",
+   "vf": true,
+   "title": "A New Era",
+   "subtitle": "The long road to unlocking nuclear energy",
+   "numero": "Episode 3",
+   "cover": "/fr/img/une-nouvelle-ere/image1.jpg",
+   "minutes": 12,
+   "publication": "2021-10-23"
+  },
+  {
+   "slug": "des-brevets-visionnaires",
+   "vf": true,
+   "title": "Visionary Patents",
+   "subtitle": "The French pioneers’ work in the atomic race",
+   "numero": "Episode 4",
+   "cover": "/fr/img/des-brevets-visionnaires/image1.jpg",
+   "minutes": 16,
+   "publication": "2022-01-21"
+  },
+  {
+   "slug": "l-ambition-atomique",
+   "vf": true,
+   "title": "Atomic Ambition",
+   "subtitle": "The birth of the French nuclear programme",
+   "numero": "Episode 5",
+   "cover": "/fr/img/l-ambition-atomique/image1.jpg",
+   "minutes": 23,
+   "publication": "2026-06-14"
+  },
+  {
+   "slug": "la-bataille-de-france",
+   "vf": true,
+   "title": "The Battle of France",
+   "subtitle": "A painful yet formative chapter in the making of modern France",
+   "numero": "Special I",
+   "cover": "/fr/img/la-bataille-de-france/image1.jpg",
+   "minutes": 7,
+   "publication": "2020-12-13",
+   "hors_serie": true
+  },
+  {
+   "slug": "au-dela-du-monde-connu",
+   "vf": true,
+   "title": "Beyond the Known World",
+   "subtitle": "The first successes in the arduous quest for the transuranium elements",
+   "numero": "Special II",
+   "cover": "/fr/img/au-dela-du-monde-connu/image1.jpg",
+   "minutes": 16,
+   "publication": "2022-09-10",
+   "hors_serie": true
+  }
+ ]
 }

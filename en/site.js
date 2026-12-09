@@ -213,21 +213,21 @@ function renderHome(anchor) {
 
   const sec = el('section', 'episodes'); sec.id = 'episodes';
   const w2 = el('div', 'wrap'); sec.append(w2);
-  const grids = {};
+  const grids = {}; const TOUS = SITE.accueil_eps ? SITE.accueil_eps.map(x => EPS.find(e => e.slug === x.slug) || x) : EPS;
   for (const [k, cle, id] of [[false, 'episodes_titre', ''], [true, 'hors_series_titre', 'hors-series']]) {
-    if (!EPS.some(e => !!e.hors_serie === k)) continue;
+    if (!TOUS.some(e => !!e.hors_serie === k)) continue;
     const h = el('h2', 'section-title', SITE[cle]); h.dataset.texte = cle; if (id) { h.id = id; h.style.marginTop = '56px'; }
     grids[k] = el('div', 'grid'); w2.append(h, grids[k]);
   }
   // ordre des vignettes : site.json « accueil.ordre » = "decroissant" (dernier épisode en premier) ou "croissant"
-  const liste = (SITE.accueil?.ordre || 'decroissant') === 'croissant' ? EPS : [...EPS].reverse();
+  const liste = (SITE.accueil?.ordre || 'decroissant') === 'croissant' ? TOUS : [...TOUS].reverse();
   liste.forEach((e, i) => {
     const grid = grids[!!e.hors_serie];
-    const a = el('a', 'card'); a.href = '#' + e.slug;
+    const a = el('a', 'card'); a.href = e.vf ? '/fr/' + e.slug + '/' : '#' + e.slug; if (e.vf) { a.hreflang = 'fr'; a.classList.add('card-vf'); }
     const ph = el('div', 'ph');
     if (e.cover) { const im = el('img'); im.src = e.cover.replace(/\.jpg$/, '-vignette.jpg'); im.alt = `Cover: ${e.numero ? e.numero + ', ' : ''}“${e.title}”`; im.loading = 'lazy'; ph.append(im); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
-    const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
+    const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle)); if (e.vf) ph.append(el('span', 'vf', SITE.libelles.en_francais || 'In French'));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
     grid.append(a);
   });
