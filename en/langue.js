@@ -1,6 +1,6 @@
 /* Interrupteur FR | EN : l'autre langue de la page affichée (anglais.py). */
 (() => {
-const M = {"des-bagages-radioactifs": "radioactive-luggage"}, ICI = 'en';
+const M = {"des-bagages-radioactifs": "radioactive-luggage", "l-odyssee-du-moderateur": "the-moderators-odyssey", "une-nouvelle-ere": "a-new-era", "des-brevets-visionnaires": "visionary-patents", "l-ambition-atomique": "atomic-ambition", "la-bataille-de-france": "the-battle-of-france", "au-dela-du-monde-connu": "beyond-the-known-world"}, ICI = 'en';
 const cible = () => {
   const m = location.pathname.match(/^\/(fr|en)\/([a-z0-9-]+)\/?$/), s = m && m[2];
   if (ICI === 'fr') return s && M[s] ? '/en/' + M[s] + '/' : '/en/';

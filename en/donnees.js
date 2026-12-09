@@ -21,7 +21,13 @@ const D = {
  },
  "reglages/publications": {
   "dates": {
-   "radioactive-luggage": "2020-11-08"
+   "beyond-the-known-world": "2022-09-10",
+   "radioactive-luggage": "2020-11-08",
+   "visionary-patents": "2022-01-21",
+   "atomic-ambition": "2026-06-14",
+   "the-moderators-odyssey": "2021-01-16",
+   "the-battle-of-france": "2020-12-13",
+   "a-new-era": "2021-10-23"
   }
  },
  "reglages/contact": {
