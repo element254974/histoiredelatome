@@ -37,11 +37,11 @@ const OVR = {};
 let FRISE_OVR = null;
 const TXT = {};   // textes de l'accueil modifiés en ligne (document reglages/accueil)
 const CT_DEF = {
-  phrase: 'Une remarque sur cet épisode ?', lien: 'Écris-moi', kicker: 'Une remarque',
-  label_message: 'Ton message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
-  label_email: 'Ton adresse mail', facultatif: '(facultatif, pour te répondre)',
+  phrase: 'Une remarque sur cet épisode ?', lien: 'Écrivez-moi', kicker: 'Une remarque',
+  label_message: 'Votre message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
+  label_email: 'Votre adresse mail', facultatif: '(facultatif, pour vous répondre)',
   label_fichier: 'Des fichiers', fichier_aide: '(facultatif : images ou PDF, 10 Mo au total)',
-  rgpd: 'Ton message est transmis par le service Basin et sert seulement à te répondre.', envoyer: 'Envoyer', merci: 'Merci, ton message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Fermer', joindre: 'Joindre' };
+  rgpd: 'Votre message est transmis par le service Basin et sert seulement à vous répondre.', envoyer: 'Envoyer', merci: 'Merci, votre message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Fermer', joindre: 'Joindre' };
 const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
 const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
 const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
@@ -619,7 +619,7 @@ function contactLigne(ep) {
   if (!SITE.contact) return null; const C = contactCfg();
   const p = el('p', 'contact-ligne');
   p.append((C.phrase || 'Une remarque sur cet épisode ?') + ' ');
-  const b = el('button', 'contact-lien'); b.type = 'button'; b.innerHTML = CT_PLUME; b.append(el('span', null, C.lien || 'Écris-moi'));
+  const b = el('button', 'contact-lien'); b.type = 'button'; b.innerHTML = CT_PLUME; b.append(el('span', null, C.lien || 'Écrivez-moi'));
   b.onclick = () => ouvrirContact(ep);
   p.append(b); return p;
 }
@@ -631,8 +631,8 @@ function ouvrirContact(ep) {
   d.innerHTML = '<form class="contact-form" enctype="multipart/form-data">'
     + '<button type="button" class="ct-x" aria-label="Fermer">×</button>'
     + '<p class="ct-kicker">' + (C.kicker || 'Une remarque') + '</p><h2 class="ct-titre"></h2>'
-    + '<label class="ct-champ"><span>' + (C.label_message || 'Ton message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
-    + '<label class="ct-champ"><span>' + (C.label_email || 'Ton adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour te répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
+    + '<label class="ct-champ"><span>' + (C.label_message || 'Votre message') + '</span><textarea name="message" rows="6" maxlength="5000" required placeholder="' + (C.placeholder || 'Une question, une précision, une coquille, une idée pour la suite…') + '"></textarea></label>'
+    + '<label class="ct-champ"><span>' + (C.label_email || 'Votre adresse mail') + ' <i>' + (C.facultatif || '(facultatif, pour vous répondre)') + '</i></span><input type="email" name="email" autocomplete="email"></label>'
     + '<div class="ct-champ"><span>' + (C.label_fichier || 'Des fichiers') + ' <i>' + (C.fichier_aide || '(facultatif : images ou PDF, 10 Mo au total)') + '</i></span>'
     + '<label class="ct-fichier"><input type="file" name="attachments[]" multiple accept="image/*,.pdf"><b>' + (C.joindre || 'Joindre') + '</b><em></em></label></div>'
     + '<input type="text" name="site_web" tabindex="-1" autocomplete="off" class="ct-piege" aria-hidden="true">'
@@ -645,7 +645,7 @@ function ouvrirContact(ep) {
   const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
   f.querySelector('.ct-x').onclick = () => d.close();
   const pj = f.querySelector('input[type=file]');
-  pj.onchange = () => { const xs = [...pj.files], tot = xs.reduce((s, x) => s + x.size, 0); nom.textContent = xs.map(x => x.name).join(', '); if (tot > MAX) { say(xs.length > 1 ? 'Ces fichiers dépassent 10 Mo à eux tous : allège ta sélection.' : 'Ce fichier dépasse 10 Mo : choisis-en un plus léger.', true); pj.value = ''; nom.textContent = ''; } else say(''); };
+  pj.onchange = () => { const xs = [...pj.files], tot = xs.reduce((s, x) => s + x.size, 0); nom.textContent = xs.map(x => x.name).join(', '); if (tot > MAX) { say(xs.length > 1 ? 'Ces fichiers dépassent 10 Mo à eux tous : allégez votre sélection.' : 'Ce fichier dépasse 10 Mo : choisissez-en un plus léger.', true); pj.value = ''; nom.textContent = ''; } else say(''); };
   f.onsubmit = async ev => {
     ev.preventDefault();
     if (!C.action) { say('Aperçu : l’envoi sera branché avant la mise en ligne.'); return; }
@@ -656,9 +656,9 @@ function ouvrirContact(ep) {
       const r = piege ? { ok: true, json: async () => ({}) } : await fetch(C.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
-      f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker_merci || C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, ton message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">' + (C.fermer || 'Fermer') + '</button></div>';
+      f.innerHTML = '<button type="button" class="ct-x" aria-label="Fermer">×</button><p class="ct-kicker">' + (C.kicker_merci || C.kicker || 'Une remarque') + '</p><h2 class="ct-titre">' + (C.merci || 'Merci, votre message est bien parti.') + '</h2><p class="ct-merci">' + (C.merci_suite || 'Je le lis avec attention.') + '</p><div class="ct-actions"><button type="button" class="ct-envoyer">' + (C.fermer || 'Fermer') + '</button></div>';
       f.querySelectorAll('.ct-x,.ct-envoyer').forEach(x => x.onclick = () => d.close());
-    } catch (e) { b.disabled = false; say('L’envoi n’a pas abouti. Réessaie dans un instant.', true); }
+    } catch (e) { b.disabled = false; say('L’envoi n’a pas abouti. Réessayez dans un instant.', true); }
   };
   d.showModal(); f.message.focus();
 }
