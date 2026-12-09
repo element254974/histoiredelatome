@@ -88,6 +88,7 @@ function typoFr(root) {
       else z.nodeValue = zv.replace(/^[\s\u00a0\u202f]+/, '');
       continue;
     }
+    if (document.documentElement.lang === 'en') continue;   // anglais : rien d'autre
     if (/(?<![\d,.])(?!1[0-9]\d\d$|20\d\d$)\d+(?:[,.]\d+)?$/.test(av) && /^ [a-zA-Zà-ÿÀ-Ÿμµ°Ω]/.test(zv)) z.nodeValue = N + zv.slice(1);
     else if (/(?<![\d,.])(?!1[0-9]\d\d |20\d\d )\d+(?:[,.]\d+)? $/.test(av) && /^[a-zA-Zà-ÿÀ-Ÿμµ°Ω]/.test(zv)) a.nodeValue = av.slice(0, -1) + N;
     else if (/(^|[\s(«  ])(p\.|pp\.|vol\.|n°|t\.) $/.test(av) && /^\d/.test(zv)) a.nodeValue = av.slice(0, -1) + N;

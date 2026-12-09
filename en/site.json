@@ -107,7 +107,7 @@
     "court": "Bohr and Wheeler",
     "titre": "Bohr and Wheeler publish the mechanism of fission",
     "article": "visionary-patents",
-    "texte": "Niels Bohr and John Wheeler describe the mechanism of fission. Their theory confirms Bohr’s intuition: it is uranium-235, a rare isotope, that fissions with slow neutrons.",
+    "texte": "Niels Bohr and John Wheeler describe the mechanism of fission. Their theory confirms Bohr’s intuition: it is uranium 235, a rare isotope, that fissions with slow neutrons.",
     "affiche": true
    },
    {
@@ -115,7 +115,7 @@
     "court": "Frisch–Peierls memorandum",
     "titre": "The Frisch–Peierls memorandum",
     "article": "visionary-patents",
-    "texte": "In Birmingham, Otto Frisch and Rudolf Peierls show in a secret memorandum that a uranium-235 bomb is feasible.",
+    "texte": "In Birmingham, Otto Frisch and Rudolf Peierls show in a secret memorandum that a uranium 235 bomb is feasible.",
     "affiche": true
    },
    {
@@ -155,7 +155,7 @@
     "court": "Fissile plutonium",
     "titre": "Plutonium-239 is fissile",
     "article": "beyond-the-known-world",
-    "texte": "Segrè and Seaborg confirm it: plutonium-239 fissions even better than uranium-235. A second road to the bomb has just opened.",
+    "texte": "Segrè and Seaborg confirm it: plutonium 239 fissions even better than uranium 235. A second road to the bomb has just opened.",
     "affiche": true
    },
    {
@@ -187,7 +187,7 @@
     "court": "Dautry and Joliot",
     "titre": "Dautry and Joliot at the head of the CEA",
     "article": "atomic-ambition",
-    "texte": "Raoul Dautry becomes Administrator General of the CEA, and Frédéric Joliot High Commissioner. A master builder and a communist scientist: will the partnership hold?",
+    "texte": "Raoul Dautry becomes General Administrator of the CEA, and Frédéric Joliot High Commissioner. A master builder and a communist scientist: will the partnership hold?",
     "affiche": true
    },
    {
@@ -251,13 +251,13 @@
     "court": "Death of Dautry",
     "titre": "Death of Raoul Dautry",
     "article": "atomic-ambition",
-    "texte": "Raoul Dautry, Administrator General of the CEA since its creation, dies. His succession will give the Commission a whole new impetus.",
+    "texte": "Raoul Dautry, General Administrator of the CEA since its creation, dies. His succession will give the Commission a whole new impetus.",
     "affiche": true
    },
    {
     "date": "1951-11-08",
     "court": "Guillaumat",
-    "titre": "Pierre Guillaumat becomes Administrator General of the CEA",
+    "titre": "Pierre Guillaumat becomes General Administrator of the CEA",
     "article": "atomic-ambition",
     "texte": "Put forward by Félix Gaillard, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA. The Commission is about to change scale.",
     "affiche": true
@@ -309,7 +309,7 @@
     "date": "1958-04-11",
     "court": "Test decided",
     "titre": "The first nuclear test is decided",
-    "texte": "Prime Minister Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
+    "texte": "President of the Council Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
     "affiche": true
    },
    {

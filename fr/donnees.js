@@ -21,11 +21,11 @@ const D = {
  "reglages/contact": {
   "maj": "2026-12-07T20:59:39.816Z",
   "textes": {
-   "facultatif": "(facultative, pour te répondre)",
+   "facultatif": "(facultative, pour vous répondre)",
    "fichier_aide": "(facultatifs : images ou PDF, 10 Mo au total)",
    "kicker": "Courrier des lecteurs",
-   "label_email": "Ton adresse email",
-   "label_fichier": "Tes fichiers",
+   "label_email": "Votre adresse email",
+   "label_fichier": "Vos fichiers",
    "merci_suite": "Il sera lu avec toute l’attention qu’il mérite.",
    "placeholder": "Une question, une précision, une coquille, une idée…"
   }
