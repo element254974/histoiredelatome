@@ -266,8 +266,9 @@ dialog.lb p{color:#eee;font:400 .9rem var(--police-titre);text-align:center;marg
 .frise.defile{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
 @media(hover:hover){.frise-ev:hover .fe-nom{color:var(--h-accent)}.frise-ev:hover::before{transform:scale(1.45)}}
 .formule{display:inline-flex;align-items:center;vertical-align:middle;font-family:var(--police-texte);font-variant-numeric:lining-nums;white-space:nowrap}
-.nuc{display:inline-flex;align-items:center;white-space:nowrap}
-.nuc .az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.58em;line-height:1.05;margin-right:.08em;transform:translateY(.05em)}
+.nuc{display:inline-block;white-space:nowrap}
+.nuc .az{display:inline-block;font-size:.56em;line-height:.92;text-align:right;vertical-align:-.3em;margin-right:.06em;font-variant-numeric:lining-nums}   /* A en haut, Z en bas, même taille, alignés à droite contre le symbole (Bap 9/12) */
+:is(.formule,.post,body) .nuc .az sup,:is(.formule,.post,body) .nuc .az sub{display:block;font-size:1em;line-height:inherit;vertical-align:baseline;position:static}
 .reac{position:relative;display:inline-block;margin:0 .3em;line-height:1}
 .reac .sur{position:absolute;left:50%;bottom:.95em;transform:translateX(-50%);font-size:.62em;line-height:1}
 .formule .op{margin:0 .3em}
@@ -480,7 +481,6 @@ footer{position:relative}
 /* Netteté du texte (Bap 9/12) : pas de décalage par transform sur du texte (rendu flou à cheval sur deux pixels) */
 .frise-ev>span{transform:none;width:var(--lmax,160px);max-width:none;left:calc(var(--lmax,160px) / -2)}
 .reac .sur{left:0;right:0;transform:none;display:flex;justify-content:center;white-space:nowrap}
-.nuc .az{transform:none;position:relative;top:.05em}
 .encart summary::after,.fold summary::after,.sources summary::after{top:0;bottom:0;display:flex;align-items:center;transform:none}
 .encart[open] summary::after,.fold[open] summary::after,.sources[open] summary::after{transform:rotate(45deg)}
 .retour-lecture{left:0;right:0;margin:0 auto;width:max-content;transform:translateY(14px)}
@@ -498,3 +498,10 @@ footer{position:relative}
 .formule-encart .t small{white-space:normal;max-width:5.2em;text-align:center;line-height:1.15;text-wrap:balance}
 .formule-encart .reac.long .sur{white-space:normal;max-width:6em;text-wrap:balance}
 }
+
+/* électron e⁻ et antineutrino ν̄ₑ : symboles droits, signe moins en exposant, barre au-dessus du ν, indice e (Bap 9/12) */
+.formule .part{font-style:normal}
+.formule-encart .m>sup{align-self:flex-start;margin-top:-.05em;margin-left:.02em}
+.formule .barre{display:inline-block;position:relative}
+.formule .barre::before{content:"";position:absolute;left:.08em;right:.06em;top:.3em;border-top:.055em solid currentColor}
+.formule .part sub{font-size:.55em;vertical-align:-.25em;line-height:1}
