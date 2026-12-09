@@ -490,3 +490,11 @@ footer{position:relative}
 .renvoi-av+.fl-renvoi{margin-left:.08em!important}
 /* Phrase en gras de fin de chapô : couleur du sous-titre, en écho (Bap 9/12) */
 .post .lede strong:not(:first-child){color:var(--encre-douce)}
+
+/* Formules sur une seule ligne sur téléphone (Bap 9/12) : étiquettes sur deux lignes si besoin, taille ajustée par site.js (ajusterFormules) */
+@media(max-width:600px){
+.formule-encart .formule{flex-wrap:nowrap;justify-content:safe center;row-gap:0}
+.formule-encart .formule>*{flex:none}
+.formule-encart .t small{white-space:normal;max-width:5.2em;text-align:center;line-height:1.15;text-wrap:balance}
+.formule-encart .reac.long .sur{white-space:normal;max-width:6em;text-wrap:balance}
+}
