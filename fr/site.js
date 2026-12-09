@@ -749,3 +749,15 @@ function lienEncart(root, liens) {
     }
   }
 }
+
+// Formules sur une seule ligne sur téléphone (Bap 9/12) : si une formule dépasse la largeur, sa taille est réduite juste assez pour tenir
+(() => {
+  const ajusterFormules = () => document.querySelectorAll('.formule-encart .formule').forEach(f => {
+    f.style.fontSize = '';
+    if (innerWidth > 600 || !f.offsetWidth) return;
+    for (let k = 0; k < 2; k++) { const w = f.clientWidth, s = f.scrollWidth; if (s > w + 1) f.style.fontSize = (parseFloat(getComputedStyle(f).fontSize) * w / s) + 'px'; }
+  });
+  let rq = 0; const plus_tard = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(ajusterFormules); };
+  new MutationObserver(plus_tard).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', plus_tard); document.addEventListener('toggle', plus_tard, true); document.fonts?.ready.then(plus_tard);
+})();
