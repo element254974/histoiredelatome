@@ -9,7 +9,7 @@ body{margin:0;background:var(--fond);color:var(--encre);font:400 18px/1.55 var(-
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:var(--largeur-site);margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papier-2) 96%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--filet)}
+.bar{position:sticky;top:0;z-index:20;background:var(--papier-2);border-bottom:1px solid var(--filet)}
 .bar .wrap{display:flex;align-items:center;gap:16px;height:3.5rem}
 .brand{display:flex;align-items:center;gap:10px;font:600 1.02rem/1 var(--police-titre);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand svg{flex:none;width:26px;height:26px}
