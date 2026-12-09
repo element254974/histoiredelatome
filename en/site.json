@@ -10,7 +10,7 @@
     "date": "1895",
     "court": "X-rays",
     "titre": "Röntgen discovers X-rays",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "In his laboratory in Würzburg, Wilhelm Röntgen discovers an unknown radiation that passes through matter. His most famous radiograph? His wife’s hand, wedding ring and all.",
     "affiche": true
    },
@@ -18,7 +18,7 @@
     "date": "1896",
     "court": "Radioactivity",
     "titre": "Becquerel discovers radioactivity",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "A cloudy sky thwarts Henri Becquerel’s experiment. Yet his uranium salts, put away in a drawer, still leave their mark on the photographic plate. They radiate all by themselves…",
     "affiche": true
    },
@@ -26,7 +26,7 @@
     "date": "1897",
     "court": "Electron",
     "titre": "Thomson discovers the electron",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "While studying cathode rays, Joseph John Thomson identifies the electron. The atom, thought to be indivisible, therefore contains particles smaller than itself.",
     "affiche": true
    },
@@ -34,7 +34,7 @@
     "date": "1911",
     "court": "Atomic nucleus",
     "titre": "Rutherford discovers the atomic nucleus",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
     "affiche": true
    },
@@ -42,7 +42,7 @@
     "date": "1932-02",
     "court": "Neutron",
     "titre": "Chadwick discovers the neutron",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "In Cambridge, James Chadwick unravels the secret of Bothe and Becker’s radiation: it is the neutron, the neutral particle imagined twelve years earlier by Rutherford.",
     "affiche": true
    },
@@ -50,7 +50,7 @@
     "date": "1934",
     "court": "Fermi’s experiments",
     "titre": "Fermi bombards matter with neutrons",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "In Rome, Enrico Fermi bombards the elements one by one with neutrons. With uranium, he believes he is creating new elements. In fact, he has just brushed past a far greater discovery.",
     "affiche": true
    },
@@ -58,7 +58,7 @@
     "date": "1934-01",
     "court": "Artificial radioactivity",
     "titre": "The Joliot-Curies create artificial radioactivity",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "By bombarding aluminium with alpha particles, Irène and Frédéric Joliot-Curie produce a radioactive element that does not exist in nature. The Nobel Prize in Chemistry follows in 1935.",
     "affiche": true
    },
@@ -66,7 +66,7 @@
     "date": "1938-12-22",
     "court": "Nuclear fission",
     "titre": "Hahn and Strassmann discover fission",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "The journal Naturwissenschaften receives Otto Hahn and Fritz Strassmann’s paper. Bombarded with neutrons, uranium yields barium, a far lighter element. The two chemists themselves can hardly believe it.",
     "affiche": true
    },
@@ -74,7 +74,7 @@
     "date": "1939-01-30",
     "court": "Joliot’s proof",
     "titre": "Joliot provides the physical proof of fission",
-    "article": "une-nouvelle-ere",
+    "article": "a-new-era",
     "texte": "At the Collège de France, Frédéric Joliot detects the fragments thrown out when the uranium nucleus bursts apart.",
     "affiche": true
    },
@@ -82,7 +82,7 @@
     "date": "1939-02-02",
     "court": "Szilard’s letter",
     "titre": "Leo Szilard writes to Joliot",
-    "article": "des-brevets-visionnaires",
+    "article": "visionary-patents",
     "texte": "Fearing a German bomb, Leo Szilard asks Joliot to stop publishing anything on fission neutrons. Will Joliot play along with the secrecy?",
     "affiche": true
    },
@@ -90,7 +90,7 @@
     "date": "1939-03-18",
     "court": "Neutrons released",
     "titre": "Fission releases neutrons",
-    "article": "des-brevets-visionnaires",
+    "article": "visionary-patents",
     "texte": "Halban, Joliot and Kowarski show in Nature that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
     "affiche": true
    },
@@ -98,7 +98,7 @@
     "date": "1939-05-01",
     "court": "First patent",
     "titre": "The first French patents on nuclear energy are filed",
-    "article": "des-brevets-visionnaires",
+    "article": "visionary-patents",
     "texte": "Joliot, Halban, Kowarski and Perrin file the first of a series of visionary patents. Nuclear energy exists only on paper, but its applications are already there.",
     "affiche": true
    },
@@ -106,7 +106,7 @@
     "date": "1939-09-01",
     "court": "Bohr and Wheeler",
     "titre": "Bohr and Wheeler publish the mechanism of fission",
-    "article": "des-brevets-visionnaires",
+    "article": "visionary-patents",
     "texte": "Niels Bohr and John Wheeler describe the mechanism of fission. Their theory confirms Bohr’s intuition: it is uranium-235, a rare isotope, that fissions with slow neutrons.",
     "affiche": true
    },
@@ -114,7 +114,7 @@
     "date": "1940-03",
     "court": "Frisch–Peierls memorandum",
     "titre": "The Frisch–Peierls memorandum",
-    "article": "des-brevets-visionnaires",
+    "article": "visionary-patents",
     "texte": "In Birmingham, Otto Frisch and Rudolf Peierls show in a secret memorandum that a uranium-235 bomb is feasible.",
     "affiche": true
    },
@@ -122,7 +122,7 @@
     "date": "1940-05-10",
     "court": "Battle of France",
     "titre": "The Battle of France begins",
-    "article": "la-bataille-de-france",
+    "article": "the-battle-of-france",
     "texte": "The “Phoney War” is over. Germany attacks in the West, and its tanks burst out where no one expected them: in the Ardennes.",
     "affiche": true
    },
@@ -138,7 +138,7 @@
     "date": "1940-06-18",
     "court": "Heavy water exfiltrated",
     "titre": "Halban and Kowarski board the Broompark",
-    "article": "l-odyssee-du-moderateur",
+    "article": "the-moderators-odyssey",
     "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water: the world’s entire stock. The ship heads down the Gironde in convoy.",
     "affiche": true
    },
@@ -146,7 +146,7 @@
     "date": "1940-12-14",
     "court": "Element 94",
     "titre": "Seaborg, Kennedy and Wahl produce element 94",
-    "article": "au-dela-du-monde-connu",
+    "article": "beyond-the-known-world",
     "texte": "At Berkeley, Glenn Seaborg, Joseph Kennedy and Arthur Wahl bombard uranium with deuterons. Hidden in their sample is an element never seen before.",
     "affiche": true
    },
@@ -154,7 +154,7 @@
     "date": "1941-05-18",
     "court": "Fissile plutonium",
     "titre": "Plutonium-239 is fissile",
-    "article": "au-dela-du-monde-connu",
+    "article": "beyond-the-known-world",
     "texte": "Segrè and Seaborg confirm it: plutonium-239 fissions even better than uranium-235. A second road to the bomb has just opened.",
     "affiche": true
    },
@@ -162,7 +162,7 @@
     "date": "1942-12-02",
     "court": "CP-1",
     "titre": "Fermi’s pile goes critical",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Beneath the stands of a Chicago stadium, Enrico Fermi’s pile sustains the first controlled chain reaction. “The Italian navigator has landed in the New World.”",
     "affiche": true
    },
@@ -170,7 +170,7 @@
     "date": "1945-08-06",
     "court": "Hiroshima",
     "titre": "Atomic bomb on Hiroshima",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "A uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the power of the atom.",
     "affiche": true
    },
@@ -178,7 +178,7 @@
     "date": "1945-10-18",
     "court": "CEA",
     "titre": "The French Atomic Energy Commission is created",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "General de Gaulle creates the Commissariat à l’énergie atomique (CEA) by ordinance. Its mission: to put the atom at the service of science, industry and national defence.",
     "affiche": true
    },
@@ -186,7 +186,7 @@
     "date": "1946-01-03",
     "court": "Dautry and Joliot",
     "titre": "Dautry and Joliot at the head of the CEA",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Raoul Dautry becomes Administrator General of the CEA, and Frédéric Joliot High Commissioner. A master builder and a communist scientist: will the partnership hold?",
     "affiche": true
    },
@@ -194,7 +194,7 @@
     "date": "1946-01-20",
     "court": "De Gaulle steps down",
     "titre": "General de Gaulle leaves power",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Three months after creating the CEA, General de Gaulle resigns as head of the Provisional Government. He will not return until 1958.",
     "affiche": true
    },
@@ -202,7 +202,7 @@
     "date": "1948-11-25",
     "court": "La Crouzille deposit",
     "titre": "The first uranium deposit is discovered",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "CEA prospectors discover France’s first uranium deposit at La Crouzille, in the Haute-Vienne. France will no longer depend solely on pre-war stocks.",
     "affiche": true
    },
@@ -210,7 +210,7 @@
     "date": "1948-12-15",
     "court": "Zoé pile",
     "titre": "The Zoé pile goes critical",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "At the Fort de Châtillon, Zoé, the first French atomic pile, reaches criticality. Three years after its creation, the CEA scores its first great success.",
     "affiche": true
    },
@@ -218,7 +218,7 @@
     "date": "1949-11-20",
     "court": "Plutonium isolated",
     "titre": "The first milligrams of plutonium are isolated",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "From uranium irradiated in Zoé, CEA chemists isolate the first milligrams of French plutonium. A tiny quantity, with immense implications.",
     "affiche": true
    },
@@ -226,7 +226,7 @@
     "date": "1950-03-19",
     "court": "Stockholm Appeal",
     "titre": "The Stockholm Appeal",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "The world peace movement, chaired by Frédéric Joliot, calls for atomic weapons to be banned. The CEA’s High Commissioner finds himself on the front line.",
     "affiche": true
    },
@@ -234,7 +234,7 @@
     "date": "1950-04-28",
     "court": "Joliot dismissed",
     "titre": "Frédéric Joliot is dismissed",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "After his statement of 5 April, Georges Bidault’s government removes Frédéric Joliot from his post as High Commissioner. The CEA loses its scientific founder.",
     "affiche": true
    },
@@ -242,7 +242,7 @@
     "date": "1951-04",
     "court": "Francis Perrin",
     "titre": "Francis Perrin becomes High Commissioner",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Francis Perrin succeeds Frédéric Joliot as scientific head of the CEA. Irène Curie, for her part, is not reappointed to the Atomic Energy Committee.",
     "affiche": true
    },
@@ -250,7 +250,7 @@
     "date": "1951-08-21",
     "court": "Death of Dautry",
     "titre": "Death of Raoul Dautry",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Raoul Dautry, Administrator General of the CEA since its creation, dies. His succession will give the Commission a whole new impetus.",
     "affiche": true
    },
@@ -258,7 +258,7 @@
     "date": "1951-11-08",
     "court": "Guillaumat",
     "titre": "Pierre Guillaumat becomes Administrator General of the CEA",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Put forward by Félix Gaillard, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA. The Commission is about to change scale.",
     "affiche": true
    },
@@ -266,7 +266,7 @@
     "date": "1952-07-24",
     "court": "Gaillard Plan",
     "titre": "The Gaillard Plan becomes law",
-    "article": "l-ambition-atomique",
+    "article": "atomic-ambition",
     "texte": "Vincent Auriol promulgates the Gaillard Act, the first five-year plan for atomic energy. On the programme: two plutonium-producing reactors and a plant to extract it. Plutonium, but what for?",
     "affiche": true
    },
@@ -378,7 +378,9 @@
   "publication_manquante": "Published (date to come)",
   "par": "by",
   "pour_aller_plus_loin": "Essential reading",
-  "en_francais": "In French for now"
+  "en_francais": "In French for now",
+  "ecrit_en_francais": "Originally written in French",
+  "lire_original": "Read the original"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",
@@ -443,66 +445,22 @@
    "slug": "radioactive-luggage"
   },
   {
-   "slug": "l-odyssee-du-moderateur",
-   "vf": true,
-   "title": "The Moderator’s Odyssey",
-   "subtitle": "The Homeric rescue of France’s strategic materials",
-   "numero": "Episode 2",
-   "cover": "/fr/img/l-odyssee-du-moderateur/image1.jpg",
-   "minutes": 10,
-   "publication": "2021-01-16"
+   "slug": "the-moderators-odyssey"
   },
   {
-   "slug": "une-nouvelle-ere",
-   "vf": true,
-   "title": "A New Era",
-   "subtitle": "The long road to unlocking nuclear energy",
-   "numero": "Episode 3",
-   "cover": "/fr/img/une-nouvelle-ere/image1.jpg",
-   "minutes": 12,
-   "publication": "2021-10-23"
+   "slug": "a-new-era"
   },
   {
-   "slug": "des-brevets-visionnaires",
-   "vf": true,
-   "title": "Visionary Patents",
-   "subtitle": "The French pioneers’ work in the atomic race",
-   "numero": "Episode 4",
-   "cover": "/fr/img/des-brevets-visionnaires/image1.jpg",
-   "minutes": 16,
-   "publication": "2022-01-21"
+   "slug": "visionary-patents"
   },
   {
-   "slug": "l-ambition-atomique",
-   "vf": true,
-   "title": "Atomic Ambition",
-   "subtitle": "The birth of the French nuclear programme",
-   "numero": "Episode 5",
-   "cover": "/fr/img/l-ambition-atomique/image1.jpg",
-   "minutes": 23,
-   "publication": "2026-06-14"
+   "slug": "atomic-ambition"
   },
   {
-   "slug": "la-bataille-de-france",
-   "vf": true,
-   "title": "The Battle of France",
-   "subtitle": "A painful yet formative chapter in the making of modern France",
-   "numero": "Special I",
-   "cover": "/fr/img/la-bataille-de-france/image1.jpg",
-   "minutes": 7,
-   "publication": "2020-12-13",
-   "hors_serie": true
+   "slug": "the-battle-of-france"
   },
   {
-   "slug": "au-dela-du-monde-connu",
-   "vf": true,
-   "title": "Beyond the Known World",
-   "subtitle": "The first successes in the arduous quest for the transuranium elements",
-   "numero": "Special II",
-   "cover": "/fr/img/au-dela-du-monde-connu/image1.jpg",
-   "minutes": 16,
-   "publication": "2022-09-10",
-   "hors_serie": true
+   "slug": "beyond-the-known-world"
   }
  ]
 }
