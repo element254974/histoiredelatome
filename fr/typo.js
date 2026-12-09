@@ -129,6 +129,15 @@ function crochets(root) {
     });
     n.replaceWith(frag);
   });
+  // « […] » coupé par l'italique (<em>[</em>…<em>]</em>) : les points de suspension entre les crochets en romain aussi (Bap 9/12)
+  const w2 = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), seuls = [];
+  while (w2.nextNode()) {
+    const n = w2.currentNode, el = n.parentElement;
+    if (!el || !/^\s*(…|\.\.\.)\s*$/.test(n.nodeValue) || el.closest('.romain,' + SKIP) || !el.closest('blockquote,em,i,cite,q')) continue;
+    const av = n.previousSibling?.textContent || '', ap = n.nextSibling?.textContent || '';
+    if (/\[\s*$/.test(av) && /^\s*\]/.test(ap)) seuls.push(n);
+  }
+  seuls.forEach(n => { const sp = document.createElement('span'); sp.className = 'romain'; n.replaceWith(sp); sp.append(n); });
 }
 function parentheses(root) {
   const its = root.matches?.('em,i') ? [root] : [];
