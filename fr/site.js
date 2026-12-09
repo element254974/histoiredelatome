@@ -243,10 +243,21 @@ function renderHome(anchor) {
   const w3 = el('div', 'wrap'); ab.append(w3);
   w3.append(T('h2', 'section-title', 'apropos_titre'), T('p', null, 'apropos'));
   // encarts dépliables d'À propos : site.json « apropos_encart », « apropos_encart_2 »…
-  for (const [cle, id] of [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches']]) {
+  // plus de 3 coulisses : un seul encart, étiquette une fois, sujets en liste, les 3 premiers visibles puis « Voir toutes les coulisses (N) » (piste 3, Bap 9/12)
+  const COUL = [['apropos_encart_3', 'encart-titre'], ['apropos_encart', 'encart-secret'], ['apropos_encart_2', 'encart-recherches'], ['apropos_encart_4', 'encart-ecrin']]
+    .filter(([cle]) => SITE[cle] && SITE[cle].paragraphes && SITE[cle].paragraphes.length);
+  const groupe = COUL.length > 3;
+  let boite = w3;
+  if (groupe) {
+    boite = el('div', 'coulisses'); w3.append(boite);
+    const id0 = COUL[0][1], k0 = TXT[id0 + '.k'] != null ? TXT[id0 + '.k'] : (SITE[COUL[0][0]].kicker || '');
+    boite.append(el('span', 'kicker', typo(k0)));
+  }
+  COUL.forEach(([cle, id], rang) => {
   const ae = SITE[cle];
-  if (ae && ae.paragraphes && ae.paragraphes.length) {
-    const d = el('details', 'encart encart-apropos'); d.id = id;
+  {
+    const d = el('details', groupe ? 'encart encart-apropos coulisse' : 'encart encart-apropos'); d.id = id;
+    if (groupe && rang >= 3) d.classList.add('coulisse-cachee');
     // chaque texte de l'encart est modifiable à la main (mode Texte) : clés « <id>.k », « <id>.q », « <id>.p0 »… (Bap, 7/12)
     const ov = (k, def) => (TXT[id + '.' + k] != null ? [TXT[id + '.' + k], true] : [def, false]);
     const tag = (n, k, plain) => { n.dataset.texte = id + '.' + k; n.dataset.orig = plain; return n; };
@@ -260,8 +271,17 @@ function renderHome(anchor) {
     else ae.paragraphes.forEach(t => { const q = el('p'); q.innerHTML = typo(t); b.append(q); }); // <em> permis (titres de revues, latin)
     tag(b, 'corps', [...b.children].map(p => p.textContent).join('\n\n'));
     lienEncart(b, ae.liens);   // titres d'ouvrages : italique + lien, même après une retouche en mode Texte
-    d.append(s, b); w3.append(d);
+    d.append(s, b); boite.append(d);
   }
+  });
+  if (groupe) {
+    const tout = el('button', 'coulisses-tout', `${(SITE.libelles && SITE.libelles.coulisses_tout) || 'Voir toutes les coulisses'} (${COUL.length})`);
+    tout.type = 'button';
+    tout.onclick = () => { boite.querySelectorAll('.coulisse-cachee').forEach(x => x.classList.remove('coulisse-cachee')); tout.remove(); };
+    boite.append(tout);
+    // un lien vers une coulisse cachée (#encart-ecrin…) l'affiche
+    const montrer = () => { const c = location.hash && boite.querySelector(location.hash.replace(/[^#\w-]/g, '') + '.coulisse-cachee'); if (c) tout.click(); };
+    montrer(); addEventListener('hashchange', montrer);
   }
   view.append(ab);
 
