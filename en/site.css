@@ -475,3 +475,12 @@ footer{position:relative}
 .card .vf{position:absolute;left:10px;bottom:10px;padding:3px 9px 2px;border-radius:99px;background:var(--encre-douce);color:var(--papier);font:600 .7rem/1.4 var(--police-titre);letter-spacing:.04em}
 @media (max-width:600px){.langue{margin:0 2px 0 auto}.langue .sw b,.langue .sw a{padding:4px 7px 3px}.bar .brand{font-size:.86rem;gap:8px}}
 @media (max-width:374px){.bar .brand{font-size:.74rem}}
+
+/* Netteté du texte (Bap 9/12) : pas de décalage par transform sur du texte (rendu flou à cheval sur deux pixels) */
+.frise-ev>span{transform:none;width:var(--lmax,160px);max-width:none;left:calc(var(--lmax,160px) / -2)}
+.reac .sur{left:0;right:0;transform:none;display:flex;justify-content:center;white-space:nowrap}
+.nuc .az{transform:none;position:relative;top:.05em}
+.encart summary::after,.fold summary::after,.sources summary::after{top:0;bottom:0;display:flex;align-items:center;transform:none}
+.encart[open] summary::after,.fold[open] summary::after,.sources[open] summary::after{transform:rotate(45deg)}
+.retour-lecture{left:0;right:0;margin:0 auto;width:max-content;transform:translateY(14px)}
+.retour-lecture.vu{transform:none}
