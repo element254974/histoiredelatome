@@ -560,3 +560,14 @@ footer{position:relative}
 .abo-accueil .abo-sep{display:block;position:relative;height:9px;margin:0 0 clamp(22px,3vw,32px);background:linear-gradient(var(--filet),var(--filet)) center/100% 1px no-repeat}
 .abo-accueil .abo-sep::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--moutarde);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--fond)}
 .abo-accueil+.about{padding-top:calc(var(--espace-sections) * .6)!important}
+
+/* boutons de partage discrets (Bap 10/12) : sous « Une remarque ? », icônes sarcelle au trait, bouton natif sur téléphone */
+.post .partage-ligne{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:20px 0 0;font:400 .95rem var(--police-titre);color:var(--encre-douce)}
+.partage-icones{display:inline-flex;gap:8px}
+.partage-btn,.partage-natif{display:inline-flex;align-items:center;justify-content:center;color:var(--sarcelle);background:none;border:1px solid color-mix(in srgb,var(--sarcelle) 45%,transparent);cursor:pointer;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.partage-btn{width:36px;height:36px;border-radius:50%;padding:0}
+.partage-btn svg,.partage-natif svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.partage-btn:hover,.partage-btn:focus-visible,.partage-natif:hover{background:var(--sarcelle);border-color:var(--sarcelle);color:var(--papier,#fff)}
+.partage-ligne.copie .partage-label{color:var(--sarcelle)}
+.partage-natif{display:none;gap:8px;font:500 .95rem var(--police-titre);border-radius:999px;padding:8px 18px}
+@media (max-width:600px){.partage-ligne.peut-partager .partage-label,.partage-ligne.peut-partager .partage-icones{display:none}.partage-ligne.peut-partager .partage-natif{display:inline-flex}}
