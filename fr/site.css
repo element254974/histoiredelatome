@@ -542,3 +542,6 @@ footer{position:relative}
 .post>p.lecture{margin:2em 0 0;font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte);background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px}
 .post>p.lecture .lecture-titre{color:var(--tomate);margin:0 0 6px}
 .post>details.sources+.contact-ligne{margin:1.9em 0 0!important}
+/* même écart Ce jour-là → trois points → « L’ouvrage à lire » (Bap 10/12) */
+.post>p.signature:has(+p.lecture){margin-bottom:.8em}
+.post>p.signature+p.lecture{margin-top:0}
