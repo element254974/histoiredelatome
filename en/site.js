@@ -474,6 +474,19 @@ function renderArticle(ep) {
       const cl = contactLigne(ep);
       if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
+    { // abonnement par e-mail : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
+      main.querySelectorAll('.abo').forEach(n => n.remove());
+      const ab = abonnementBloc(ep);
+      if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) { const box = el('aside', 'next abo-seul'); box.append(ab); nx.after(box); } else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
+    }
+    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, notes, l'ouvrage à lire, sources, remarque, au prochain numéro + abonnement
+      const post = main.querySelector('.post') || main;
+      const src = [...post.querySelectorAll(':scope > details.sources:not(.notes)')].pop();
+      const lec = src?.querySelector(':scope > p.lecture');
+      if (lec) src.before(lec);
+      const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
+      if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
+    }
     lay.append(toc, main, el('div'));
     w.append(lay);
 
@@ -605,6 +618,37 @@ function revenirLecture() {
 // une ligne discrète avant « Au prochain numéro » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
 // Envoi par Basin (site.json « contact.action » = https://usebasin.com/f/<id>) : l'adresse de Bap n'est jamais dans la page.
 const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
+// abonnement par e-mail (Brevo, choix de Bap 10/12) : dans la carte « Au prochain numéro ». site.json « abonnement » :
+// textes + action (adresse du formulaire Brevo). Sans action : aperçu dans la maquette, rien sur le site public (publier.py).
+function abonnementBloc(ep) {
+  if (!SITE.abonnement) return null;
+  // textes modifiables dans Réglages > Contact (clés abo_… du document reglages/contact), sinon ceux de site.json (Bap 10/12)
+  const A = { ...SITE.abonnement }; ['titre', 'texte', 'placeholder', 'bouton', 'merci', 'erreur'].forEach(k => { if (CTXT['abo_' + k]) A[k] = CTXT['abo_' + k]; });
+  const d = el('div', 'abo');
+  d.append(el('p', 'abo-titre', typo(A.titre || 'Recevoir le prochain épisode')));
+  if (A.texte) d.append(el('p', 'abo-texte', typo(A.texte)));
+  const f = el('form', 'abo-form'); f.method = 'post'; f.action = A.action || '#';
+  const lab = el('label', 'abo-champ'); lab.append(el('span', 'abo-cache', A.placeholder || 'Votre adresse e-mail'));
+  const inp = el('input'); inp.type = 'email'; inp.name = 'EMAIL'; inp.required = true; inp.autocomplete = 'email'; inp.placeholder = A.placeholder || 'Votre adresse e-mail'; lab.append(inp);
+  const piege = el('input', 'abo-cache'); piege.type = 'text'; piege.name = 'email_address_check'; piege.value = ''; piege.tabIndex = -1; piege.autocomplete = 'off'; piege.setAttribute('aria-hidden', 'true');
+  const b = el('button', 'abo-bouton', A.bouton || 'M’abonner'); b.type = 'submit';
+  const st = el('p', 'abo-statut'); st.setAttribute('role', 'status');
+  f.append(lab, piege, b, st); d.append(f);
+  const dire = (t, err) => { st.textContent = typo(t); st.classList.toggle('erreur', !!err); };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); if (!inp.checkValidity()) { inp.reportValidity(); return; }
+    // hors du site public (maquette, aperçu local) : rien n'est envoyé à Brevo
+    if (!A.action || !/(^|\.)histoiredelatome\.com$/.test(location.hostname)) { dire(A.apercu || 'Aperçu : rien n’est envoyé depuis la maquette.'); return; }
+    b.disabled = true;
+    const fd = new FormData(f); fd.append('locale', document.documentElement.lang || 'fr'); fd.append('html_type', 'simple');
+    try {
+      await fetch(A.action + (A.action.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: fd, mode: 'no-cors' });
+      d.classList.add('abo-ok'); f.replaceChildren(st); dire(A.merci || 'Merci ! Un e-mail de confirmation vient de vous être envoyé.');
+      window.umami?.track?.('Abonnement', { episode: ep?.title || '' });
+    } catch (e) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); }
+  };
+  return d;
+}
 function contactLigne(ep) {
   if (!SITE.contact) return null; const C = contactCfg();
   const p = el('p', 'contact-ligne');
