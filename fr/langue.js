@@ -9,4 +9,6 @@ const cible = () => {
 const maj = () => { const a = document.querySelector('.langue a'); if (a) a.href = cible(); };
 maj(); addEventListener('popstate', maj);
 const v = document.getElementById('view'); if (v) new MutationObserver(maj).observe(v, { childList: true });
+// choix de langue fait avec l'interrupteur : retenu sur l'appareil ; histoiredelatome.com (la racine) y renvoie ensuite (audit 10/12)
+document.addEventListener('click', e => { const a = e.target.closest?.('.langue a'); if (a) try { localStorage.setItem('langue', a.hreflang); } catch (x) {} }, true);
 })();

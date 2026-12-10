@@ -10,6 +10,7 @@
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.mode=t;document.documentElement.style.setProperty('color-scheme',t,'important')}}catch(e){}</script>
 <link rel="stylesheet" href="polices/polices.css">
 <link rel="stylesheet" href="theme.css">
 <style>
@@ -20,12 +21,23 @@
   p { margin: 0 0 .8rem; }
   a { color: var(--sarcelle); }
   .retour { font: 500 .95rem var(--police-titre); text-decoration: none; display: inline-block; margin-bottom: 2rem; }
+  .haut { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  .haut .retour { margin-bottom: 0; }
+  /* interrupteur FR | EN, comme dans l'en-tête des autres pages (audit 10/12) */
+  .langue .sw { display: flex; flex: none; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--encre-douce); font: 600 .72rem/1 var(--police-titre); letter-spacing: .06em; color: var(--encre-douce); }
+  .langue .sw b, .langue .sw a { padding: 5px 8px 4px; text-decoration: none; color: inherit; }
+  .langue .sw > :first-child { border-radius: 99px 0 0 99px; padding-left: 9.5px; }
+  .langue .sw > :last-child { border-radius: 0 99px 99px 0; padding-right: 9.5px; }
+  .langue .sw b { background: var(--encre-douce); color: var(--papier-article); }
+  .langue .sw a { font-weight: 500; transition: color .2s; }
+  .langue .sw a:hover { color: var(--sarcelle); }
+  .langue .sw a:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: -2px; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="dfec6ea7-c8d7-46ab-bc73-3be81fe321c7" data-domains="histoiredelatome.com" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
 <main>
-  <a class="retour" href="./">← Une brève histoire de l’atome</a>
+  <div class="haut"><a class="retour" href="./">← Une brève histoire de l’atome</a><div class="langue"><span class="sw"><b>FR</b><a href="/en/mentions-legales.html" lang="en" hreflang="en" onclick="try{localStorage.setItem('langue',this.hreflang)}catch(e){}" title="Read in English">EN</a></span></div></div>
   <h1>Mentions légales</h1>
 
   <h2>Éditeur</h2>
@@ -33,7 +45,7 @@
   <p>Conformément à l’article 6, III, 2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique, l’éditeur, personne physique agissant à titre non professionnel, a choisi de ne pas rendre publiques ses coordonnées personnelles. Elles ont été communiquées à l’hébergeur ci-dessous.</p>
 
   <h2>Hébergement</h2>
-  <p>GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://pages.github.com">pages.github.com</a></p>
+  <p>GitHub, Inc. (service GitHub Pages), 88 Colin P.&nbsp;Kelly Jr. Street, San Francisco, CA 94107, États-Unis. <a href="https://pages.github.com">pages.github.com</a></p>
 
   <h2>Propriété intellectuelle</h2>
   <p>Les textes, illustrations et mises en page de ce site sont la propriété de leur auteur, sauf mention contraire. Les documents d’archives reproduits restent la propriété de leurs détenteurs, cités dans les sources de chaque article. Toute reproduction sans autorisation est interdite, à l’exception des courtes citations accompagnées de leur source.</p>
