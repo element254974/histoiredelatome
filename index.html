@@ -2,8 +2,9 @@
 <meta name="robots" content="noindex">
 <link rel="alternate" hreflang="fr" href="https://histoiredelatome.com/fr/"><link rel="alternate" hreflang="en" href="https://histoiredelatome.com/en/"><link rel="alternate" hreflang="x-default" href="https://histoiredelatome.com/fr/">
 <script>(function(){var p=location.pathname;
-if(p==='/'||p===''){var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']);
-var fr=l.some(function(x){return /^fr/i.test(x);});p=fr?'/fr/':'/en/';}
+if(p==='/'||p===''){var c=null;try{c=localStorage.getItem('langue');}catch(e){}
+if(c==='fr'||c==='en'){p='/'+c+'/';}else{var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']);
+var fr=l.some(function(x){return /^fr/i.test(x);});p=fr?'/fr/':'/en/';}}
 else if(!/^\/(fr|en)(\/|$)/.test(p)){p='/fr'+p;}
 location.replace(p+location.search+location.hash);})();</script>
 <meta http-equiv="refresh" content="0; url=/fr/"></head><body><a href="/fr/">Une brève histoire de l’atome</a> · <a href="/en/" lang="en">A Brief History of the Atom</a></body></html>

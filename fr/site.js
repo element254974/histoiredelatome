@@ -4,6 +4,14 @@
    (généré par build.py à partir des fichiers Word). */
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+// emblem.js (accueil) et chaine.js (Des brevets visionnaires) : chaque page publiée ne charge que celui dont elle a besoin ;
+// en passant d'une page à l'autre sans rechargement, le script manquant est chargé à ce moment-là.
+const scriptsCharges = {};
+const avecScript = (nom, src, box, fn) => {
+  if (window[nom]) return fn();
+  (scriptsCharges[src] ||= new Promise(ok => { const s = el('script'); s.src = src; s.onload = s.onerror = ok; document.head.append(s); }))
+    .then(() => { if (window[nom] && box.isConnected) fn(); });
+};
 const view = $('#view');
 let SITE = {}, EPS = [], pendingAnchor = null, pendingY = null, cleanup = [];
 const typo = s => s.replace(/'/g, '’');
@@ -41,7 +49,7 @@ const CT_DEF = {
   label_message: 'Votre message', placeholder: 'Une question, une précision, une coquille, une idée pour la suite…',
   label_email: 'Votre adresse mail', facultatif: '(facultatif, pour vous répondre)',
   label_fichier: 'Des fichiers', fichier_aide: '(facultatif : images ou PDF, 10 Mo au total)',
-  rgpd: 'Votre message est transmis par le service Basin et sert seulement à vous répondre.', envoyer: 'Envoyer', merci: 'Merci, votre message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Fermer', joindre: 'Joindre' };
+  envoyer: 'Envoyer', merci: 'Merci, votre message est bien parti.', merci_suite: 'Je le lis avec attention.', kicker_merci: '', fermer: 'Fermer', joindre: 'Joindre' };
 const CTXT = {};   // textes du contact modifiés dans Réglages > Contact (document reglages/contact)
 const contactCfg = () => Object.assign({}, CT_DEF, SITE.contact || {}, CTXT);
 const TXT_CLES = ['titre', 'devise', 'intro', 'episodes_titre', 'hors_series_titre', 'apropos_titre', 'apropos', 'pied'];
@@ -201,7 +209,7 @@ function renderHome(anchor) {
   const h1 = T('h1', null, 'titre'); const mt = h1.textContent.match(/^(.*\S)\s+(de\s+l[’']atome)$/i);
   if (mt) h1.replaceChildren(mt[1], el('br'), mt[2]);
   txt.append(h1, T('p', 'devise', 'devise'), T('p', 'intro', 'intro'));
-  const emb = el('div', 'emblem'); window.fission?.(emb, cleanup);
+  const emb = el('div', 'emblem'); avecScript('fission', 'emblem.js', emb, () => window.fission(emb, cleanup));
   g.append(txt, emb);
   const cap = el('p', 'frise-cap', typo(FRISE.titre || '')); cap.dataset.texte = 'frise';
   const fr = el('div', 'frise');
@@ -209,7 +217,7 @@ function renderHome(anchor) {
   // la frise se place dans le bandeau ou dans sa propre bande (Réglages > Couleurs > Frise)
   const zone = el('section', 'frise-zone'); const wz = el('div', 'wrap'); zone.append(wz);
   friseZone = { hero: w, zone, wz, els: [cap, fr, det] };
-  view.append(hero, ...(NL.actif ? [ligneNeutrons()] : []), zone); placeFrise();
+  view.append(hero, zone); placeFrise();
 
   const sec = el('section', 'episodes'); sec.id = 'episodes';
   const w2 = el('div', 'wrap'); sec.append(w2);
@@ -225,7 +233,7 @@ function renderHome(anchor) {
     const grid = grids[!!e.hors_serie];
     const a = el('a', 'card'); a.href = '#' + e.slug;
     const ph = el('div', 'ph');
-    if (e.cover) { const im = el('img'); im.src = e.cover.replace(/\.jpg$/, '-vignette.jpg'); im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
+    if (e.cover) { const im = el('img'); if (/\.jpg$/.test(e.cover)) { const v = s => e.cover.replace(/\.jpg$/, '-vignette' + s + '.jpg'); im.sizes = '(max-width: 743px) 90vw, (max-width: 1155px) 44vw, 365px'; im.srcset = `${v('-400')} 400w, ${v('-600')} 600w, ${v('')} 800w`; im.src = v(''); } else im.src = e.cover; im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
     const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
@@ -403,7 +411,7 @@ function renderArticle(ep) {
       for (const list of [ol, ol2]) { const li = el('li', niveau === 3 ? 'sous' : null); const a = el('a', null, typo(label)); a.href = '#' + ep.slug; a.dataset.anchor = id; li.append(a); list.append(li); }
     });
     const main = el('div'); main.innerHTML = html;   // contenu produit par build.py (ou modifié en ligne)
-    main.querySelectorAll('svg.reaction-chaine').forEach(s => { s.replaceChildren(); window.reactionChaine?.(s, cleanup); });   // animation réaction en chaîne (chaine.js)
+    main.querySelectorAll('svg.reaction-chaine').forEach(s => { s.replaceChildren(); avecScript('reactionChaine', 'chaine.js', s, () => window.reactionChaine(s, cleanup)); });   // animation réaction en chaîne (chaine.js)
     if (o?.html) {
       // sommaire recalculé à partir des intertitres modifiés ; polices choisies dans le texte chargées
       for (const list of [ol, ol2]) list.replaceChildren();
@@ -413,11 +421,10 @@ function renderArticle(ep) {
       });
       (html.match(/font-family:\s*&quot;([^&]+)&quot;|font-family:\s*"([^"]+)"/g) || []).forEach(m => { const f = m.match(/(?:&quot;|")([^&"]+)/); if (f) window.RG?.loadFont(f[1]); });
     }
-    // la date « Ce jour-là », en tampon, ouvre l'article
+    // la date « Ce jour-là » ouvre l'article
     const art = main.querySelector('.post'), styleDate = (A.date_ce_jour_la || 'ephemeride').startsWith('ephemeride') ? 'ephemeride' : A.date_ce_jour_la;
     if ((A.date_ce_jour_la || '') === 'ephemeride-ancienne' && !document.documentElement.dataset.date) document.documentElement.dataset.date = 'ancienne';
-    if (styleDate === 'tampon') { const tp = el('p', 'tampon'); tp.append(el('span', null, ep.date)); art.prepend(tp); }
-    else if (styleDate === 'ephemeride') {
+    if (styleDate === 'ephemeride') {
       // feuille d'éphéméride : mois, jour, année
       const m = ep.date.match(/^(\S+)\s+(\S+)\s+(\d{4})$/);
       if (m) {
@@ -543,47 +550,6 @@ document.addEventListener('click', ev => {
   if (!ev.target.closest('.pop')) hidePop(true);
 });
 
-/* ------------------------------------------------------------ neutrons lent et rapide */
-// sur la ligne entre le bandeau et la page, un neutron thermique (0,025 eV) et un neutron
-// rapide (1 MeV) glissent de gauche à droite. Vitesse ∝ √E : le rapide va √(1 MeV / 0,025 eV)
-// ≈ 6 325 fois plus vite que le lent. Rapport respecté : le lent met NL.lent secondes à
-// traverser, le rapide NL.lent / 6 325 (une fraction de seconde : un éclair).
-const NL = { actif: false, pied: false, lent: 10, rapport: Math.sqrt(1e6 / 0.025), pause: 10 };   // pied : sur la ligne du haut du pied de page (Bap, 7/12)
-function ligneNeutrons(permanent) {
-  const box = el('div', 'ligne-neutrons'); box.setAttribute('aria-hidden', 'true');
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg'); box.append(svg);
-  const neutron = cls => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ln-n ' + cls);
-    g.innerHTML = '<line class="ln-trait" x1="-12" y1="-3" x2="-26" y2="-3"/><line class="ln-trait" x1="-12" y1="3" x2="-26" y2="3"/><circle r="7"/>'; svg.append(g); return g; };
-  const lent = neutron('ln-lent'), rapide = neutron('ln-rapide');
-  const etiquette = txt => { const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'ln-etiq'); t.setAttribute('y', 40); t.setAttribute('text-anchor', 'middle'); t.textContent = txt; svg.append(t); return t; };
-  const eLent = etiquette('neutron lent'), eRapide = etiquette('neutron rapide'); eRapide.style.opacity = 0;
-  const sillage = document.createElementNS(NS, 'line'); sillage.setAttribute('class', 'ln-sillage'); sillage.setAttribute('y1', 12); sillage.setAttribute('y2', 12); sillage.style.opacity = 0; svg.prepend(sillage);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { lent.setAttribute('transform', 'translate(80 12)'); eLent.setAttribute('x', 72); rapide.style.display = 'none'; return box; }
-  const t0 = performance.now(); let raf, vuCycle = -1;
-  const tick = now => {
-    const W = box.clientWidth + 60, t = (now - t0) / 1000;
-    // lent : traverse en NL.lent s, en boucle
-    const xl = -30 + (t % NL.lent) / NL.lent * W;
-    lent.setAttribute('transform', `translate(${xl.toFixed(1)} 12)`); eLent.setAttribute('x', Math.max(46, xl - 8).toFixed(1));
-    // rapide : une traversée de NL.lent / rapport s, toutes les NL.pause s
-    // le passage dure moins d'une image (≈ 10 ms) : si aucune image ne tombe dedans, on le dessine à son arrivée
-    const dr = NL.lent / NL.rapport, cycle = Math.floor(t / NL.pause); let k = (t % NL.pause) / dr;
-    if (k > 1 && cycle !== vuCycle && t % NL.pause < 0.25) k = 1;
-    // même neutron que le lent ; il s'arrête au bord droit le temps qu'on le voie, puis s'efface
-    const xf = -30 + Math.min(k, 1) * (box.clientWidth - 10), apres = Math.max(0, (k - 1) * dr);
-    if (k <= 1) vuCycle = cycle;
-    const vis = k <= 1 ? 1 : Math.max(0, Math.min(1, 2.2 - apres));
-    rapide.style.opacity = vis; rapide.setAttribute('transform', `translate(${xf.toFixed(1)} 12)`);
-    sillage.setAttribute('x1', Math.max(-30, xf - 320)); sillage.setAttribute('x2', xf - 30);
-    sillage.style.opacity = k <= 1 ? .7 : Math.max(0, .7 - apres * 1.2);
-    eRapide.setAttribute('x', Math.min(box.clientWidth - 50, Math.max(56, xf - 8)).toFixed(1)); eRapide.style.opacity = vis;
-    raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick); if (!permanent) cleanup.push(() => cancelAnimationFrame(raf));
-  return box;
-}
-// pied de page : posée une seule fois, elle reste d'une page à l'autre
-if (NL.pied) { const f = document.querySelector('footer'); if (f) { f.querySelector('.ligne-neutrons')?.remove(); f.prepend(ligneNeutrons(true)); } }
 
 /* ------------------------------------------------------------ retour à la lecture */
 // quand on suit un encart, on garde l'endroit où l'on lisait : un bouton se place juste sous

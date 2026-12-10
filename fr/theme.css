@@ -17,11 +17,11 @@
   --sarcelle-fond: light-dark(#1d4f4d, #10302e);   /* grand bandeau d'accueil */
   --sarcelle-pale: light-dark(#dfeae5, #1b3532);   /* fond des encarts */
   --moutarde:      light-dark(#e0a330, #e6b350);   /* accent */
-  --couleur-episode: light-dark(#c9492e, #e46f52);  /* « Épisode N » en tête d'article */
+  --couleur-episode: light-dark(#a93d27, #e8765a);  /* « Épisode N » en tête d'article (#c9492e / #e46f52 avant l'audit du 10/12 : contraste) */
   --couleur-losange: var(--moutarde);  /* losange des sous-titres : moutarde (choix de Bap 3/12, ancien bleu #2f6fb5) */
   --couleur-fleche: light-dark(#e0a330, #e6b350);  /* pastille ➡ des sources (façon emoji) */
   --papier-ancien: #efe3c4;   /* feuille jaunie de l'éphéméride ancienne */
-  --couleur-ephemeride: light-dark(#c9492e, #c9492e);  /* bandeau du mois sur l'éphéméride */
+  --couleur-ephemeride: light-dark(#ae3f28, #ae3f28);  /* mois et année de l'éphéméride (#c9492e avant l'audit du 10/12 : contraste) */
   --tomate:        light-dark(#c9492e, #e46f52);   /* accent rare (emblème) */
   --sur-bandeau:   #f5f0e6;                        /* texte sur le bandeau */
   --sceau-rouge:   #b8452f;                        /* emblème animé : rouge brique */
@@ -68,7 +68,7 @@
   --taille-legende: .765rem;   /* légendes des images */
   --taille-note-marge: .9rem;  /* notes dans la marge */
   --taille-sources: 1em;       /* sources et notes de fin d'article */
-  --taille-signature: 1.41rem;
+  --taille-signature: 1.41rem; /* « Ce jour-là, des atomes ont écrit l'histoire. » */
   --interligne: 1.62;
   --largeur-texte: 40rem;      /* largeur de la colonne de lecture */
   --largeur-site: 76rem;
