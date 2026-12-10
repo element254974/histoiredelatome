@@ -341,7 +341,7 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .retour-lecture button:focus-visible{outline:2px solid var(--moutarde);outline-offset:2px;border-radius:999px}
 .hero .intro{font-size:var(--texte);max-width:36rem;text-wrap:balance}
 @media (max-width:760px){.hero .intro{font-size:var(--texte-mobile)}}
-.about .wrap>p{font-size:var(--texte);line-height:var(--interligne)}
+.about .wrap>p{font-size:var(--texte);line-height:1.56}
 @media (max-width:760px){.about .wrap>p{font-size:var(--texte-mobile)}}
 .hero .devise{font-size:var(--taille-intertitre);line-height:1.2}
 @media (max-width:600px){.hero .devise{font-size:1.41rem;line-height:1.25}}
