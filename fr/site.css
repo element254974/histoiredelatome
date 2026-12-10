@@ -526,6 +526,8 @@ footer{position:relative}
 :is(.post,.abo-accueil) .abo .abo-texte{color:var(--encre-douce);margin:0 0 12px;text-align:left}
 :is(.post,.abo-accueil) .abo .abo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 :is(.post,.abo-accueil) .abo .abo-champ{flex:1 1 220px;display:block}
+@media (min-width:601px){:is(.post,.abo-accueil) .abo .abo-champ{flex:0 1 24rem}}
+@media (max-width:600px){:is(.post,.abo-accueil) .abo .abo-champ{flex:1 1 0;min-width:0}:is(.post,.abo-accueil) .abo .abo-champ input{min-width:0;width:100%}:is(.post,.abo-accueil) .abo .abo-bouton{flex:0 0 auto}}
 :is(.post,.abo-accueil) .abo input[type=email]{width:100%;box-sizing:border-box;font:400 .95rem/1.2 var(--police-titre);padding:.7em 1.1em;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--encre-douce) 45%,transparent);background:var(--papier-article);color:var(--encre);outline:none}
 :is(.post,.abo-accueil) .abo input[type=email]:focus{border-color:var(--sarcelle)}
 :is(.post,.abo-accueil) .abo .abo-bouton{font:500 .95rem/1.2 var(--police-titre);padding:.75em 1.3em;border-radius:999px;border:0;background:var(--sarcelle);color:var(--papier-article);cursor:pointer;transition:filter .2s}
@@ -537,6 +539,7 @@ footer{position:relative}
 :is(.post,.abo-accueil) .abo .abo-statut.erreur{color:var(--tomate)}
 :is(.post,.abo-accueil) .abo.abo-ok .abo-statut{margin:0}
 @media (max-width:600px){:is(.post,.abo-accueil) .abo .abo-bouton{flex:0 0 auto}}
+@media (max-width:380px){:is(.post,.abo-accueil) .abo input[type=email]{padding-inline:.85em}:is(.post,.abo-accueil) .abo .abo-bouton{padding-inline:1em}}
 
 /* ordre de fin des épisodes (Bap 10/12) : « L'ouvrage à lire » sorti des sources, juste avant elles */
 .post>p.lecture{margin:2em 0 0;font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte);background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px}
