@@ -390,7 +390,14 @@
   "en_francais": "In French for now",
   "ecrit_en_francais": "Originally written in French",
   "lire_original": "Read the original",
-  "coulisses_tout": "See all behind-the-scenes stories"
+  "coulisses_tout": "See all behind-the-scenes stories",
+  "partage": "Share this episode",
+  "partage_copier": "Copy link",
+  "partage_copie": "Link copied",
+  "partage_email": "Send by email",
+  "partage_linkedin": "Share on LinkedIn",
+  "partage_x": "Share on X",
+  "partage_natif": "Share"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",

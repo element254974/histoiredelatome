@@ -486,6 +486,11 @@ function renderArticle(ep) {
       const cl = contactLigne(ep);
       if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
+    { // boutons de partage discrets, juste sous « Une remarque ? » (Bap 10/12 : copier, e-mail, LinkedIn, X)
+      main.querySelectorAll('.partage-ligne').forEach(n => n.remove());
+      const pl = partageLigne(ep), cl2 = main.querySelector('.contact-ligne');
+      if (pl) { if (cl2) cl2.after(pl); else (main.querySelector('.post') || main).append(pl); }
+    }
     { // abonnement par e-mail : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
       main.querySelectorAll('.abo').forEach(n => n.remove());
       const ab = abonnementBloc(ep);
@@ -498,7 +503,7 @@ function renderArticle(ep) {
       if (lec) src.before(lec);
       const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
       if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
-      { const ct = post.querySelector(':scope > .contact-ligne'), sg = post.querySelector(':scope > p.signature'); if (ct && sg) sg.after(ct); }   // « Écrivez-moi » juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
+      { const ct = post.querySelector(':scope > .contact-ligne'), sg = post.querySelector(':scope > p.signature'); if (ct && sg) sg.after(ct); const pt = post.querySelector(':scope > .partage-ligne'); if (pt) (post.querySelector(':scope > .contact-ligne') || sg || pt).after(pt); }   // « Écrivez-moi » juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
     }
     lay.append(toc, main, el('div'));
     w.append(lay);
@@ -660,6 +665,40 @@ function abonnementBloc(ep) {
     } catch (e) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); }
   };
   return d;
+}
+const PT_ICO = {
+  lien: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.4c0-1.7 1-2.9 2.5-2.9s2.5 1 2.5 2.9V17"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.2l10.8 16h-4.2z"/><path d="M19.2 4l-5.9 6.7M10.7 13.3 4.8 20"/></svg>',
+  natif: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>'
+};
+function partageUrl(ep) {
+  if (/(^|\.)histoiredelatome\.com$/.test(location.hostname) && !/\/(fr|en)\/?$/.test(location.pathname)) return location.origin + location.pathname;
+  return 'https://histoiredelatome.com/' + (document.documentElement.lang === 'en' ? 'en' : 'fr') + '/' + ep.slug + '/';
+}
+function partageLigne(ep) {
+  if (!ep || ep.pending) return null;
+  const L = SITE.libelles || {}, url = partageUrl(ep), titre = ep.title;
+  const p = el('div', 'partage-ligne'), lab = el('span', 'partage-label', L.partage || 'Partager cet épisode');
+  const ico = el('span', 'partage-icones');
+  const bouton = (cle, nom, tag) => { const b = el(tag || 'a', 'partage-btn pt-' + cle); b.innerHTML = PT_ICO[cle]; b.setAttribute('aria-label', nom); b.title = nom; return b; };
+  const cp = bouton('lien', L.partage_copier || 'Copier le lien', 'button'); cp.type = 'button';
+  cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(url); } catch (e) { const t = el('textarea'); t.value = url; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove(); }
+    lab.textContent = L.partage_copie || 'Lien copié'; p.classList.add('copie'); clearTimeout(cp._t);
+    cp._t = setTimeout(() => { lab.textContent = L.partage || 'Partager cet épisode'; p.classList.remove('copie'); }, 2200);
+  };
+  const ml = bouton('mail', L.partage_email || 'Envoyer par e-mail'); ml.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(titre + '\n\n' + url);
+  const li = bouton('linkedin', L.partage_linkedin || 'Partager sur LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
+  const xx = bouton('x', L.partage_x || 'Partager sur X'); xx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(titre) + '&url=' + encodeURIComponent(url);
+  [li, xx].forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  ico.append(cp, ml, li, xx);
+  const nt = el('button', 'partage-natif'); nt.type = 'button'; nt.innerHTML = PT_ICO.natif; nt.append(el('span', null, L.partage_natif || 'Partager'));
+  nt.onclick = () => navigator.share({ title: titre, url }).catch(() => {});
+  if (navigator.share) p.classList.add('peut-partager');
+  p.setAttribute('role', 'group'); p.setAttribute('aria-label', L.partage || 'Partager cet épisode');
+  p.append(lab, ico, nt); return p;
 }
 function contactLigne(ep) {
   if (!SITE.contact) return null; const C = contactCfg();
