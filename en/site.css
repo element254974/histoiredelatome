@@ -536,7 +536,7 @@ footer{position:relative}
 .post .abo .abo-statut:empty{display:none}
 .post .abo .abo-statut.erreur{color:var(--tomate)}
 .post .abo.abo-ok .abo-statut{margin:0}
-@media (max-width:600px){.post .abo .abo-bouton{flex:1 1 100%}}
+@media (max-width:600px){.post .abo .abo-bouton{flex:0 0 auto}}
 
 /* ordre de fin des épisodes (Bap 10/12) : « L'ouvrage à lire » sorti des sources, juste avant elles */
 .post>p.lecture{margin:2em 0 0;font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte);background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px}
