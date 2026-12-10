@@ -484,6 +484,7 @@ function renderArticle(ep) {
       if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit|book|memoir|traces/i.test(li.textContent)) {
         p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
       }
+      if (p && A2.encart_lecture !== true) { p.remove(); return; }   // encart « À lire absolument » supprimé (Bap 10/12) ; rétablir : site.json article.encart_lecture = true
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Further reading')); }
     });
     { // « Une remarque sur cet épisode ? » : juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
