@@ -574,3 +574,5 @@ footer{position:relative}
 
 .sources summary .devise{font-weight:600}   /* devise des Sources en gras (Bap 10/12) */
 .sources summary .devise{font-style:normal}   /* et en romain (Bap 10/12) */
+.sources summary .devise::before{content:"«\202F"}.sources summary .devise::after{content:"\202F»"}   /* devise entre guillemets (Bap 10/12) */
+html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .sources summary .devise::after{content:"”"}
