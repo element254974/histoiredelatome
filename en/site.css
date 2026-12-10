@@ -545,3 +545,9 @@ footer{position:relative}
 /* même écart Ce jour-là → trois points → « L’ouvrage à lire » (Bap 10/12) */
 .post>p.signature:has(+p.lecture){margin-bottom:.8em}
 .post>p.signature+p.lecture{margin-top:0}
+
+/* abonnement : encart séparé, même modèle que « Au prochain numéro », petit écart (Bap 10/12) */
+.post .next:has(+.abo-seul){margin-bottom:12px}
+.post .next+.abo-seul{margin-top:12px}
+.post .abo-seul .abo .abo-titre{font:600 .78rem/1.3 var(--police-titre);font-size:.765rem;text-transform:uppercase;letter-spacing:.14em;color:var(--tomate);margin:0 0 4px}
+.post .abo-seul .abo .abo-texte{color:var(--encre)}

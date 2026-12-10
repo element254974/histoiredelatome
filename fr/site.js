@@ -472,10 +472,10 @@ function renderArticle(ep) {
       const cl = contactLigne(ep);
       if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
-    { // abonnement par e-mail : en bas de la carte « Au prochain numéro » (sinon avant les notes) (Bap 10/12)
+    { // abonnement par e-mail : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
       main.querySelectorAll('.abo').forEach(n => n.remove());
       const ab = abonnementBloc(ep);
-      if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) nx.append(ab); else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
+      if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) { const box = el('aside', 'next abo-seul'); box.append(ab); nx.after(box); } else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
     }
     { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, notes, l'ouvrage à lire, sources, remarque, au prochain numéro + abonnement
       const post = main.querySelector('.post') || main;
@@ -483,7 +483,7 @@ function renderArticle(ep) {
       const lec = src?.querySelector(':scope > p.lecture');
       if (lec) src.before(lec);
       const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
-      if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
+      if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
     }
     lay.append(toc, main, el('div'));
     w.append(lay);
@@ -618,7 +618,9 @@ const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><
 // abonnement par e-mail (Brevo, choix de Bap 10/12) : dans la carte « Au prochain numéro ». site.json « abonnement » :
 // textes + action (adresse du formulaire Brevo). Sans action : aperçu dans la maquette, rien sur le site public (publier.py).
 function abonnementBloc(ep) {
-  const A = SITE.abonnement; if (!A) return null;
+  if (!SITE.abonnement) return null;
+  // textes modifiables dans Réglages > Contact (clés abo_… du document reglages/contact), sinon ceux de site.json (Bap 10/12)
+  const A = { ...SITE.abonnement }; ['titre', 'texte', 'placeholder', 'bouton', 'merci', 'erreur'].forEach(k => { if (CTXT['abo_' + k]) A[k] = CTXT['abo_' + k]; });
   const d = el('div', 'abo');
   d.append(el('p', 'abo-titre', typo(A.titre || 'Recevoir le prochain épisode')));
   if (A.texte) d.append(el('p', 'abo-texte', typo(A.texte)));

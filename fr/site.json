@@ -696,7 +696,7 @@
   "publie": "Publié le",
   "publication_manquante": "Publié le (date à renseigner)",
   "par": "par",
-  "pour_aller_plus_loin": "L’ouvrage à lire absolument",
+  "pour_aller_plus_loin": "À lire absolument",
   "coulisses_tout": "Voir toutes les coulisses"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
