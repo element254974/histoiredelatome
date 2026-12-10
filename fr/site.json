@@ -772,5 +772,15 @@
   "phrase": "Une remarque sur cet épisode ?",
   "lien": "Écrivez-moi",
   "action": "https://usebasin.com/f/db9859f7c897"
+ },
+ "abonnement": {
+  "titre": "Recevoir le prochain épisode",
+  "texte": "Un e-mail à chaque nouvel épisode, rien de plus. Désinscription en un clic.",
+  "placeholder": "Votre adresse e-mail",
+  "bouton": "M’abonner",
+  "merci": "Merci ! Un e-mail de confirmation vient de vous être envoyé : cliquez sur le lien qu’il contient pour valider votre abonnement.",
+  "erreur": "L’inscription n’a pas abouti. Vérifiez l’adresse ou réessayez dans un instant.",
+  "apercu": "Aperçu : depuis la maquette, rien n’est envoyé. Sur le site, ce bouton inscrit vraiment le lecteur.",
+  "action": "https://f3940c1c.sibforms.com/serve/MUIFAPsmtogOTFzT9kWKVHCJZJu5egKLx2JmPKuIrB7ivBQPMR08q0vXXzUoXOu6MI5FG1D4c5QrvidU6kvaLPj6EQK200HLboCxdPeJEbCWe792wU79HNU4GmpHWMEncaPN98NWlvFtefRCaVfMQM4pf5Kit8ln8ZlsUBN13ngixRmVvY6D1p30YjAvjZN9C91T9OU-pYlgN6WzPg=="
  }
 }
