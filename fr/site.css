@@ -342,7 +342,7 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .hero .intro{font-size:var(--texte);max-width:36rem;text-wrap:balance}
 @media (max-width:760px){.hero .intro{font-size:var(--texte-mobile)}}
 .hero .devise{font-size:var(--taille-intertitre);line-height:1.2}
-@media (max-width:600px){.hero .devise{font-size:1.06rem}}
+@media (max-width:600px){.hero .devise{font-size:1.41rem;line-height:1.25}}
 .rl-encart{margin:-1.2em 0 1.8em;display:flex;justify-content:center}
 .rl-in{display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:8px 18px 8px 14px;cursor:pointer;font-family:var(--police-titre);text-align:left;max-width:100%;--rl-fond:var(--sarcelle);--rl-texte:#fff;--rl-doux:color-mix(in srgb,#fff 78%,var(--sarcelle));background:var(--rl-fond);color:var(--rl-texte);box-shadow:0 3px 10px rgb(0 0 0/.12)}
 .rl-in svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
