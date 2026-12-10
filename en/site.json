@@ -397,7 +397,9 @@
   "partage_email": "Send by email",
   "partage_linkedin": "Share on LinkedIn",
   "partage_x": "Share on X",
-  "partage_natif": "Share"
+  "partage_natif": "Share",
+  "partage_email_objet": "Worth a read: “{titre}”",
+  "partage_email_texte": "I think you’ll enjoy this episode of {serie}: “{titre}”.\n\n{url}"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",

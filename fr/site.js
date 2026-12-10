@@ -689,7 +689,8 @@ function partageLigne(ep) {
     lab.textContent = L.partage_copie || 'Lien copié'; p.classList.add('copie'); clearTimeout(cp._t);
     cp._t = setTimeout(() => { lab.textContent = L.partage || 'Partager cet épisode'; p.classList.remove('copie'); }, 2200);
   };
-  const ml = bouton('mail', L.partage_email || 'Envoyer par e-mail'); ml.href = 'mailto:?subject=' + encodeURIComponent(titre) + '&body=' + encodeURIComponent(titre + '\n\n' + url);
+  const ml = bouton('mail', L.partage_email || 'Envoyer par e-mail'); const remp = t => t.replace(/\{titre\}/g, titre).replace(/\{serie\}/g, (SITE.titre || '').replace(/'/g, '\u2019')).replace(/\{url\}/g, url);
+  ml.href = 'mailto:?subject=' + encodeURIComponent(remp(L.partage_email_objet || 'À lire\u00a0: «\u00a0{titre}\u00a0»')) + '&body=' + encodeURIComponent(remp(L.partage_email_texte || 'Je pense que cet épisode d’{serie} va te plaire\u00a0: «\u00a0{titre}\u00a0».\n\n{url}'));
   const li = bouton('linkedin', L.partage_linkedin || 'Partager sur LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
   const xx = bouton('x', L.partage_x || 'Partager sur X'); xx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(titre) + '&url=' + encodeURIComponent(url);
   [li, xx].forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
