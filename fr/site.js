@@ -736,7 +736,7 @@ function hidePop(now) {
   const h = () => { pop.hidden = true; popFor = null; };
   if (now) h(); else hideT = setTimeout(h, 220);
 }
-const POPS = '.post a.term, .post a.xref, .fn-ref';
+const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
 document.addEventListener('mouseover', e => {
   if (!matchMedia('(hover: hover)').matches) return;
   if (e.target.closest('.pop')) { clearTimeout(hideT); return; }
