@@ -492,12 +492,12 @@ function renderArticle(ep) {
       const cl = contactLigne(ep), sg = main.querySelector('.post > p.signature');
       if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (sg) sg.after(cl); else if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
-    { // boutons de partage discrets, juste sous « Une remarque ? » (Bap 10/12 : copier, e-mail, LinkedIn, X)
+    { // boutons de partage discrets, juste sous « Une remarque ? » (Bap 10/12 : copier, email, LinkedIn, X)
       main.querySelectorAll('.partage-ligne').forEach(n => n.remove());
       const pl = partageLigne(ep), avant = main.querySelector('.post > .contact-ligne') || main.querySelector('.post > p.signature');
       if (pl) { if (avant) avant.after(pl); else (main.querySelector('.post') || main).append(pl); }
     }
-    { // abonnement par e-mail : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
+    { // abonnement par email : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
       main.querySelectorAll('.abo').forEach(n => n.remove());
       const ab = abonnementBloc(ep);
       if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) { const box = el('aside', 'next abo-seul'); box.append(ab); nx.after(box); } else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
@@ -643,7 +643,7 @@ function revenirLecture() {
 // une ligne discrète juste après « Ce jour-là » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
 // Envoi par Basin (site.json « contact.action » = https://usebasin.com/f/<id>) : l'adresse de Bap n'est jamais dans la page.
 const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
-// abonnement par e-mail (Brevo, choix de Bap 10/12) : encart à part (aside.next.abo-seul) sous « Au prochain numéro » et sur l'accueil. site.json « abonnement » :
+// abonnement par email (Brevo, choix de Bap 10/12) : encart à part (aside.next.abo-seul) sous « Au prochain numéro » et sur l'accueil. site.json « abonnement » :
 // textes + action (adresse du formulaire Brevo). Sans action : aperçu dans la maquette, rien sur le site public (publier.py).
 function abonnementBloc(ep) {
   if (!SITE.abonnement) return null;
@@ -653,8 +653,8 @@ function abonnementBloc(ep) {
   d.append(el('p', 'abo-titre', typo(A.titre || 'Recevoir le prochain épisode')));
   if (A.texte) d.append(el('p', 'abo-texte', typo(A.texte)));
   const f = el('form', 'abo-form'); f.method = 'post'; f.action = A.action || '#';
-  const lab = el('label', 'abo-champ'); lab.append(el('span', 'abo-cache', A.placeholder || 'Votre adresse e-mail'));
-  const inp = el('input'); inp.type = 'email'; inp.name = 'EMAIL'; inp.required = true; inp.autocomplete = 'email'; inp.placeholder = A.placeholder || 'Votre adresse e-mail'; lab.append(inp);
+  const lab = el('label', 'abo-champ'); lab.append(el('span', 'abo-cache', A.placeholder || 'Votre adresse email'));
+  const inp = el('input'); inp.type = 'email'; inp.name = 'EMAIL'; inp.required = true; inp.autocomplete = 'email'; inp.placeholder = A.placeholder || 'Votre adresse email'; lab.append(inp);
   const piege = el('input', 'abo-cache'); piege.type = 'text'; piege.name = 'email_address_check'; piege.value = ''; piege.tabIndex = -1; piege.autocomplete = 'off'; piege.setAttribute('aria-hidden', 'true');
   const b = el('button', 'abo-bouton', A.bouton || 'M’abonner'); b.type = 'submit';
   const st = el('p', 'abo-statut'); st.setAttribute('role', 'status');
@@ -674,7 +674,7 @@ function abonnementBloc(ep) {
       try { const r = await fetch(url, { method: 'POST', body: fd }); const j = await r.json().catch(() => null); refus = !r.ok || j?.success === false; }
       catch (e) { await fetch(url, { method: 'POST', body: fd, mode: 'no-cors' }); }
       if (refus) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); return; }
-      d.classList.add('abo-ok'); f.replaceChildren(st); dire(A.merci || 'Merci ! Un e-mail de confirmation vient de vous être envoyé.');
+      d.classList.add('abo-ok'); f.replaceChildren(st); dire(A.merci || 'Merci ! Un email de confirmation vient de vous être envoyé.');
       window.umami?.track?.('Abonnement', { episode: ep?.title || '' });
     } catch (e) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); }
   };
@@ -704,7 +704,7 @@ function partageLigne(ep) {
     lab.textContent = L.partage_copie || 'Lien copié'; p.classList.add('copie'); clearTimeout(cp._t);
     cp._t = setTimeout(() => { lab.textContent = L.partage || 'Partager cet épisode'; p.classList.remove('copie'); }, 2200);
   };
-  const ml = bouton('mail', L.partage_email || 'Envoyer par e-mail'); const remp = t => t.replace(/\{titre\}/g, titre).replace(/\{serie\}/g, (SITE.titre || '').replace(/'/g, '\u2019')).replace(/\{url\}/g, url);
+  const ml = bouton('mail', L.partage_email || 'Envoyer par email'); const remp = t => t.replace(/\{titre\}/g, titre).replace(/\{serie\}/g, (SITE.titre || '').replace(/'/g, '\u2019')).replace(/\{url\}/g, url);
   ml.href = 'mailto:?subject=' + encodeURIComponent(remp(L.partage_email_objet || 'À lire\u00a0: «\u00a0{titre}\u00a0»')) + '&body=' + encodeURIComponent(remp(L.partage_email_texte || 'Je pense que cet épisode d’{serie} va te plaire\u00a0: «\u00a0{titre}\u00a0».\n\n{url}'));
   const li = bouton('linkedin', L.partage_linkedin || 'Partager sur LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
   const xx = bouton('x', L.partage_x || 'Partager sur X'); xx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(titre) + '&url=' + encodeURIComponent(url);
