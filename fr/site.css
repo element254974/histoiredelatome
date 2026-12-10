@@ -559,7 +559,7 @@ footer{position:relative}
 @media (min-width:760px){.abo-accueil .abo-sep,.abo-accueil .next.abo-seul{margin-left:var(--abo-g,0)!important;max-width:var(--abo-l,none)!important}.abo-accueil .next.abo-seul{padding:20px 26px}}
 .abo-accueil .abo-sep{display:block;position:relative;height:9px;margin:0 0 clamp(22px,3vw,32px);background:linear-gradient(var(--filet),var(--filet)) center/100% 1px no-repeat}
 .abo-accueil .abo-sep::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--moutarde);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--fond)}
-.abo-accueil+.about{padding-top:calc(var(--espace-sections) * .6)!important}
+.abo-accueil+.about{padding-top:var(--espace-sections)!important}
 
 /* boutons de partage discrets (Bap 10/12) : sous « Une remarque ? », icônes sarcelle au trait, bouton natif sur téléphone */
 .post .partage-ligne{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:20px 0 0;font:400 .95rem var(--police-titre);color:var(--encre-douce)}
