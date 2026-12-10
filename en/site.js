@@ -241,16 +241,25 @@ function renderHome(anchor) {
   });
   view.append(sec);
   // abonnement sous la grille des épisodes, avant « À propos » (Bap 10/12)
-  { const ab0 = abonnementBloc(null); if (ab0) { const s0 = el('section', 'abo-accueil'); const w0 = el('div', 'wrap'); const bx = el('aside', 'next abo-seul'); bx.append(ab0); w0.append(bx); s0.append(w0); view.append(s0); } }
+  { const ab0 = abonnementBloc(null); if (ab0) { const s0 = el('section', 'abo-accueil'); const w0 = el('div', 'wrap'); const bx = el('aside', 'next abo-seul'); bx.append(ab0); w0.append(el('span', 'abo-sep'), bx); s0.append(w0); view.append(s0); } }
   // pas de séparateur sous la dernière rangée de vignettes de chaque section (demande de Bap, 4/12)
   const derniereRangee = () => Object.values(grids).forEach(g => {
     const c = [...g.children]; if (!c.length) return; const haut = c.at(-1).offsetTop;
     c.forEach(x => x.classList.toggle('derniere-rangee', Math.abs(x.offsetTop - haut) < 4));
   });
-  requestAnimationFrame(derniereRangee); addEventListener('load', derniereRangee);
+  // encart d'abonnement de l'accueil : largeur de deux vignettes (deux colonnes et l'espace entre), centrée sur la dernière rangée (Bap 10/12)
+  const alignerAbo = () => { const s0 = view.querySelector('.abo-accueil'), g = Object.values(grids).filter(x => x.children.length).at(-1); if (!s0 || !g) return;
+    const der = [...g.querySelectorAll('.card.derniere-rangee')]; const w0 = s0.querySelector('.wrap');
+    if (innerWidth < 760 || !der.length) { w0.style.removeProperty('--abo-g'); w0.style.removeProperty('--abo-l'); return; }
+    const r0 = der[0].getBoundingClientRect(), r1 = der.at(-1).getBoundingClientRect(), rg = g.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(g).columnGap) || 0, l = Math.min(2 * r0.width + gap, rg.width);
+    const gauche = Math.max(0, Math.min(rg.width - l, (r0.left + r1.right) / 2 - rg.left - l / 2));
+    w0.style.setProperty('--abo-g', gauche + 'px'); w0.style.setProperty('--abo-l', l + 'px'); };
+  const derniereRangee2 = () => { derniereRangee(); alignerAbo(); };
+  requestAnimationFrame(derniereRangee2); addEventListener('load', derniereRangee2);
   // iPhone : après une rotation, « resize » arrive avant la nouvelle mise en page → on recalcule quand la grille change vraiment de taille, et encore un peu après
-  addEventListener('resize', () => { derniereRangee(); setTimeout(derniereRangee, 250); });
-  if (window.ResizeObserver) { const ro = new ResizeObserver(() => derniereRangee()); Object.values(grids).forEach(g => ro.observe(g)); }
+  addEventListener('resize', () => { derniereRangee2(); setTimeout(derniereRangee2, 250); });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => derniereRangee2()); Object.values(grids).forEach(g => ro.observe(g)); }
 
   const ab = el('section', 'about'); ab.id = 'a-propos';
   const w3 = el('div', 'wrap'); ab.append(w3);
