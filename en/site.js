@@ -195,6 +195,7 @@ function route() {
 }
 
 /* ------------------------------------------------------------ accueil */
+const ACCUEIL_ECOUTE = {};   // écouteurs de l'accueil affiché, retirés au retour suivant sur l'accueil (audit 10/12 soir)
 function renderHome(anchor) {
   document.body.dataset.vue = 'accueil';
   $('#progress').style.width = '0';
@@ -256,10 +257,12 @@ function renderHome(anchor) {
     const gauche = Math.max(0, Math.min(rg.width - l, (r0.left + r1.right) / 2 - rg.left - l / 2));
     w0.style.setProperty('--abo-g', gauche + 'px'); w0.style.setProperty('--abo-l', l + 'px'); };
   const derniereRangee2 = () => { derniereRangee(); alignerAbo(); };
-  requestAnimationFrame(derniereRangee2); addEventListener('load', derniereRangee2);
+  requestAnimationFrame(derniereRangee2); if (document.readyState !== 'complete') addEventListener('load', derniereRangee2, { once: true });
   // iPhone : après une rotation, « resize » arrive avant la nouvelle mise en page → on recalcule quand la grille change vraiment de taille, et encore un peu après
-  addEventListener('resize', () => { derniereRangee2(); setTimeout(derniereRangee2, 250); });
-  if (window.ResizeObserver) { const ro = new ResizeObserver(() => derniereRangee2()); Object.values(grids).forEach(g => ro.observe(g)); }
+  ACCUEIL_ECOUTE.fin?.();
+  const surResize = () => { derniereRangee2(); setTimeout(derniereRangee2, 250); }; addEventListener('resize', surResize);
+  const roGrille = window.ResizeObserver ? new ResizeObserver(() => derniereRangee2()) : null; if (roGrille) Object.values(grids).forEach(g => roGrille.observe(g));
+  ACCUEIL_ECOUTE.fin = () => { removeEventListener('resize', surResize); roGrille?.disconnect(); };
 
   const ab = el('section', 'about'); ab.id = 'a-propos';
   const w3 = el('div', 'wrap'); ab.append(w3);
@@ -483,29 +486,30 @@ function renderArticle(ep) {
       }
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Further reading')); }
     });
-    { // « Une remarque sur cet épisode ? » : juste avant « Au prochain numéro » (Bap, 4/12)
+    { // « Une remarque sur cet épisode ? » : juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
       main.querySelectorAll('.contact-ligne').forEach(n => n.remove());   // une version enregistrée en mode Texte peut en contenir une
-      const cl = contactLigne(ep);
-      if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
+      const cl = contactLigne(ep), sg = main.querySelector('.post > p.signature');
+      if (cl) { const cible = main.querySelector('.post aside.next') || main.querySelector('details.notes, details.sources'); if (sg) sg.after(cl); else if (cible) cible.before(cl); else (main.querySelector('.post') || main).append(cl); }
     }
     { // boutons de partage discrets, juste sous « Une remarque ? » (Bap 10/12 : copier, e-mail, LinkedIn, X)
       main.querySelectorAll('.partage-ligne').forEach(n => n.remove());
-      const pl = partageLigne(ep), cl2 = main.querySelector('.contact-ligne');
-      if (pl) { if (cl2) cl2.after(pl); else (main.querySelector('.post') || main).append(pl); }
+      const pl = partageLigne(ep), avant = main.querySelector('.post > .contact-ligne') || main.querySelector('.post > p.signature');
+      if (pl) { if (avant) avant.after(pl); else (main.querySelector('.post') || main).append(pl); }
     }
     { // abonnement par e-mail : encart à part, juste sous « Au prochain numéro » (Bap 10/12)
       main.querySelectorAll('.abo').forEach(n => n.remove());
       const ab = abonnementBloc(ep);
       if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) { const box = el('aside', 'next abo-seul'); box.append(ab); nx.after(box); } else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
     }
-    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, notes, l'ouvrage à lire, sources, remarque, au prochain numéro + abonnement
-      const post = main.querySelector('.post') || main;
+    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, remarque et partage (placés ci-dessus), notes, l'ouvrage à lire, sources, au prochain numéro, abonnement
+      const post = main.querySelector('.post') || main, sg = post.querySelector(':scope > p.signature');
       const src = [...post.querySelectorAll(':scope > details.sources:not(.notes)')].pop();
       const lec = src?.querySelector(':scope > p.lecture');
       if (lec) src.before(lec);
       const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
-      if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
-      { const ct = post.querySelector(':scope > .contact-ligne'), sg = post.querySelector(':scope > p.signature'); if (ct && sg) sg.after(ct); const pt = post.querySelector(':scope > .partage-ligne'); if (pt) (post.querySelector(':scope > .contact-ligne') || sg || pt).after(pt); }   // « Écrivez-moi » juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
+      // sans « Ce jour-là », la remarque et le partage suivent les sources
+      const fin = [...(sg ? [] : [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > .partage-ligne')]), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')];
+      if (der) { let ap = der; fin.forEach(n => { if (n) { ap.after(n); ap = n; } }); }
     }
     lay.append(toc, main, el('div'));
     w.append(lay);
@@ -635,10 +639,10 @@ function revenirLecture() {
 }
 
 /* ------------------------------------------------------------ contact : une remarque sur l'épisode (Bap, 4/12) */
-// une ligne discrète avant « Au prochain numéro » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
+// une ligne discrète juste après « Ce jour-là » ; au clic, une petite fenêtre : message, adresse en option, pièce jointe.
 // Envoi par Basin (site.json « contact.action » = https://usebasin.com/f/<id>) : l'adresse de Bap n'est jamais dans la page.
 const CT_PLUME = '<svg class="ct-plume" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5c-7 0-12.5 4-13.5 11.5l-1.5 4.5 4.5-1.5c7.5-1 11.5-6.5 10.5-14.5z"/><path d="M5.5 19.5 15 10"/></svg>';
-// abonnement par e-mail (Brevo, choix de Bap 10/12) : dans la carte « Au prochain numéro ». site.json « abonnement » :
+// abonnement par e-mail (Brevo, choix de Bap 10/12) : encart à part (aside.next.abo-seul) sous « Au prochain numéro » et sur l'accueil. site.json « abonnement » :
 // textes + action (adresse du formulaire Brevo). Sans action : aperçu dans la maquette, rien sur le site public (publier.py).
 function abonnementBloc(ep) {
   if (!SITE.abonnement) return null;
@@ -684,6 +688,7 @@ function partageLigne(ep) {
   if (!ep || ep.pending) return null;
   const L = SITE.libelles || {}, url = partageUrl(ep), titre = ep.title;
   const p = el('div', 'partage-ligne'), lab = el('span', 'partage-label', L.partage || 'Partager cet épisode');
+  lab.setAttribute('aria-live', 'polite');   // « Lien copié » annoncé aux lecteurs d'écran (audit 10/12 soir)
   const ico = el('span', 'partage-icones');
   const bouton = (cle, nom, tag) => { const b = el(tag || 'a', 'partage-btn pt-' + cle); b.innerHTML = PT_ICO[cle]; b.setAttribute('aria-label', nom); b.title = nom; return b; };
   const cp = bouton('lien', L.partage_copier || 'Copier le lien', 'button'); cp.type = 'button';
@@ -696,7 +701,7 @@ function partageLigne(ep) {
   ml.href = 'mailto:?subject=' + encodeURIComponent(remp(L.partage_email_objet || 'À lire\u00a0: «\u00a0{titre}\u00a0»')) + '&body=' + encodeURIComponent(remp(L.partage_email_texte || 'Je pense que cet épisode d’{serie} va te plaire\u00a0: «\u00a0{titre}\u00a0».\n\n{url}'));
   const li = bouton('linkedin', L.partage_linkedin || 'Partager sur LinkedIn'); li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
   const xx = bouton('x', L.partage_x || 'Partager sur X'); xx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(titre) + '&url=' + encodeURIComponent(url);
-  [li, xx].forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  [li, xx].forEach(a => { a.target = '_blank'; a.rel = 'noopener nofollow'; });
   ico.append(cp, ml, li, xx);
   const nt = el('button', 'partage-natif'); nt.type = 'button'; nt.innerHTML = PT_ICO.natif; nt.append(el('span', null, L.partage_natif || 'Partager'));
   nt.onclick = () => navigator.share({ title: titre, url }).catch(() => {});

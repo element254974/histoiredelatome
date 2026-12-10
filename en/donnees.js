@@ -43,7 +43,6 @@ const D = {
    "label_fichier": "Your files",
    "fichier_aide": "(optional: images or PDF, 10 MB in total)",
    "joindre": "Attach",
-   "rgpd": "Your message is sent through the Basin service and is used only to reply to you.",
    "envoyer": "Send",
    "merci": "Thank you, your message is on its way.",
    "merci_suite": "It will be read with all the attention it deserves.",
