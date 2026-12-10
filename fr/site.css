@@ -100,7 +100,7 @@ img{max-width:100%;height:auto;display:block}
 .card .sep::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--moutarde);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 5px var(--fond)}
 .card .tete{display:flex;flex-direction:column;gap:6px;align-self:start}
 .card .ph{aspect-ratio:3/2;overflow:hidden;border-radius:var(--rayon);background:var(--papier-2)}
-.card img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card img{width:100%;height:100%;object-fit:contain;transition:transform .5s}.card picture{display:contents}
 @media(hover:hover){.card:hover img{transform:scale(1.03)}}
 .card .date{font:400 .9rem var(--police-titre);color:var(--sarcelle)}
 .card h3{font:var(--graisse-titre) var(--taille-titre-vignette)/1.12 var(--police-titre);letter-spacing:-.015em;margin:0}

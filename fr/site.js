@@ -234,7 +234,7 @@ function renderHome(anchor) {
     const grid = grids[!!e.hors_serie];
     const a = el('a', 'card'); a.href = '#' + e.slug;
     const ph = el('div', 'ph');
-    if (e.cover) { const im = el('img'); if (/\.jpg$/.test(e.cover)) { const v = s => e.cover.replace(/\.jpg$/, '-vignette' + s + '.jpg'); im.sizes = '(max-width: 743px) 90vw, (max-width: 1155px) 44vw, 365px'; im.srcset = `${v('-400')} 400w, ${v('-600')} 600w, ${v('')} 800w, ${e.cover} 1200w`; im.src = v(''); } else im.src = e.cover; im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(im); }
+    if (e.cover) { const im = el('img'); let pic = im; if (/\.jpg$/.test(e.cover)) { const v = s => e.cover.replace(/\.jpg$/, '-vignette' + s + '.jpg'); im.sizes = '(max-width: 743px) 90vw, (max-width: 1155px) 44vw, 365px'; im.srcset = `${v('-400')} 400w, ${v('-600')} 600w, ${v('')} 800w, ${e.cover} 1200w`; im.src = v(''); pic = el('picture'); const so = el('source'); so.type = 'image/avif'; so.sizes = im.sizes; so.srcset = ['-400 400w', '-600 600w', ' 800w', '-1200 1200w'].map(x => { const [s, w] = x.split(' '); return e.cover.replace(/\.jpg$/, '-vignette' + s + '.avif') + ' ' + w; }).join(', '); pic.append(so, im); } else im.src = e.cover; im.alt = `Couverture\u00a0: ${e.numero ? e.numero + ', ' : ''}«\u00a0${e.title}\u00a0»`; im.loading = 'lazy'; ph.append(pic); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
     const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
@@ -663,7 +663,13 @@ function abonnementBloc(ep) {
     b.disabled = true;
     const fd = new FormData(f); fd.append('locale', document.documentElement.lang || 'fr'); fd.append('html_type', 'simple');
     try {
-      await fetch(A.action + (A.action.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: fd, mode: 'no-cors' });
+      // point 4 (audit 10/12 soir, Bap) : on lit la réponse de Brevo ; adresse refusée → message d'erreur au lieu de « Merci ».
+      // Si le navigateur ne peut pas lire la réponse, envoi « à l'aveugle » comme avant (une coupure réseau donne toujours l'erreur).
+      const url = A.action + (A.action.includes('?') ? '&' : '?') + 'isAjax=1';
+      let refus = false;
+      try { const r = await fetch(url, { method: 'POST', body: fd }); const j = await r.json().catch(() => null); refus = !r.ok || j?.success === false; }
+      catch (e) { await fetch(url, { method: 'POST', body: fd, mode: 'no-cors' }); }
+      if (refus) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); return; }
       d.classList.add('abo-ok'); f.replaceChildren(st); dire(A.merci || 'Merci ! Un e-mail de confirmation vient de vous être envoyé.');
       window.umami?.track?.('Abonnement', { episode: ep?.title || '' });
     } catch (e) { b.disabled = false; dire(A.erreur || 'L’inscription n’a pas abouti. Réessayez dans un instant.', true); }
