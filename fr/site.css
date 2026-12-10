@@ -356,7 +356,7 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .retour-lecture .rl-go small,.retour-lecture .rl-x{color:var(--rl-doux)!important}
 .renvoi{white-space:nowrap}
 .next{background:var(--papier-2);color:var(--encre)}
-.next-label{color:light-dark(color-mix(in srgb,var(--tomate) 84%,#000),var(--tomate))}
+.next-label{color:var(--tomate)}
 .post .next a{color:var(--sarcelle)}
 .post .next-text{text-align:var(--alignement-texte)}
 .post .next-text .next-suite{text-align:left}
@@ -408,7 +408,7 @@ footer #foot a.lien-auteur:hover{color:var(--sarcelle)}
 .post .sources p.lecture{font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte)}
 .post .next .next-text{font-size:1rem}
 .post .sources p.lecture{background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px;box-shadow:none}
-.post .sources p.lecture .lecture-titre{color:light-dark(color-mix(in srgb,var(--tomate) 84%,#000),var(--tomate));margin:0 0 6px}
+.post .sources p.lecture .lecture-titre{color:var(--tomate);margin:0 0 6px}
 .contact-ligne{font:400 .95rem var(--police-titre);color:var(--encre-douce);margin:34px 0 -6px}
 .contact-lien{font:inherit;color:var(--sarcelle);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .contact-lien .ct-plume{width:18px;height:18px;vertical-align:-3px;margin-right:7px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
