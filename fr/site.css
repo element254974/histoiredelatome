@@ -573,3 +573,4 @@ footer{position:relative}
 @media (max-width:600px){.partage-ligne.peut-partager .partage-label,.partage-ligne.peut-partager .partage-icones{display:none}.partage-ligne.peut-partager .partage-natif{display:inline-flex}}
 
 .sources summary .devise{font-weight:600}   /* devise des Sources en gras (Bap 10/12) */
+.sources summary .devise{font-style:normal}   /* et en romain (Bap 10/12) */
