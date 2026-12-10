@@ -479,6 +479,14 @@ function renderArticle(ep) {
       const ab = abonnementBloc(ep);
       if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) nx.append(ab); else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
     }
+    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, notes, l'ouvrage à lire, sources, remarque, au prochain numéro + abonnement
+      const post = main.querySelector('.post') || main;
+      const src = [...post.querySelectorAll(':scope > details.sources:not(.notes)')].pop();
+      const lec = src?.querySelector(':scope > p.lecture');
+      if (lec) src.before(lec);
+      const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
+      if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
+    }
     lay.append(toc, main, el('div'));
     w.append(lay);
 
