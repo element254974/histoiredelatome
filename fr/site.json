@@ -704,7 +704,9 @@
   "partage_email": "Envoyer par e-mail",
   "partage_linkedin": "Partager sur LinkedIn",
   "partage_x": "Partager sur X",
-  "partage_natif": "Partager"
+  "partage_natif": "Partager",
+  "partage_email_objet": "À lire : « {titre} »",
+  "partage_email_texte": "Je pense que cet épisode d’{serie} va te plaire : « {titre} ».\n\n{url}"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "episodes": [
