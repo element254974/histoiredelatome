@@ -520,23 +520,23 @@ footer{position:relative}
 .about .coulisses .coulisse:last-child{border-bottom:0}   /* pas de filet sous la dernière coulisse quand il n'y a pas de « Voir toutes » */
 
 /* abonnement par e-mail (Brevo, Bap 10/12) : en bas de la carte « Au prochain numéro », champ et bouton en pilule */
-.post .next .abo{margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--encre) 12%,transparent);text-align:left}
-.post .next.abo-seul .abo{margin-top:0;padding-top:0;border-top:0}
-.post .abo .abo-titre{font:600 .95rem/1.4 var(--police-titre);color:var(--encre);margin:0 0 2px;text-align:left}
-.post .abo .abo-texte{color:var(--encre-douce);margin:0 0 12px;text-align:left}
-.post .abo .abo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
-.post .abo .abo-champ{flex:1 1 220px;display:block}
-.post .abo input[type=email]{width:100%;box-sizing:border-box;font:400 .95rem/1.2 var(--police-titre);padding:.7em 1.1em;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--encre-douce) 45%,transparent);background:var(--papier-article);color:var(--encre);outline:none}
-.post .abo input[type=email]:focus{border-color:var(--sarcelle)}
-.post .abo .abo-bouton{font:500 .95rem/1.2 var(--police-titre);padding:.75em 1.3em;border-radius:999px;border:0;background:var(--sarcelle);color:var(--papier-article);cursor:pointer;transition:filter .2s}
-.post .abo .abo-bouton:hover,.post .abo .abo-bouton:focus-visible{filter:brightness(1.12)}
-.post .abo .abo-bouton:disabled{opacity:.6;cursor:default}
-.post .abo .abo-cache{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.post .abo .abo-statut{flex-basis:100%;margin:6px 0 0;font-size:.92rem;color:var(--sarcelle);text-align:left}
-.post .abo .abo-statut:empty{display:none}
-.post .abo .abo-statut.erreur{color:var(--tomate)}
-.post .abo.abo-ok .abo-statut{margin:0}
-@media (max-width:600px){.post .abo .abo-bouton{flex:0 0 auto}}
+:is(.post,.abo-accueil) .next .abo{margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--encre) 12%,transparent);text-align:left}
+:is(.post,.abo-accueil) .next.abo-seul .abo{margin-top:0;padding-top:0;border-top:0}
+:is(.post,.abo-accueil) .abo .abo-titre{font:600 .95rem/1.4 var(--police-titre);color:var(--encre);margin:0 0 2px;text-align:left}
+:is(.post,.abo-accueil) .abo .abo-texte{color:var(--encre-douce);margin:0 0 12px;text-align:left}
+:is(.post,.abo-accueil) .abo .abo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+:is(.post,.abo-accueil) .abo .abo-champ{flex:1 1 220px;display:block}
+:is(.post,.abo-accueil) .abo input[type=email]{width:100%;box-sizing:border-box;font:400 .95rem/1.2 var(--police-titre);padding:.7em 1.1em;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--encre-douce) 45%,transparent);background:var(--papier-article);color:var(--encre);outline:none}
+:is(.post,.abo-accueil) .abo input[type=email]:focus{border-color:var(--sarcelle)}
+:is(.post,.abo-accueil) .abo .abo-bouton{font:500 .95rem/1.2 var(--police-titre);padding:.75em 1.3em;border-radius:999px;border:0;background:var(--sarcelle);color:var(--papier-article);cursor:pointer;transition:filter .2s}
+:is(.post,.abo-accueil) .abo .abo-bouton:hover,:is(.post,.abo-accueil) .abo .abo-bouton:focus-visible{filter:brightness(1.12)}
+:is(.post,.abo-accueil) .abo .abo-bouton:disabled{opacity:.6;cursor:default}
+:is(.post,.abo-accueil) .abo .abo-cache{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+:is(.post,.abo-accueil) .abo .abo-statut{flex-basis:100%;margin:6px 0 0;font-size:.92rem;color:var(--sarcelle);text-align:left}
+:is(.post,.abo-accueil) .abo .abo-statut:empty{display:none}
+:is(.post,.abo-accueil) .abo .abo-statut.erreur{color:var(--tomate)}
+:is(.post,.abo-accueil) .abo.abo-ok .abo-statut{margin:0}
+@media (max-width:600px){:is(.post,.abo-accueil) .abo .abo-bouton{flex:0 0 auto}}
 
 /* ordre de fin des épisodes (Bap 10/12) : « L'ouvrage à lire » sorti des sources, juste avant elles */
 .post>p.lecture{margin:2em 0 0;font-family:var(--police-titre);font-size:1rem;line-height:1.55;text-align:var(--alignement-texte);background:var(--papier-2);color:var(--encre);border:0;border-radius:var(--rayon);padding:16px 20px}
@@ -549,5 +549,7 @@ footer{position:relative}
 /* abonnement : encart séparé, même modèle que « Au prochain numéro », petit écart (Bap 10/12) */
 .post .next:has(+.abo-seul){margin-bottom:12px}
 .post .next+.abo-seul{margin-top:12px}
-.post .abo-seul .abo .abo-titre{font:600 .78rem/1.3 var(--police-titre);font-size:.765rem;text-transform:uppercase;letter-spacing:.14em;color:var(--tomate);margin:0 0 4px}
-.post .abo-seul .abo .abo-texte{color:var(--encre)}
+:is(.post,.abo-accueil) .abo-seul .abo .abo-titre{font:600 .78rem/1.3 var(--police-titre);font-size:.765rem;text-transform:uppercase;letter-spacing:.14em;color:var(--tomate);margin:0 0 4px}
+:is(.post,.abo-accueil) .abo-seul .abo .abo-texte{color:var(--encre)}
+.abo-accueil{padding-block:clamp(28px,4vw,48px) clamp(8px,2vw,24px)}
+.abo-accueil .next.abo-seul{max-width:640px;margin:0 auto;padding:18px 22px}
