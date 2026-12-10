@@ -486,6 +486,7 @@ function renderArticle(ep) {
       if (lec) src.before(lec);
       const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
       if (der) { let ap = der; [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')].forEach(n => { if (n) { ap.after(n); ap = n; } }); }
+      { const ct = post.querySelector(':scope > .contact-ligne'), sg = post.querySelector(':scope > p.signature'); if (ct && sg) sg.after(ct); }   // « Écrivez-moi » juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
     }
     lay.append(toc, main, el('div'));
     w.append(lay);
