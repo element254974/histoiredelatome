@@ -455,7 +455,7 @@ function renderArticle(ep) {
     main.querySelectorAll('details.sources:not(.notes)').forEach(d => {
       let p = d.querySelector(':scope > ul + p');
       const li = d.querySelector(':scope > ul > li:last-child');
-      if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit/i.test(li.textContent)) {
+      if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit|book|memoir|traces/i.test(li.textContent)) {
         p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
       }
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
@@ -692,7 +692,7 @@ function showPop(t) {
   const L = SITE.libelles;
   pop.replaceChildren();
   if (t.classList.contains('term')) {
-    pop.append(el('b', null, t.dataset.term.replace(/^./, c => c.toUpperCase())), document.createTextNode(t.dataset.def));
+    pop.append(el('b', null, t.dataset.term.replace(/^[a-zà-ÿ]/, c => c.toUpperCase())), document.createTextNode(t.dataset.def));
     const ep = EPS.find(e => e.slug === t.dataset.from);
     const f = el('span', 'from');
     const go = el('a', null, L.lire_encart + ' →'); go.href = t.getAttribute('href'); go.dataset.anchor = t.dataset.anchor;
