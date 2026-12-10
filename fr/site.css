@@ -571,3 +571,5 @@ footer{position:relative}
 .partage-ligne.copie .partage-label{color:var(--sarcelle)}
 .partage-natif{display:none;gap:8px;font:500 .95rem var(--police-titre);border-radius:999px;padding:8px 18px}
 @media (max-width:600px){.partage-ligne.peut-partager .partage-label,.partage-ligne.peut-partager .partage-icones{display:none}.partage-ligne.peut-partager .partage-natif{display:inline-flex}}
+
+.sources summary .devise{font-weight:600}   /* devise des Sources en gras (Bap 10/12) */
