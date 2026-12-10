@@ -534,7 +534,7 @@ footer{position:relative}
 :is(.post,.abo-accueil) .abo .abo-bouton:hover,:is(.post,.abo-accueil) .abo .abo-bouton:focus-visible{filter:brightness(1.12)}
 :is(.post,.abo-accueil) .abo .abo-bouton:disabled{opacity:.6;cursor:default}
 :is(.post,.abo-accueil) .abo .abo-cache{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-:is(.post,.abo-accueil) .abo .abo-statut{flex-basis:100%;margin:6px 0 0;font-size:.92rem;color:var(--sarcelle);text-align:left}
+:is(.post,.abo-accueil) .abo .abo-statut{flex-basis:100%;margin:6px 0 0;font-size:inherit;line-height:inherit;color:var(--sarcelle);text-align:left}
 :is(.post,.abo-accueil) .abo .abo-statut:empty{display:none}
 :is(.post,.abo-accueil) .abo .abo-statut.erreur{color:var(--tomate)}
 :is(.post,.abo-accueil) .abo.abo-ok .abo-statut{margin:0}
