@@ -233,7 +233,7 @@ function renderHome(anchor) {
     const grid = grids[!!e.hors_serie];
     const a = el('a', 'card'); a.href = e.vf ? '/fr/' + e.slug + '/' : '#' + e.slug; if (e.vf) { a.hreflang = 'fr'; a.classList.add('card-vf'); }
     const ph = el('div', 'ph');
-    if (e.cover) { const im = el('img'); if (/\.jpg$/.test(e.cover)) { const v = s => e.cover.replace(/\.jpg$/, '-vignette' + s + '.jpg'); im.sizes = '(max-width: 743px) 90vw, (max-width: 1155px) 44vw, 365px'; im.srcset = `${v('-400')} 400w, ${v('-600')} 600w, ${v('')} 800w`; im.src = v(''); } else im.src = e.cover; im.alt = `Cover: ${e.numero ? e.numero + ', ' : ''}“${e.title}”`; im.loading = 'lazy'; ph.append(im); }
+    if (e.cover) { const im = el('img'); if (/\.jpg$/.test(e.cover)) { const v = s => e.cover.replace(/\.jpg$/, '-vignette' + s + '.jpg'); im.sizes = '(max-width: 743px) 90vw, (max-width: 1155px) 44vw, 365px'; im.srcset = `${v('-400')} 400w, ${v('-600')} 600w, ${v('')} 800w, ${e.cover} 1200w`; im.src = v(''); } else im.src = e.cover; im.alt = `Cover: ${e.numero ? e.numero + ', ' : ''}“${e.title}”`; im.loading = 'lazy'; ph.append(im); }
     // titre et sous-titre au-dessus de l'image, date · lecture · auteur en dessous
     const tete = el('div', 'tete'); tete.append(el('h3', null, e.title), el('p', null, e.subtitle)); if (e.vf) ph.append(el('span', 'vf', SITE.libelles.en_francais || 'In French'));
     a.append(tete, ph, el('span', 'date', [e.publication && pubFr(e.publication), `${e.minutes} ${SITE.libelles.lecture}`].filter(Boolean).join(' · ')), el('span', 'sep'));
