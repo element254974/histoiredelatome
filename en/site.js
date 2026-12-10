@@ -401,7 +401,7 @@ function renderArticle(ep) {
     const toc = el('nav', 'toc'); toc.append(el('p', null, L.sommaire));
     const ol = el('ol'); toc.append(ol);
     const tm = el('details', 'toc-mobile'); tm.append(el('summary', null, L.sommaire)); const ol2 = el('ol'); tm.append(ol2);
-    ep.toc.forEach(([id, label, niveau]) => {
+    ep.toc.filter(([, , niveau]) => niveau !== 3).forEach(([id, label, niveau]) => {   // sommaire : grands titres seulement, sans les intertitres (Bap 10/12)
       for (const list of [ol, ol2]) { const li = el('li', niveau === 3 ? 'sous' : null); const a = el('a', null, typo(label)); a.href = '#' + ep.slug; a.dataset.anchor = id; li.append(a); list.append(li); }
     });
     const main = el('div'); main.innerHTML = html;   // contenu produit par build.py (ou modifié en ligne)
@@ -409,7 +409,7 @@ function renderArticle(ep) {
     if (o?.html) {
       // sommaire recalculé à partir des intertitres modifiés ; polices choisies dans le texte chargées
       for (const list of [ol, ol2]) list.replaceChildren();
-      main.querySelectorAll('.post h2[id], .post h3[id]').forEach(h => {
+      main.querySelectorAll('.post h2[id]').forEach(h => {   // sans les intertitres h3 (Bap 10/12)
         const c = h.cloneNode(true); c.querySelectorAll('.h-icon').forEach(x => x.remove());
         for (const list of [ol, ol2]) { const li = el('li', h.tagName === 'H3' ? 'sous' : null); const a = el('a', null, c.textContent.trim()); a.href = '#' + ep.slug; a.dataset.anchor = h.id; li.append(a); list.append(li); }
       });
