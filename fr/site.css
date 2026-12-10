@@ -526,6 +526,7 @@ footer{position:relative}
 :is(.post,.abo-accueil) .abo .abo-texte{color:var(--encre-douce);margin:0 0 12px;text-align:left}
 :is(.post,.abo-accueil) .abo .abo-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 :is(.post,.abo-accueil) .abo .abo-champ{flex:1 1 220px;display:block}
+@media (min-width:601px){:is(.post,.abo-accueil) .abo .abo-champ{flex:0 1 24rem}}
 :is(.post,.abo-accueil) .abo input[type=email]{width:100%;box-sizing:border-box;font:400 .95rem/1.2 var(--police-titre);padding:.7em 1.1em;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--encre-douce) 45%,transparent);background:var(--papier-article);color:var(--encre);outline:none}
 :is(.post,.abo-accueil) .abo input[type=email]:focus{border-color:var(--sarcelle)}
 :is(.post,.abo-accueil) .abo .abo-bouton{font:500 .95rem/1.2 var(--police-titre);padding:.75em 1.3em;border-radius:999px;border:0;background:var(--sarcelle);color:var(--papier-article);cursor:pointer;transition:filter .2s}
