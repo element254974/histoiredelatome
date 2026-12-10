@@ -519,7 +519,7 @@ footer{position:relative}
 @media (max-width:600px){.about .coulisses{padding:12px 16px 10px}.about .coulisses .coulisse summary{padding:12px 34px 12px 0}}
 .about .coulisses .coulisse:last-child{border-bottom:0}   /* pas de filet sous la dernière coulisse quand il n'y a pas de « Voir toutes » */
 
-/* abonnement par e-mail (Brevo, Bap 10/12) : encart à part (aside.next.abo-seul) sous « Au prochain numéro » et sur l'accueil, champ et bouton en pilule */
+/* abonnement par email (Brevo, Bap 10/12) : encart à part (aside.next.abo-seul) sous « Au prochain numéro » et sur l'accueil, champ et bouton en pilule */
 :is(.post,.abo-accueil) .abo{text-align:left}
 :is(.post,.abo-accueil) .abo .abo-titre{font:600 .95rem/1.4 var(--police-titre);color:var(--encre);margin:0 0 2px;text-align:left}
 :is(.post,.abo-accueil) .abo .abo-texte{color:var(--encre-douce);margin:0 0 12px;text-align:left}
