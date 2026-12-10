@@ -240,12 +240,17 @@ function renderHome(anchor) {
     grid.append(a);
   });
   view.append(sec);
+  // abonnement sous la grille des épisodes, avant « À propos » (Bap 10/12)
+  { const ab0 = abonnementBloc(null); if (ab0) { const s0 = el('section', 'abo-accueil'); const w0 = el('div', 'wrap'); const bx = el('aside', 'next abo-seul'); bx.append(ab0); w0.append(bx); s0.append(w0); view.append(s0); } }
   // pas de séparateur sous la dernière rangée de vignettes de chaque section (demande de Bap, 4/12)
   const derniereRangee = () => Object.values(grids).forEach(g => {
     const c = [...g.children]; if (!c.length) return; const haut = c.at(-1).offsetTop;
     c.forEach(x => x.classList.toggle('derniere-rangee', Math.abs(x.offsetTop - haut) < 4));
   });
-  requestAnimationFrame(derniereRangee); addEventListener('resize', derniereRangee); addEventListener('load', derniereRangee);
+  requestAnimationFrame(derniereRangee); addEventListener('load', derniereRangee);
+  // iPhone : après une rotation, « resize » arrive avant la nouvelle mise en page → on recalcule quand la grille change vraiment de taille, et encore un peu après
+  addEventListener('resize', () => { derniereRangee(); setTimeout(derniereRangee, 250); });
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => derniereRangee()); Object.values(grids).forEach(g => ro.observe(g)); }
 
   const ab = el('section', 'about'); ab.id = 'a-propos';
   const w3 = el('div', 'wrap'); ab.append(w3);
