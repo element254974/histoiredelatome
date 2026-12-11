@@ -581,7 +581,8 @@
     "court": "Création du\nCEN et BEG",
     "date": "1954-11",
     "texte": "En novembre naît le Comité des explosifs nucléaires (CEN), puis le 29 décembre le Bureau d’études générales (BEG) du CEA. Leur mission secrète : étudier une arme au plutonium. Officiellement, rien n’est décidé.",
-    "titre": "Le CEA étudie la bombe en secret"
+    "titre": "Le CEA étudie la bombe en secret",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -589,7 +590,8 @@
     "court": "1ᵉʳ protocole\nArmées-CEA",
     "date": "1955-05-20",
     "texte": "Sur leur budget, les armées financent une troisième pile, une usine d’extraction du plutonium et un navire à propulsion nucléaire. Le tout dans le plus grand secret.",
-    "titre": "Les armées financent le CEA en secret"
+    "titre": "Les armées financent le CEA en secret",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -597,7 +599,8 @@
     "court": "Divergence de G1",
     "date": "1956-01-05",
     "texte": "À Marcoule, le réacteur G1 diverge. Sa mission : produire une dizaine de kilogrammes de plutonium par an. De quoi nourrir de grandes ambitions.",
-    "titre": "Le réacteur G1 diverge à Marcoule"
+    "titre": "Le réacteur G1 diverge à Marcoule",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -605,7 +608,8 @@
     "court": "2ᵉ protocole\nArmées-CEA",
     "date": "1956-11-30",
     "texte": "Le CEA fabriquera un prototype d’arme atomique et réalisera les explosions expérimentales. Les armées assureront la logistique. La bombe est en marche.",
-    "titre": "Le CEA est chargé de construire la bombe"
+    "titre": "Le CEA est chargé de construire la bombe",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -613,7 +617,8 @@
     "court": "Création du CSEM",
     "date": "1957-07-15",
     "texte": "L’armée crée le Centre saharien d’expérimentations militaires (CSEM), près de Reggane. Il accueillera bientôt un champ de tir pour une arme qui n’existe pas encore.",
-    "titre": "L’armée installe son centre d’essais au Sahara"
+    "titre": "L’armée installe son centre d’essais au Sahara",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -621,7 +626,8 @@
     "court": "Décision de l’essai",
     "date": "1958-04-11",
     "texte": "Le président du Conseil Félix Gaillard signe l’ordre de préparer un essai nucléaire pour le début de 1960. Le compte à rebours est lancé.",
-    "titre": "Félix Gaillard lance la préparation du premier essai nucléaire"
+    "titre": "Félix Gaillard lance la préparation du premier essai nucléaire",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -629,7 +635,8 @@
     "court": "Lingot de plutonium",
     "date": "1959-02-20",
     "texte": "Le CEA obtient son premier lingot de plutonium métallique. L’obtention de la matière première pour la bombe est en bonne voie.",
-    "titre": "Le CEA obtient son premier lingot de plutonium"
+    "titre": "Le CEA obtient son premier lingot de plutonium",
+    "suspense": true
    },
    {
     "affiche": true,
@@ -637,10 +644,12 @@
     "court": "Gerboise bleue",
     "date": "1960-02-13",
     "texte": "À Reggane, dans le Sahara, l’essai Gerboise bleue libère quelque 70 kilotonnes. « Hourra pour la France ! », télégraphie de Gaulle. La France devient la quatrième puissance atomique.",
-    "titre": "La France fait exploser sa première bombe"
+    "titre": "La France fait exploser sa première bombe",
+    "suspense": true
    }
   ],
-  "version": 2
+  "version": 2,
+  "suspense_texte": "La suite dans un prochain épisode…"
  },
  "episodes_titre": "Les épisodes",
  "apropos_titre": "À propos",

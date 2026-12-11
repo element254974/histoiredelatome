@@ -331,59 +331,68 @@
     "court": "CEN and BEG created",
     "titre": "The CEA secretly studies the bomb",
     "texte": "In November the Nuclear Explosives Committee (CEN) is born, followed on 29 December by the CEA’s General Studies Bureau (BEG). Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1955-05-20",
     "court": "1st protocol\nArmy–CEA",
     "titre": "The armed forces secretly fund the CEA",
     "texte": "Out of their own budget, the armed forces fund a third pile, a plutonium extraction plant and a nuclear-powered ship. All in the utmost secrecy.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1956-01-05",
     "court": "G1 goes critical",
     "titre": "The G1 reactor goes critical at Marcoule",
     "texte": "At Marcoule, the G1 reactor reaches criticality. Its mission: to produce some ten kilograms of plutonium a year. Enough to fuel great ambitions.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1956-11-30",
     "court": "2nd protocol\nArmy–CEA",
     "titre": "The CEA is tasked with building the bomb",
     "texte": "The CEA will build a prototype atomic weapon and carry out the experimental explosions. The armed forces will handle logistics. The bomb is under way.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1957-07-15",
     "court": "CSEM created",
     "titre": "The army sets up its test centre in the Sahara",
     "texte": "The army sets up the Saharan Military Experiments Centre (CSEM) near Reggane. It will soon host a test range for a weapon that does not yet exist.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1958-04-11",
     "court": "Test decided",
     "titre": "Félix Gaillard sets preparations for the first nuclear test in motion",
     "texte": "President of the Council Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1959-02-20",
     "court": "Plutonium ingot",
     "titre": "The CEA obtains its first plutonium ingot",
     "texte": "The CEA obtains its first ingot of plutonium metal. It is well on the way to securing the raw material for the bomb.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    },
    {
     "date": "1960-02-13",
     "court": "Gerboise Bleue",
     "titre": "France detonates its first bomb",
     "texte": "At Reggane, in the Sahara, the Gerboise Bleue test releases some 70 kilotons. “Hurrah for France!” de Gaulle cables. France becomes the world’s fourth atomic power.",
-    "affiche": true
+    "affiche": true,
+    "suspense": true
    }
   ],
-  "version": 2
+  "version": 2,
+  "suspense_texte": "To be revealed in a coming episode…"
  },
  "episodes_titre": "The episodes",
  "apropos_titre": "About",

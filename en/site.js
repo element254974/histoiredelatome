@@ -477,6 +477,10 @@ function drawFrise(box, det, cap) {
     const c = el('div', 'fd-card');
     c.append(el('span', 'fd-date', dateFr(e.date)), el('b', null, typo(e.titre || e.court || '')));
     if (e.texte) c.append(el('p', null, typo(e.texte)));
+    if (e.suspense) { // événement d'un épisode à paraître : encart flouté, pour le suspense (Bap 11/12). Retirer « suspense » à la parution.
+      c.classList.add('fd-suspense'); [...c.children].slice(1).forEach(x => { x.classList.add('fd-flou'); x.setAttribute('aria-hidden', 'true'); });
+      c.append(el('p', 'fd-suite', typo(SITE.frise?.suspense_texte || '…')));
+    }
     const ep = e.article && EPS.find(x => x.slug === e.article);
     if (ep) { const a = el('a', null, `${ep.numero}: ${ep.title} →`); a.href = '#' + ep.slug; c.append(a); }
     else if (e.article && SITE.episodes_fr?.[e.article]) { const x = SITE.episodes_fr[e.article]; const a = el('a', null, `${x.numero}: ${x.title} (in French) →`); a.href = '/fr/' + e.article + '/'; a.hreflang = 'fr'; c.append(a); }

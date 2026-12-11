@@ -610,3 +610,5 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 @keyframes rch-flash{0%,35%{background:color-mix(in srgb,var(--moutarde) 35%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--moutarde) 35%,transparent)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
 @media (max-width:600px){.rch-on .rch{top:0!important;bottom:0;max-height:none}.rch-in{padding-top:12px}.rch-ligne input{font-size:1.1rem}.rch-btn{margin-left:0}}
 .frise-ev>.fe-nom{white-space:pre-line}   /* retour à la ligne voulu dans une étiquette de la frise (Bap 11/12) */
+.fd-card .fd-flou{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}   /* événements d’un épisode à paraître (Bap 11/12) */
+.fd-card .fd-suite{margin:8px 0 0;color:var(--h-accent);font-weight:500;opacity:1}
