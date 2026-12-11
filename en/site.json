@@ -32,7 +32,7 @@
    },
    {
     "date": "1911",
-    "court": "Atomic nucleus",
+    "court": "Atomic\nnucleus",
     "titre": "Rutherford discovers the atomic nucleus",
     "article": "a-new-era",
     "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
@@ -40,7 +40,7 @@
    },
    {
     "date": "1920",
-    "court": "Neutron imagined",
+    "court": "Neutron\nimagined",
     "titre": "Rutherford imagines the neutron",
     "texte": "Ernest Rutherford supposes that the nucleus harbours a particle with no electric charge. It still has to be found: it will elude physicists for twelve years.",
     "article": "a-new-era",
