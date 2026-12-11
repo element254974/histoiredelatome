@@ -10,7 +10,6 @@
     "date": "1895-11-08",
     "court": "X-rays",
     "titre": "Röntgen discovers X-rays",
-    "article": "a-new-era",
     "texte": "In his laboratory in Würzburg, Wilhelm Röntgen discovers an unknown radiation that passes through matter. His most famous radiograph? His wife’s hand, wedding ring and all.",
     "affiche": true
    },
@@ -18,15 +17,13 @@
     "date": "1896-03-01",
     "court": "Natural radioactivity",
     "titre": "Becquerel discovers natural radioactivity",
-    "article": "a-new-era",
-    "texte": "A cloudy sky thwarts Henri Becquerel’s experiment. Yet his uranium salts, put away in a drawer, still leave their mark on the photographic plate. They radiate all by themselves…",
+    "texte": "With no sunshine to “activate” his uranium salts, Henri Becquerel puts them away in a drawer, on a photographic plate. Yet the plate is exposed: uranium radiates on its own!",
     "affiche": true
    },
    {
     "date": "1897-04-30",
     "court": "Electron",
     "titre": "Thomson discovers the electron",
-    "article": "a-new-era",
     "texte": "While studying cathode rays, Joseph John Thomson identifies the electron. The atom, once thought indivisible, therefore contains particles smaller than itself.",
     "affiche": true
    },
@@ -34,7 +31,6 @@
     "date": "1911-03-07",
     "court": "Atomic\nnucleus",
     "titre": "Rutherford discovers the atomic nucleus",
-    "article": "a-new-era",
     "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
     "affiche": true
    },
@@ -43,7 +39,6 @@
     "court": "Neutron\nimagined",
     "titre": "Rutherford imagines the neutron",
     "texte": "Ernest Rutherford supposes that the nucleus harbours a particle with no electric charge. It still has to be found: it will elude physicists for twelve years.",
-    "article": "a-new-era",
     "affiche": true
    },
    {
@@ -207,11 +202,11 @@
     "texte": "France signs the armistice. On the BBC, de Gaulle gives a new speech, the one whose recording survives, often mistaken for the Appeal of 18 June."
    },
    {
-    "date": "1940-12-14",
+    "date": "1941-02-24",
     "court": "Element 94",
-    "titre": "Seaborg, Kennedy and Wahl produce element 94",
+    "titre": "Element 94 is identified",
     "article": "beyond-the-known-world",
-    "texte": "At Berkeley, Glenn Seaborg, Joseph Kennedy and Arthur Wahl bombard uranium with deuterons. Hidden in their sample is an element never seen before.",
+    "texte": "On the night of 23 to 24 February, Arthur Wahl achieves the decisive oxidation. Element 94 is identified. It will be called plutonium, and its symbol hides a joke.",
     "affiche": true
    },
    {
@@ -332,7 +327,8 @@
     "titre": "The CEA secretly studies the bomb",
     "texte": "In November the Nuclear Explosives Committee (CEN) is born, followed on 29 December by the CEA’s General Studies Bureau (BEG). Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
     "affiche": true,
-    "suspense": true
+    "suspense": true,
+    "fin": "1954-12"
    },
    {
     "date": "1955-05-20",
@@ -392,7 +388,8 @@
    }
   ],
   "version": 2,
-  "suspense_texte": "To be revealed in a coming episode…"
+  "suspense_texte": "To be revealed in a coming episode…",
+  "centre": "1939-05-01"
  },
  "episodes_titre": "The episodes",
  "apropos_titre": "About",

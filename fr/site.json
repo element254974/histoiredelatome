@@ -9,7 +9,6 @@
   "evenements": [
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Rayons X",
     "date": "1895-11-08",
     "texte": "Dans son laboratoire de Wurtzbourg, Wilhelm Röntgen découvre un rayonnement inconnu qui traverse la matière. Sa radiographie la plus célèbre ? La main de son épouse, alliance comprise.",
@@ -17,15 +16,13 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Radioactivité naturelle",
     "date": "1896-03-01",
-    "texte": "Un ciel trop nuageux contrarie l’expérience d’Henri Becquerel. Ses sels d’uranium, rangés dans un tiroir, impressionnent pourtant la plaque photographique. Ils rayonnent tout seuls…",
+    "texte": "Faute de soleil pour « activer » ses sels d’uranium, Henri Becquerel les range dans un tiroir, sur une plaque photographique. La plaque est pourtant impressionnée : l’uranium rayonne tout seul !",
     "titre": "Becquerel découvre la radioactivité naturelle"
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Électron",
     "date": "1897-04-30",
     "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome, que l’on croyait indivisible, renferme donc des particules plus petites que lui.",
@@ -33,7 +30,6 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Noyau\natomique",
     "date": "1911-03-07",
     "texte": "Envoyées sur une mince feuille d’or, quelques particules alpha rebondissent. Ernest Rutherford en tire une conclusion vertigineuse : la masse de l’atome tient dans un minuscule noyau.",
@@ -41,7 +37,6 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Neutron\nimaginé",
     "date": "1920-06-03",
     "texte": "Ernest Rutherford suppose que le noyau abrite une particule sans charge électrique. Encore faut-il la trouver : elle se dérobera pendant douze ans.",
@@ -344,7 +339,7 @@
     "titre": "L’armistice est signé"
    },
    {
-    "affiche": true,
+    "affiche": false,
     "article": "au-dela-du-monde-connu",
     "court": "Élément 94",
     "date": "1940-12-14",
@@ -352,12 +347,12 @@
     "titre": "Seaborg, Kennedy et Wahl produisent l’élément 94"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "au-dela-du-monde-connu",
-    "court": "Plutonium identifié",
+    "court": "Élément 94",
     "date": "1941-02-24",
     "texte": "Dans la nuit du 23 au 24 février, Arthur Wahl réussit l’oxydation décisive. L’élément 94 est identifié. Il s’appellera plutonium, et son symbole cache une blague.",
-    "titre": "Identification de l’élément 94"
+    "titre": "L’élément 94 est identifié"
    },
    {
     "affiche": true,
@@ -582,7 +577,8 @@
     "date": "1954-11",
     "texte": "En novembre naît le Comité des explosifs nucléaires (CEN), puis le 29 décembre le Bureau d’études générales (BEG) du CEA. Leur mission secrète : étudier une arme au plutonium. Officiellement, rien n’est décidé.",
     "titre": "Le CEA étudie la bombe en secret",
-    "suspense": true
+    "suspense": true,
+    "fin": "1954-12"
    },
    {
     "affiche": true,
@@ -649,7 +645,8 @@
    }
   ],
   "version": 2,
-  "suspense_texte": "La suite dans un prochain épisode…"
+  "suspense_texte": "La suite dans un prochain épisode…",
+  "centre": "1939-05-01"
  },
  "episodes_titre": "Les épisodes",
  "apropos_titre": "À propos",
