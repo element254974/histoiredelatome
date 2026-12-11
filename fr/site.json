@@ -55,7 +55,7 @@
     "article": "une-nouvelle-ere",
     "court": "Neutron identifié",
     "date": "1932-02-17",
-    "texte": "À Cambridge, James Chadwick perce le secret du rayonnement de Bothe et Becker : c’est le neutron, cette particule neutre imaginée douze ans plus tôt par Rutherford.",
+    "texte": "À Cambridge, James Chadwick perce le secret du rayonnement de Bothe et Becker : c’est le neutron, cette particule neutre imaginée douze ans plus tôt par Rutherford, son mentor.",
     "titre": "Chadwick découvre le neutron"
    },
    {
@@ -63,7 +63,7 @@
     "article": "une-nouvelle-ere",
     "court": "Radioactivité artificielle",
     "date": "1934-01-15",
-    "texte": "En bombardant de l’aluminium avec des particules alpha, Irène Curie et Frédéric Joliot fabriquent un isotope radioactif du phosphore, inconnu dans la nature. Le Nobel de chimie suivra en 1935.",
+    "texte": "En bombardant de l’aluminium avec des particules alpha, Irène Curie et Frédéric Joliot fabriquent un isotope radioactif du phosphore, inconnu dans la nature. Le prix Nobel de chimie suivra en 1935.",
     "titre": "Irène Curie et Frédéric Joliot découvrent la radioactivité artificielle"
    },
    {
@@ -95,7 +95,7 @@
     "article": "une-nouvelle-ere",
     "court": "Fission nucléaire",
     "date": "1938-12-22",
-    "texte": "La revue Naturwissenschaften reçoit un article d’Otto Hahn et Fritz Strassmann au retentissement immense. Bombardé par des neutrons, l’uranium donne du baryum, un élément bien plus léger. Les deux chimistes eux-mêmes hésitent à y croire.",
+    "texte": "La revue Naturwissenschaften reçoit un article d’Otto Hahn et Fritz Strassmann au retentissement immense. Bombardé par des neutrons, l’uranium donne du baryum, un élément bien plus léger…",
     "titre": "Hahn et Strassmann découvrent la fission nucléaire"
    },
    {
@@ -111,7 +111,7 @@
     "article": "une-nouvelle-ere",
     "court": "Preuve de Joliot",
     "date": "1939-01-30",
-    "texte": "Au Collège de France, Frédéric Joliot recueille les fragments projetés lors de la fission du noyau d’uranium. Il pressent déjà que la fission libère aussi des neutrons.",
+    "texte": "Au Collège de France, Frédéric Joliot recueille les fragments projetés lors de la fission de noyaux d’uranium. Il pressent déjà que la fission libère aussi des neutrons.",
     "titre": "Joliot apporte une preuve physique de la fission"
    },
    {
@@ -127,7 +127,7 @@
     "article": "une-nouvelle-ere",
     "court": "Meitner et Frisch",
     "date": "1939-02-11",
-    "texte": "Dans Nature, Lise Meitner et son neveu Otto Frisch expliquent le phénomène : le noyau d’uranium se scinde en deux en libérant une énergie considérable. Pour le nommer, ils empruntent un mot à la biologie : « fission ».",
+    "texte": "Lise Meitner et son neveu Otto Frisch expliquent le phénomène : le noyau d’uranium se scinde en deux en libérant une énergie considérable. Pour le nommer, ils empruntent un mot à la biologie : « fission ».",
     "titre": "Lise Meitner et Otto Frisch interprètent la fission"
    },
    {
@@ -135,7 +135,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Neutrons libérés",
     "date": "1939-03-18",
-    "texte": "Hans Halban, Frédéric Joliot et Lew Kowarski montrent dans Nature que la fission libère des neutrons. Chacun peut provoquer une nouvelle fission : la réaction en chaîne n’est plus un rêve.",
+    "texte": "Hans Halban, Frédéric Joliot et Lew Kowarski montrent que la fission libère des neutrons. Chacun peut provoquer une nouvelle fission : la réaction en chaîne n’est plus un rêve.",
     "titre": "La fission libère des neutrons"
    },
    {
@@ -207,7 +207,7 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Eau lourde de Norvège",
     "date": "1940-03-12",
-    "texte": "Jacques Allier rapporte en France l’eau lourde de la Norsk Hydro. Les Allemands la convoitent : le vol qu’il avait fait mine de prendre est dérouté sur Hambourg.",
+    "texte": "Jacques Allier rapporte en France l’eau lourde de la Norsk Hydro, au nez et à la barbe des Allemands qui la convoitent. La France remporte la première bataille de l’eau lourde.",
     "titre": "L’eau lourde norvégienne quitte Oslo"
    },
    {
@@ -263,7 +263,7 @@
     "article": "au-dela-du-monde-connu",
     "court": "Élément 93",
     "date": "1940-05-27",
-    "texte": "À Berkeley, Edwin McMillan et Philip Abelson identifient enfin un élément plus lourd que l’uranium : l’élément 93. La quête des transuraniens, lancée en 1934, aboutit.",
+    "texte": "À Berkeley, Edwin McMillan et Philip Abelson identifient un élément plus lourd que l’uranium : l’élément 93. La quête des transuraniens, lancée en 1934, aboutit enfin.",
     "titre": "McMillan et Abelson découvrent l’élément 93"
    },
    {
@@ -295,8 +295,8 @@
     "article": "des-bagages-radioactifs",
     "court": "Mise à l’abri de l’uranium",
     "date": "1940-06-17",
-    "texte": "Muni d’un ordre de mission pour le Royaume-Uni, Serge Gorodetzky embarque pourtant pour Casablanca avec 130 caisses d’uranium. Les Allemands ne les trouveront jamais.",
-    "titre": "Les 130 caisses d’uranium quittent Bordeaux"
+    "texte": "Serge Gorodetzky embarque à bord d’un navire en partance pour le Maroc avec 130 caisses d’une matière stratégique. Les Allemands ne les trouveront jamais.",
+    "titre": "Les 130 caisses d’une matière stratégique quittent Bordeaux"
    },
    {
     "affiche": false,
@@ -311,7 +311,7 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Mise à l’abri de l’eau lourde",
     "date": "1940-06-18",
-    "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde, soit tout le stock mondial. Le navire se dirige vers le Royaume-Uni.",
+    "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde, soit tout le stock mondial. Direction le Royaume-Uni.",
     "titre": "Les 26 bidons d’eau lourde quittent Bordeaux"
    },
    {
@@ -335,7 +335,7 @@
     "article": "la-bataille-de-france",
     "court": "Armistice",
     "date": "1940-06-22",
-    "texte": "La France signe l’armistice. À la BBC, de Gaulle prononce un nouveau discours, celui dont on garde l’enregistrement, souvent confondu avec l’appel du 18 juin.",
+    "texte": "La France du maréchal Pétain signe l’armistice. À la BBC, de Gaulle prononce un nouveau discours, celui dont on garde l’enregistrement, souvent confondu avec l’appel du 18 juin.",
     "titre": "L’armistice est signé"
    },
    {
@@ -351,8 +351,8 @@
     "article": "au-dela-du-monde-connu",
     "court": "Élément 94",
     "date": "1941-02-24",
-    "texte": "Dans la nuit du 23 au 24 février, Arthur Wahl réussit l’oxydation décisive. L’élément 94 est identifié. Il s’appellera plutonium, et son symbole cache une blague.",
-    "titre": "L’élément 94 est identifié"
+    "texte": "À Berkeley, dans la nuit du 23 au 24 février, Arthur Wahl, étudiant de Glenn Seaborg, réussit l’oxydation décisive. L’élément 94 est identifié. Il s’appellera plutonium, et son symbole cache une blague.",
+    "titre": "Seaborg et Wahl découvrent l’élément 94"
    },
    {
     "affiche": true,
@@ -367,7 +367,7 @@
     "article": "l-ambition-atomique",
     "court": "Divergence de CP-1",
     "date": "1942-12-02",
-    "texte": "Sous les gradins d’un stade de Chicago, la pile CP-1, imaginée par Enrico Fermi, entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde », annonce Arthur Compton dans un message codé.",
+    "texte": "À Chicago, la pile CP-1, imaginée par Enrico Fermi, entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde », annonce Arthur Compton dans un message codé.",
     "titre": "La pile de Fermi diverge"
    },
    {
@@ -389,9 +389,9 @@
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "Hiroshima",
+    "court": "Bombardement de Hiroshima",
     "date": "1945-08-06",
-    "texte": "Une bombe à l’uranium détruit Hiroshima. Trois jours plus tard, une bombe au plutonium frappe Nagasaki. Le monde découvre la puissance de l’atome.",
+    "texte": "Une bombe atomique à l’uranium détruit Hiroshima. Trois jours plus tard, une bombe au plutonium frappe Nagasaki. Le monde découvre la terrible puissance de l’atome.",
     "titre": "Les États-Unis larguent une bombe atomique sur Hiroshima"
    },
    {
@@ -447,7 +447,7 @@
     "article": "des-bagages-radioactifs",
     "court": "Retour de l’uranium",
     "date": "1946-04",
-    "texte": "Après six ans dans une galerie murée, les huit tonnes d’oxyde d’uranium cachées au Maroc reviennent en France. Elles vont enfin servir.",
+    "texte": "Après avoir passé six ans cachées dans une mine marocaine, les huit tonnes d’oxyde d’uranium reviennent en France. Elles vont enfin servir.",
     "titre": "L’uranium caché au Maroc revient en France"
    },
    {
@@ -479,7 +479,7 @@
     "article": "l-ambition-atomique",
     "court": "Gisement de La Crouzille",
     "date": "1948-11-25",
-    "texte": "Les prospecteurs du CEA découvrent à La Crouzille, en Haute-Vienne, le premier gisement d’uranium français. La France ne dépendra plus seulement des stocks d’avant-guerre.",
+    "texte": "Les prospecteurs du CEA découvrent à La Crouzille, en Haute-Vienne, le premier gisement majeur d’uranium français. La France ne dépendra plus seulement des stocks d’avant-guerre.",
     "titre": "Le CEA découvre son premier gisement d’uranium"
    },
    {
