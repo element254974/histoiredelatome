@@ -506,7 +506,7 @@ function drawFrise(box, det, cap) {
     requestAnimationFrame(() => box.classList.toggle('defile', box.scrollWidth > box.clientWidth + 2));
     btns.forEach((b, i) => {
       const g = Math.min(i ? xs[i] - xs[i - 1] : 1e9, i < n - 1 ? xs[i + 1] - xs[i] : 1e9);
-      b.style.left = xs[i] + 'px'; b.style.setProperty('--lmax', Math.max(40, Math.min(240, g * 2 - 14)) + 'px');
+      b.style.left = xs[i] + 'px'; b.style.setProperty('--lmax', Math.max(40, Math.min(240, g * 2 - 6)) + 'px');
     });
   };
   layout(); const ro = new ResizeObserver(layout); ro.observe(box); cleanup.push(() => ro.disconnect());
