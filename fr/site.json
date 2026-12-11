@@ -4,7 +4,7 @@
  "devise": "Ce jour-là, des atomes ont écrit l'histoire.",
  "intro": "Cette série retrace l'extraordinaire histoire de l'énergie nucléaire à travers les femmes et les hommes qui l'ont façonnée. Un modeste hommage aux scientifiques visionnaires, aux citoyens courageux, à toutes celles et ceux qui ont marqué l'histoire de l'atome.",
  "frise": {
-  "titre": "L’aventure atomique en quelques dates",
+  "titre": "L’aventure atomique en dates",
   "_note": "Catalogue des événements. affiche : true = visible sur la frise, false = gardé dans le catalogue mais masqué. date : AAAA, AAAA-MM ou AAAA-MM-JJ ; court : étiquette sur la frise ; article : épisode lié (facultatif). Modifiable en ligne (mode édition > Frise).",
   "evenements": [
    {
@@ -85,7 +85,7 @@
     "court": "Géniale intuition",
     "date": "1934-09",
     "titre": "Ida Noddack entrevoit la fission",
-    "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack conteste Fermi : le noyau d’uranium pourrait se briser en plusieurs fragments. Personne ne la prend au sérieux."
+    "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack a l’intuition que le noyau d’uranium pourrait, après avoir été bombardé par des neutrons, se briser en plusieurs fragments. Personne ne la prend au sérieux."
    },
    {
     "affiche": true,
