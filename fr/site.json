@@ -583,7 +583,7 @@
    {
     "affiche": true,
     "article": "",
-    "court": "1ᵉʳ protocole\nArmées-CEA",
+    "court": "1ᵉʳ protocole\narmées-CEA",
     "date": "1955-05-20",
     "texte": "Sur leur budget, les armées financent une troisième pile, une usine d’extraction du plutonium et un navire à propulsion nucléaire. Le tout dans le plus grand secret.",
     "titre": "Les armées financent le CEA en secret",
@@ -592,7 +592,7 @@
    {
     "affiche": true,
     "article": "",
-    "court": "Divergence de G1",
+    "court": "Divergence\nde G1",
     "date": "1956-01-05",
     "texte": "À Marcoule, le réacteur G1 diverge. Sa mission : produire une dizaine de kilogrammes de plutonium par an. De quoi nourrir de grandes ambitions.",
     "titre": "Le réacteur G1 diverge à Marcoule",
@@ -601,7 +601,7 @@
    {
     "affiche": true,
     "article": "",
-    "court": "2ᵉ protocole\nArmées-CEA",
+    "court": "2ᵉ protocole\narmées-CEA",
     "date": "1956-11-30",
     "texte": "Le CEA fabriquera un prototype d’arme atomique et réalisera les explosions expérimentales. Les armées assureront la logistique. La bombe est en marche.",
     "titre": "Le CEA est chargé de construire la bombe",
