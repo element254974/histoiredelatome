@@ -200,7 +200,7 @@ const RCH = { idx: null, prom: null, ouvert: false };
 const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
 const RCH_SEL = 'h2, h3, p, li, figcaption, blockquote, summary';
 function rchBlocs(racine) { return [...racine.querySelectorAll(RCH_SEL)].filter(b => !b.closest('.sources, nav, .partage-ligne, .contact-ligne, aside') && !b.parentElement.closest('p, li, figcaption, blockquote')); }
-function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, sup').forEach(x => x.remove()); c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
+function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, sup').forEach(x => x.remove()); c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('.kicker').forEach(x => x.after(' · '));   /* « Pour les Curie-eux · Vous avez dit… » (Bap 11/12) */ c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
 function rchIndex() {
   if (RCH.prom) return RCH.prom;
   return RCH.prom = Promise.all(EPS.filter(e => !e.pending).map(ep => {
