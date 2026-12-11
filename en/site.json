@@ -399,7 +399,13 @@
   "partage_x": "Share on X",
   "partage_natif": "Share",
   "partage_email_objet": "Worth a read: “{titre}”",
-  "partage_email_texte": "I think you’ll enjoy this episode of {serie}: “{titre}”.\n\n{url}"
+  "partage_email_texte": "I think you’ll enjoy this episode of {serie}: “{titre}”.\n\n{url}",
+  "recherche": "Search",
+  "recherche_placeholder": "A name, a place, an idea…",
+  "recherche_aucun": "No results.",
+  "recherche_autres": "+ {n} more passages",
+  "recherche_autre": "+ 1 more passage",
+  "recherche_fermer": "Close search"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",

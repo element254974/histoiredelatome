@@ -706,7 +706,13 @@
   "partage_x": "Partager sur X",
   "partage_natif": "Partager",
   "partage_email_objet": "À lire : « {titre} »",
-  "partage_email_texte": "Je pense que cet épisode d’{serie} va te plaire : « {titre} ».\n\n{url}"
+  "partage_email_texte": "Je pense que cet épisode d’{serie} va te plaire : « {titre} ».\n\n{url}",
+  "recherche": "Rechercher",
+  "recherche_placeholder": "Un nom, un lieu, une notion…",
+  "recherche_aucun": "Aucun résultat.",
+  "recherche_autres": "+ {n} autres passages",
+  "recherche_autre": "+ 1 autre passage",
+  "recherche_fermer": "Fermer la recherche"
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "episodes": [

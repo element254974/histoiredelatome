@@ -579,3 +579,33 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 
 .sources-kicker::after{color:var(--encre)}   /* point entre « Sources » et la devise en noir (Bap 11/12) */
 @media (max-width:600px){.sources summary .devise{display:none}}   /* devise des Sources masquée sur téléphone (Bap 11/12) */
+
+/* recherche (proposition, Bap 11/12) : loupe dans l'en-tête, panneau sous l'en-tête, résultats par épisode */
+.rch-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin-left:6px;border:0;border-radius:50%;background:none;color:var(--encre-douce);cursor:pointer}
+.rch-btn:hover,.rch-on .rch-btn{color:var(--sarcelle);background:color-mix(in srgb,var(--sarcelle) 10%,transparent)}
+.rch-btn svg,.rch-loupe svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.rch,.rch-voile{display:none}
+.rch-on .rch{display:block;position:fixed;left:0;right:0;z-index:60;background:var(--papier);border-bottom:1px solid color-mix(in srgb,var(--encre) 12%,transparent);box-shadow:0 14px 30px rgba(0,0,0,.12);max-height:min(72vh,640px);overflow:auto}
+.rch-on .rch-voile{display:block;position:fixed;inset:0;z-index:59;background:rgba(20,24,24,.25)}
+.rch-in{max-width:760px;padding-top:18px;padding-bottom:22px}
+.rch-ligne{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--sarcelle);padding-bottom:6px}
+.rch-loupe{color:var(--sarcelle);display:inline-flex}
+.rch-ligne input{flex:1;min-width:0;border:0;background:none;font:400 1.25rem var(--police-titre);color:var(--encre);padding:6px 0;outline:none}
+.rch-ligne input::-webkit-search-cancel-button{display:none}
+.rch-x{border:0;background:none;font:300 1.8rem/1 var(--police-titre);color:var(--encre-douce);cursor:pointer;padding:0 4px}
+.rch-liste{margin-top:6px}
+.rch-groupe{padding:14px 0 4px;border-bottom:1px solid color-mix(in srgb,var(--encre) 10%,transparent)}
+.rch-groupe:last-child{border-bottom:0}
+.rch-ep{margin:0 0 6px;font:600 .78rem var(--police-titre);letter-spacing:.06em;text-transform:uppercase;color:var(--tomate)}
+.rch-sep{margin:0 .55em;color:var(--encre);font-weight:700}
+.rch-ep .rch-titre{color:var(--encre);letter-spacing:.02em}
+.rch-res{display:block;padding:8px 10px;margin:0 -10px;border-radius:var(--rayon);text-decoration:none;color:var(--encre)}
+.rch-res:hover,.rch-res:focus-visible{background:color-mix(in srgb,var(--sarcelle) 8%,transparent);outline:none}
+.rch-sec{display:block;font:500 .85rem var(--police-titre);color:var(--sarcelle);margin-bottom:2px}
+.rch-txt{display:block;font:400 1rem/1.5 var(--police-texte);color:var(--encre-douce)}
+.rch-txt mark{background:color-mix(in srgb,var(--moutarde) 45%,transparent);color:var(--encre);border-radius:2px;padding:0 1px}
+.rch-plus{display:block;margin:2px 0 8px;padding:0;border:0;background:none;cursor:pointer;font:400 .85rem var(--police-titre);color:var(--sarcelle);text-decoration:underline;text-underline-offset:3px}
+.rch-vide{margin:18px 0 4px;font:400 1rem var(--police-titre);color:var(--encre-douce)}
+.rch-trouve{animation:rch-flash 2.6s ease-out}
+@keyframes rch-flash{0%,35%{background:color-mix(in srgb,var(--moutarde) 35%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--moutarde) 35%,transparent)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media (max-width:600px){.rch-on .rch{top:0!important;bottom:0;max-height:none}.rch-in{padding-top:12px}.rch-ligne input{font-size:1.1rem}.rch-btn{margin-left:0}}
