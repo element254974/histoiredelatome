@@ -18,17 +18,17 @@
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Radioactivité",
+    "court": "Radioactivité naturelle",
     "date": "1896",
     "texte": "Un ciel trop nuageux contrarie l’expérience d’Henri Becquerel. Ses sels d’uranium, rangés dans un tiroir, impressionnent pourtant la plaque photographique. Ils rayonnent tout seuls…",
-    "titre": "Becquerel découvre la radioactivité"
+    "titre": "Becquerel découvre la radioactivité naturelle"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Électron",
     "date": "1897",
-    "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome, que l’on croyait insécable, renferme donc des particules plus petites que lui.",
+    "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome renferme donc des particules plus petites que lui.",
     "titre": "Thomson découvre l’électron"
    },
    {
@@ -40,7 +40,7 @@
     "titre": "Rutherford découvre le noyau atomique"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Neutron imaginé",
     "date": "1920",
@@ -48,17 +48,17 @@
     "titre": "Rutherford imagine le neutron"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Bothe et Becker",
     "date": "1930",
     "texte": "Walther Bothe et Herbert Becker bombardent du béryllium avec des particules alpha. Il en sort un rayonnement très pénétrant… qu’ils prennent pour des rayons gamma.",
-    "titre": "Le mystérieux rayonnement de Bothe et Becker"
+    "titre": "Bothe et Becker observent un rayonnement mystérieux"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Neutron",
+    "court": "Neutron identifié",
     "date": "1932-02",
     "texte": "À Cambridge, James Chadwick perce le secret du rayonnement de Bothe et Becker : c’est le neutron, cette particule neutre imaginée douze ans plus tôt par Rutherford.",
     "titre": "Chadwick découvre le neutron"
@@ -66,26 +66,34 @@
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
+    "court": "Radioactivité artificielle",
+    "date": "1934-01",
+    "texte": "En bombardant de l’aluminium avec des particules alpha, Irène Curie et Frédéric Joliot fabriquent un isotope radioactif du phosphore, inconnu dans la nature. Le Nobel de chimie suivra en 1935.",
+    "titre": "Irène Curie et Frédéric Joliot créent la radioactivité artificielle"
+   },
+   {
+    "affiche": true,
+    "article": "une-nouvelle-ere",
     "court": "Expériences de Fermi",
-    "date": "1934",
-    "texte": "À Rome, Enrico Fermi bombarde un à un les éléments avec des neutrons. Avec l’uranium, il croit créer des éléments nouveaux. Il vient en réalité de frôler une découverte bien plus grande.",
+    "date": "1934-03",
+    "texte": "À Rome, Enrico Fermi bombarde un à un les éléments avec des neutrons. Avec l’uranium, il pense créer de nouveaux éléments. Il vient en réalité de frôler une découverte bien plus grande.",
     "titre": "Fermi bombarde la matière avec des neutrons"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Radioactivité artificielle",
-    "date": "1934-01",
-    "texte": "En bombardant de l’aluminium avec des particules alpha, Irène et Frédéric Joliot-Curie fabriquent un élément radioactif qui n’existe pas dans la nature. Le Nobel de chimie suivra en 1935.",
-    "titre": "Les Joliot-Curie créent la radioactivité artificielle"
+    "court": "Ida Noddack",
+    "date": "1934-09",
+    "titre": "Ida Noddack entrevoit la fission",
+    "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack conteste Fermi : le noyau d’uranium pourrait se briser en gros fragments. Personne ne la prend au sérieux."
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Nobel de Fermi",
-    "date": "1938-12",
-    "texte": "Enrico Fermi reçoit le Nobel à Stockholm pour ses travaux sur les neutrons. Il ne rentrera pas en Italie : avec sa famille, il file vers les États-Unis.",
-    "titre": "Prix Nobel de physique pour Enrico Fermi"
+    "date": "1938-12-10",
+    "texte": "Enrico Fermi reçoit le Nobel à Stockholm pour ses travaux sur les neutrons et la supposée découverte de transuraniens. Il ne rentrera pas en Italie : avec sa famille, il file vers les États-Unis.",
+    "titre": "Fermi reçoit le Nobel de physique"
    },
    {
     "affiche": true,
@@ -93,7 +101,7 @@
     "court": "Fission nucléaire",
     "date": "1938-12-22",
     "texte": "La revue Naturwissenschaften reçoit l’article d’Otto Hahn et Fritz Strassmann. Bombardé par des neutrons, l’uranium donne du baryum, bien plus léger. Les deux chimistes eux-mêmes hésitent à y croire.",
-    "titre": "Hahn et Strassmann découvrent la fission"
+    "titre": "Hahn et Strassmann découvrent la fission nucléaire"
    },
    {
     "affiche": false,
@@ -108,8 +116,8 @@
     "article": "une-nouvelle-ere",
     "court": "Preuve de Joliot",
     "date": "1939-01-30",
-    "texte": "Au Collège de France, Frédéric Joliot détecte les fragments projetés lors de l’éclatement du noyau d’uranium.",
-    "titre": "Joliot apporte la preuve physique de la fission"
+    "texte": "Au Collège de France, Frédéric Joliot recueille les fragments projetés lors de l’éclatement du noyau d’uranium. Il pressent déjà que la fission libère aussi des neutrons.",
+    "titre": "Joliot apporte une preuve physique de la fission"
    },
    {
     "affiche": true,
@@ -120,7 +128,7 @@
     "titre": "Leo Szilard écrit à Joliot"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Meitner et Frisch",
     "date": "1939-02-11",
@@ -157,7 +165,7 @@
     "court": "Premier brevet",
     "date": "1939-05-01",
     "texte": "Joliot, Halban, Kowarski et Perrin déposent le premier d’une série de brevets visionnaires. L’énergie nucléaire n’existe encore que sur le papier, mais ses applications y sont déjà.",
-    "titre": "Dépôt des premiers brevets français sur l’énergie nucléaire"
+    "titre": "L’équipe Joliot dépose son premier brevet"
    },
    {
     "affiche": false,
@@ -180,7 +188,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Bohr et Wheeler",
     "date": "1939-09-01",
-    "texte": "Niels Bohr et John Wheeler décrivent le mécanisme de la fission. Leur théorie confirme l’intuition de Bohr : c’est l’uranium 235, isotope rare, qui fissionne avec les neutrons lents.",
+    "texte": "Le jour même où l’Allemagne envahit la Pologne, Niels Bohr et John Wheeler publient le mécanisme de la fission. Ils expliquent pourquoi l’uranium 235, isotope rare, fissionne avec les neutrons lents.",
     "titre": "Bohr et Wheeler publient le mécanisme de la fission"
    },
    {
@@ -196,15 +204,15 @@
     "article": "des-brevets-visionnaires",
     "court": "Mémorandum Frisch-Peierls",
     "date": "1940-03",
-    "texte": "À Birmingham, Otto Frisch et Rudolf Peierls démontrent dans un mémorandum secret qu’une bombe à l’uranium 235 est réalisable.",
-    "titre": "Le mémorandum Frisch-Peierls"
+    "texte": "À Birmingham, Otto Frisch et Rudolf Peierls démontrent dans un mémorandum secret qu’une bombe est réalisable, à condition d’utiliser de l’uranium 235 et non de l’uranium naturel.",
+    "titre": "Frisch et Peierls prouvent que la bombe est possible"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-odyssee-du-moderateur",
     "court": "Eau lourde de Norvège",
     "date": "1940-03-12",
-    "texte": "Jacques Allier rapporte en France l’eau lourde de la Norsk Hydro. Les Allemands la convoitent aussi : un avion leurre est forcé par la Luftwaffe de se poser à Hambourg.",
+    "texte": "Jacques Allier rapporte en France l’eau lourde de la Norsk Hydro. Les Allemands la convoitent : le vol qu’il avait fait mine de prendre est dérouté sur Hambourg.",
     "titre": "L’eau lourde norvégienne quitte Oslo"
    },
    {
@@ -212,7 +220,7 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Norvège envahie",
     "date": "1940-04-09",
-    "texte": "Le Troisième Reich envahit la Norvège et s’empare de l’usine d’eau lourde de Vemork. Trop tard : les précieux bidons sont déjà en France. Pour l’instant…",
+    "texte": "Le Troisième Reich envahit la Norvège. L’usine de Vemork tombera bientôt entre ses mains. Trop tard : les bidons sont déjà en France.",
     "titre": "Invasion de la Norvège"
    },
    {
@@ -229,15 +237,15 @@
     "court": "Bataille de France",
     "date": "1940-05-10",
     "texte": "La « drôle de guerre » prend fin. L’Allemagne attaque à l’Ouest et ses blindés surgissent là où personne ne les attendait : dans les Ardennes.",
-    "titre": "Début de la bataille de France"
+    "titre": "L’Allemagne lance la bataille de France"
    },
    {
     "affiche": false,
     "article": "l-odyssee-du-moderateur",
-    "court": "Percée de Sedan",
+    "court": "Eau lourde évacuée",
     "date": "1940-05-16",
     "texte": "Le front français cède à Sedan. Raoul Dautry prévient Joliot : l’eau lourde doit être mise à l’abri, et vite. Mais où cacher 26 bidons ?",
-    "titre": "La percée de Sedan"
+    "titre": "L’eau lourde quitte Paris"
    },
    {
     "affiche": false,
@@ -256,7 +264,7 @@
     "titre": "L’eau lourde cachée à la prison de Riom"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "au-dela-du-monde-connu",
     "court": "Élément 93",
     "date": "1940-05-27",
@@ -284,7 +292,7 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Ordre de mission",
     "date": "1940-06-16",
-    "texte": "Un ordre de mission, antidaté au 16 juin, charge Halban et Kowarski de poursuivre leurs recherches outre-Manche. Le même jour, le gouvernement Reynaud démissionne.",
+    "texte": "Daté de ce jour mais remis le lendemain à Bordeaux, un ordre de mission charge Halban et Kowarski de poursuivre leurs recherches outre-Manche. Ce 16 juin, le gouvernement Reynaud démissionne.",
     "titre": "Ordre de mission de Halban et Kowarski"
    },
    {
@@ -292,7 +300,7 @@
     "article": "des-bagages-radioactifs",
     "court": "Mise à l’abri de l’uranium",
     "date": "1940-06-17",
-    "texte": "Son ordre de mission l’autorise à gagner le Royaume-Uni. Mais c’est vers Casablanca que Serge Gorodetzky embarque, avec 130 caisses d’uranium dans la cale.",
+    "texte": "Muni d’un ordre de mission pour le Royaume-Uni, Serge Gorodetzky embarque pourtant pour Casablanca avec 130 caisses d’uranium. Les Allemands ne les trouveront jamais.",
     "titre": "Les 130 caisses d’uranium quittent Bordeaux"
    },
    {
@@ -306,7 +314,7 @@
    {
     "affiche": true,
     "article": "l-odyssee-du-moderateur",
-    "court": "Exfiltration de l’eau lourde",
+    "court": "Eau lourde à l’abri",
     "date": "1940-06-18",
     "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde : tout le stock mondial. Le navire descend la Gironde en convoi.",
     "titre": "Halban et Kowarski embarquent sur le Broompark"
@@ -328,12 +336,12 @@
     "titre": "Le Broompark atteint Falmouth"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "la-bataille-de-france",
     "court": "Armistice",
     "date": "1940-06-22",
     "texte": "La France signe l’armistice. À la BBC, de Gaulle prononce un nouveau discours, celui dont on garde l’enregistrement, souvent confondu avec l’appel du 18 juin.",
-    "titre": "Signature de l’armistice"
+    "titre": "L’armistice est signé"
    },
    {
     "affiche": true,
@@ -365,7 +373,7 @@
     "court": "CP-1",
     "date": "1942-12-02",
     "texte": "Sous les gradins d’un stade de Chicago, la pile d’Enrico Fermi entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde. »",
-    "titre": "Divergence de la pile de Fermi"
+    "titre": "La pile de Fermi diverge"
    },
    {
     "affiche": false,
@@ -389,7 +397,7 @@
     "court": "Hiroshima",
     "date": "1945-08-06",
     "texte": "Une bombe à l’uranium détruit Hiroshima. Trois jours plus tard, une bombe au plutonium frappe Nagasaki. Le monde découvre la puissance de l’atome.",
-    "titre": "Bombe atomique sur Hiroshima"
+    "titre": "Les États-Unis larguent la bombe sur Hiroshima"
    },
    {
     "affiche": false,
@@ -413,7 +421,7 @@
     "court": "CEA",
     "date": "1945-10-18",
     "texte": "Le général de Gaulle crée par ordonnance le Commissariat à l’énergie atomique. Mission : mettre l’atome au service de la science, de l’industrie et de la défense nationale.",
-    "titre": "Création du Commissariat à l’énergie atomique"
+    "titre": "Le CEA voit le jour"
    },
    {
     "affiche": true,
@@ -421,12 +429,12 @@
     "court": "Dautry et Joliot",
     "date": "1946-01-03",
     "texte": "Raoul Dautry devient administrateur général du CEA, Frédéric Joliot haut-commissaire. Un ministre bâtisseur et un savant communiste : l’attelage tiendra-t-il ?",
-    "titre": "Dautry et Joliot à la tête du CEA"
+    "titre": "Dautry et Joliot prennent la tête du CEA"
    },
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "Départ de de Gaulle",
+    "court": "De Gaulle démissionne",
     "date": "1946-01-20",
     "texte": "Trois mois après avoir créé le CEA, le général de Gaulle démissionne de la présidence du Gouvernement provisoire. Il ne reviendra qu’en 1958.",
     "titre": "Le général de Gaulle quitte le pouvoir"
@@ -440,7 +448,7 @@
     "titre": "Le Comité scientifique choisit sa première pile"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-bagages-radioactifs",
     "court": "Retour de l’uranium",
     "date": "1946-04",
@@ -474,10 +482,10 @@
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "Gisement de la Crouzille",
+    "court": "Gisement de La Crouzille",
     "date": "1948-11-25",
-    "texte": "Les prospecteurs du CEA découvrent à la Crouzille, en Haute-Vienne, le premier gisement d’uranium français. La France ne dépendra plus seulement des stocks d’avant-guerre.",
-    "titre": "Découverte du premier gisement d’uranium"
+    "texte": "Les prospecteurs du CEA découvrent à La Crouzille, en Haute-Vienne, le premier gisement d’uranium français. La France ne dépendra plus seulement des stocks d’avant-guerre.",
+    "titre": "Le CEA découvre son premier gisement d’uranium"
    },
    {
     "affiche": true,
@@ -485,7 +493,7 @@
     "court": "Pile Zoé",
     "date": "1948-12-15",
     "texte": "Au fort de Châtillon, Zoé, la première pile atomique française, diverge. Trois ans après sa création, le CEA tient son premier grand succès.",
-    "titre": "Divergence de la pile Zoé"
+    "titre": "La pile Zoé diverge"
    },
    {
     "affiche": true,
@@ -493,7 +501,7 @@
     "court": "Isolement du plutonium",
     "date": "1949-11-20",
     "texte": "À partir de l’uranium irradié dans Zoé, les chimistes du CEA isolent les premiers milligrammes de plutonium français. Une quantité infime, aux implications immenses.",
-    "titre": "Isolement des premiers milligrammes de plutonium"
+    "titre": "Le CEA isole ses premiers milligrammes de plutonium"
    },
    {
     "affiche": false,
@@ -509,39 +517,39 @@
     "court": "Appel de Stockholm",
     "date": "1950-03-19",
     "texte": "Le Mouvement mondial des partisans de la paix, présidé par Frédéric Joliot, réclame l’interdiction de l’arme atomique. Le haut-commissaire du CEA se retrouve en première ligne.",
-    "titre": "L’Appel de Stockholm"
+    "titre": "Les partisans de la paix lancent l’Appel de Stockholm"
    },
    {
     "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Joliot révoqué",
     "date": "1950-04-28",
-    "texte": "Après sa déclaration du 5 avril, le gouvernement de Georges Bidault démet Frédéric Joliot de ses fonctions de haut-commissaire. Le CEA perd son fondateur scientifique.",
-    "titre": "Frédéric Joliot révoqué"
+    "texte": "Après sa déclaration du 5 avril au congrès du PCF, le gouvernement de Georges Bidault démet Frédéric Joliot de ses fonctions de haut-commissaire. Le CEA perd son fondateur scientifique.",
+    "titre": "Le gouvernement révoque Frédéric Joliot"
    },
    {
-    "affiche": true,
+    "affiche": false,
     "article": "l-ambition-atomique",
     "court": "Francis Perrin",
     "date": "1951-04",
     "texte": "Francis Perrin succède à Frédéric Joliot à la tête scientifique du CEA. Irène Curie, elle, n’est pas reconduite au Comité de l’énergie atomique.",
-    "titre": "Francis Perrin haut-commissaire"
+    "titre": "Francis Perrin devient haut-commissaire"
    },
    {
-    "affiche": true,
+    "affiche": false,
     "article": "l-ambition-atomique",
     "court": "Mort de Dautry",
     "date": "1951-08-21",
     "texte": "Raoul Dautry, administrateur général du CEA depuis sa création, s’éteint. Sa succession va donner au Commissariat un tout nouvel élan.",
-    "titre": "Mort de Raoul Dautry"
+    "titre": "Raoul Dautry s’éteint"
    },
    {
     "affiche": true,
     "article": "l-ambition-atomique",
     "court": "Guillaumat",
     "date": "1951-11-08",
-    "texte": "Proposé par Félix Gaillard, l’ingénieur Pierre Guillaumat, venu de la direction des Carburants, prend la tête du CEA. Le Commissariat va changer d’échelle.",
-    "titre": "Pierre Guillaumat administrateur général du CEA"
+    "texte": "Après la mort de Raoul Dautry, l’ingénieur Pierre Guillaumat, venu de la direction des Carburants, prend la tête du CEA sur proposition de Félix Gaillard. Le Commissariat va changer d’échelle.",
+    "titre": "Pierre Guillaumat prend la tête du CEA"
    },
    {
     "affiche": false,
@@ -557,7 +565,7 @@
     "court": "Plan Gaillard",
     "date": "1952-07-24",
     "texte": "Vincent Auriol promulgue la loi Gaillard, premier plan quinquennal de l’énergie atomique. Au programme : deux réacteurs producteurs de plutonium et une usine pour l’extraire. Du plutonium, mais pour quoi faire ?",
-    "titre": "Promulgation du plan Gaillard"
+    "titre": "Le plan Gaillard devient loi"
    },
    {
     "affiche": false,
@@ -570,10 +578,10 @@
    {
     "affiche": true,
     "article": "",
-    "court": "CEN et BEG",
+    "court": "Comité des explosifs",
     "date": "1954-11-04",
     "texte": "Le Comité des explosifs nucléaires, puis le Bureau d’études générales du CEA voient le jour. Leur mission secrète : étudier une arme au plutonium. Officiellement, rien n’est décidé.",
-    "titre": "Création du CEN et du BEG"
+    "titre": "Le CEA étudie la bombe en secret"
    },
    {
     "affiche": true,
@@ -581,7 +589,7 @@
     "court": "1ᵉʳ protocole",
     "date": "1955-05-20",
     "texte": "Sur leur budget, les armées financent une troisième pile, une usine d’extraction du plutonium et un navire à propulsion nucléaire. Le tout dans le plus grand secret.",
-    "titre": "Premier protocole armées-CEA"
+    "titre": "Les armées financent le CEA en secret"
    },
    {
     "affiche": true,
@@ -589,7 +597,7 @@
     "court": "Divergence de G1",
     "date": "1956-01-05",
     "texte": "À Marcoule, le réacteur G1 diverge. Sa mission : produire une dizaine de kilogrammes de plutonium par an. De quoi nourrir de grandes ambitions.",
-    "titre": "Divergence de G1"
+    "titre": "Le réacteur G1 diverge à Marcoule"
    },
    {
     "affiche": true,
@@ -597,7 +605,7 @@
     "court": "2ᵉ protocole",
     "date": "1956-11-30",
     "texte": "Sur décision du gouvernement, le CEA fabriquera un prototype d’arme nucléaire et réalisera les explosions expérimentales. Les armées assureront la logistique. La bombe n’est plus un tabou.",
-    "titre": "Deuxième protocole armées-CEA"
+    "titre": "Le CEA est chargé de construire la bombe"
    },
    {
     "affiche": true,
@@ -605,7 +613,7 @@
     "court": "Création du CSEM",
     "date": "1957-07-15",
     "texte": "L’armée crée le Centre saharien d’expérimentations militaires, près de Reggane. Il accueillera bientôt un champ de tir pour une arme qui n’existe pas encore.",
-    "titre": "Création du Centre saharien d’expérimentations militaires"
+    "titre": "L’armée installe son centre d’essais au Sahara"
    },
    {
     "affiche": true,
@@ -613,7 +621,7 @@
     "court": "Décision de l’essai",
     "date": "1958-04-11",
     "texte": "Le président du Conseil Félix Gaillard signe l’ordre de préparer un essai nucléaire pour le début de 1960. Le compte à rebours est lancé.",
-    "titre": "Décision du premier essai nucléaire"
+    "titre": "Félix Gaillard ordonne le premier essai nucléaire"
    },
    {
     "affiche": true,
@@ -621,15 +629,15 @@
     "court": "Lingot de plutonium",
     "date": "1959-02-20",
     "texte": "Le CEA obtient son premier lingot de plutonium métallique. La matière première de la bombe est désormais entre ses mains.",
-    "titre": "Premier lingot de plutonium"
+    "titre": "Le CEA obtient son premier lingot de plutonium"
    },
    {
     "affiche": true,
     "article": "",
     "court": "Gerboise bleue",
     "date": "1960-02-13",
-    "texte": "À Reggane, dans le Sahara, la France fait exploser sa première bombe atomique. « Hourra pour la France ! », télégraphie de Gaulle. Elle devient la quatrième puissance nucléaire.",
-    "titre": "Gerboise bleue"
+    "texte": "À Reggane, dans le Sahara, l’essai Gerboise bleue libère quelque 70 kilotonnes. « Hourra pour la France ! », télégraphie de Gaulle. La France devient la quatrième puissance nucléaire.",
+    "titre": "La France fait exploser sa première bombe"
    }
   ],
   "version": 2
