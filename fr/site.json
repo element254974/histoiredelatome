@@ -333,10 +333,10 @@
    {
     "affiche": true,
     "article": "la-bataille-de-france",
-    "court": "Armistice",
+    "court": "Armistice\nde Rethondes",
     "date": "1940-06-22",
     "texte": "La France du maréchal Pétain signe l’armistice. À la BBC, de Gaulle prononce un nouveau discours, celui dont on garde l’enregistrement, souvent confondu avec l’appel du 18 juin.",
-    "titre": "L’armistice est signé"
+    "titre": "Pétain signe l’armistice, de Gaulle refuse la défaite"
    },
    {
     "affiche": false,
