@@ -159,7 +159,7 @@ function boot() {
       if (!$('footer .foot-emb')) { const fe = el('div', 'foot-emb'); fe.innerHTML = '<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31.5" fill="var(--sceau-rouge)"/><circle cx="32" cy="32" r="27" fill="var(--sceau-creme)"/><circle cx="17.60" cy="32.00" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="24.80" cy="44.47" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="24.80" cy="19.53" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="32.00" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="39.20" cy="44.47" r="6.8" fill="var(--sceau-rouge)" stroke="var(--sceau-rouge)" stroke-width="0"/><circle cx="39.20" cy="19.53" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/><circle cx="46.40" cy="32.00" r="6.8" fill="var(--sceau-creme)" stroke="var(--sceau-rouge)" stroke-width="1.6"/></svg>'; // noyau du favicon (Bap 3/12)
         $('#foot').before(fe, el('div', 'wrap foot-titre', typo(s.titre))); } document.title = typo(s.titre);
       window.typoFr?.($('header.bar')); window.typoFr?.($('footer'));
-      route();
+      route(); rchBouton(); rchCible();
     })
     .catch(() => { view.textContent = 'Unable to load the page.'; });
 }
@@ -191,8 +191,120 @@ function route() {
   cleanup.forEach(f => f()); cleanup = []; hidePop(true);
   const slug = ROUTE();
   const ep = EPS.find(e => e.slug === slug);
-  if (ep) renderArticle(ep); else { renderHome(slug); window.typoFr?.(view); }
+  if (ep) { renderArticle(ep); rchCible(); } else { renderHome(slug); window.typoFr?.(view); }
 }
+/* ------------------------------------------------------------ recherche (proposition, Bap 11/12)
+   Loupe dans l'en-tête ; index des textes fabriqué à la première ouverture (articles/<slug>.html) ;
+   résultats par épisode, mot surligné ; clic → le bon paragraphe, surligné un instant. */
+const RCH = { idx: null, prom: null, ouvert: false };
+const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
+const RCH_SEL = 'h2, h3, p, li, figcaption, blockquote, summary';
+function rchBlocs(racine) { return [...racine.querySelectorAll(RCH_SEL)].filter(b => !b.closest('.sources, nav, .partage-ligne, .contact-ligne, aside') && !b.parentElement.closest('p, li, figcaption, blockquote')); }
+function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, sup').forEach(x => x.remove()); c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
+function rchIndex() {
+  if (RCH.prom) return RCH.prom;
+  return RCH.prom = Promise.all(EPS.filter(e => !e.pending).map(ep => {
+    const o = OVR[ep.slug];
+    return (o?.html ? Promise.resolve(sanitize(o.html)) : fetch(`articles/${ep.slug}.html`).then(r => r.ok ? r.text() : '')).then(h => {
+      const d = new DOMParser().parseFromString(h, 'text/html'); let sec = ''; const out = [];
+      rchBlocs(d.body).forEach(b => {
+        const t = rchTexte(b); if (!t) return;
+        if (/^H[23]$/.test(b.tagName)) sec = t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
+        if (t.length < 3) return;
+        out.push({ ep, sec: /^H[23]$/.test(b.tagName) ? '' : sec, t, ...rchNorm(t) });
+      });
+      return out;
+    }).catch(() => []);
+  })).then(r => RCH.idx = r.flat());
+}
+function rchExtrait(it, mots) {
+  let p0 = it.n.search(new RegExp('(^|[^a-z0-9])' + mots[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); if (p0 < 0) p0 = 0; else if (!/[a-z0-9]/.test(it.n[p0])) p0++;
+  const o0 = it.map[p0] ?? 0, deb = Math.max(0, o0 - 60), fin = Math.min(it.t.length, o0 + 110);
+  let a = deb ? it.t.lastIndexOf(' ', deb) + 1 || deb : 0, z = fin < it.t.length ? (it.t.indexOf(' ', fin) + 1 || it.t.length) : it.t.length;
+  const zones = [];
+  mots.forEach(m => { let k = it.n.indexOf(m); while (k >= 0) { if (!k || !/[a-z0-9]/.test(it.n[k - 1])) zones.push([it.map[k], it.map[k + m.length - 1] + 1]); k = it.n.indexOf(m, k + m.length); } });
+  zones.sort((x, y) => x[0] - y[0]);
+  const f = document.createDocumentFragment(); let cur = a;
+  if (a > 0) f.append('… ');
+  zones.forEach(([s, e]) => { if (e <= cur || s >= z) return; s = Math.max(s, cur); f.append(it.t.slice(cur, s), el('mark', null, it.t.slice(s, Math.min(e, z)))); cur = Math.min(e, z); });
+  f.append(it.t.slice(cur, z)); if (z < it.t.length) f.append(' …');
+  return f;
+}
+function rchAller(ep, texte) {
+  rchFermer();
+  try { sessionStorage.setItem('rch-cible', JSON.stringify({ slug: ep.slug, t: texte.slice(0, 80) })); } catch (e) {}
+  const base = document.querySelector('base[href]'); if (base) { location.href = new URL(ep.slug + '/', base.href).href; return; }
+  if (location.hash.slice(1) === ep.slug) rchCible(); else location.hash = ep.slug;
+}
+function rchCible(essai = 0, avant = view.firstElementChild) {
+  let c; try { c = JSON.parse(sessionStorage.getItem('rch-cible') || 'null'); } catch (e) {}
+  if (!c) return;
+  const post = view.querySelector('.post');   // on attend le rendu de l'épisode (la page pré-affichée est remplacée)
+  if (!post || (view.firstElementChild === avant && essai < 15)) { if (essai < 40) setTimeout(() => rchCible(essai + 1, avant), 100); return; }
+  sessionStorage.removeItem('rch-cible');
+  const cle = rchNorm(c.t).n.slice(0, 60);
+  const b = rchBlocs(post).find(x => rchNorm(rchTexte(x)).n.includes(cle));
+  if (!b) return;
+  b.closest('details')?.setAttribute('open', '');
+  b.scrollIntoView({ block: 'center' }); b.classList.remove('rch-trouve'); void b.offsetWidth; b.classList.add('rch-trouve');
+  setTimeout(() => b.classList.remove('rch-trouve'), 2600);
+}
+function rchChercher(q, liste) {
+  const L = SITE.libelles || {}, mots = rchNorm(q.trim()).n.split(' ').filter(m => m.length > 1);
+  liste.innerHTML = '';
+  if (!mots.length) return;
+  const debut = (n, m) => { let k = n.indexOf(m); while (k >= 0) { if (!k || !/[a-z0-9]/.test(n[k - 1])) return true; k = n.indexOf(m, k + 1); } return false; };
+  const phrase = mots.join(' ');
+  const trouves = RCH.idx.filter(it => mots.every(m => debut(it.n, m))).sort((x, y) => (debut(y.n, phrase) ? 1 : 0) - (debut(x.n, phrase) ? 1 : 0));
+  if (!trouves.length) { liste.append(el('p', 'rch-vide', L.recherche_aucun || 'Aucun résultat.')); return; }
+  const par = new Map(); trouves.forEach(it => { if (!par.has(it.ep)) par.set(it.ep, []); par.get(it.ep).push(it); });
+  EPS.filter(e => par.has(e)).forEach(ep => {
+    const its = par.get(ep), g = el('section', 'rch-groupe');
+    const tete = el('p', 'rch-ep'); tete.append(el('span', 'rch-num', ep.numero || '')); if (ep.numero) tete.append(el('span', 'rch-sep', '·')); tete.append(el('span', 'rch-titre', ep.title)); g.append(tete);
+    const ajoute = it => {
+      const a = el('a', 'rch-res'); a.href = '#' + ep.slug;
+      if (it.sec) a.append(el('span', 'rch-sec', it.sec));
+      const x = el('span', 'rch-txt'); x.append(rchExtrait(it, mots)); a.append(x);
+      a.onclick = ev => { ev.preventDefault(); rchAller(ep, it.t); };
+      g.append(a);
+    };
+    its.slice(0, 3).forEach(ajoute);
+    if (its.length > 3) { const n = its.length - 3, pl = el('button', 'rch-plus', (n > 1 ? (L.recherche_autres || '+ {n} autres passages') : (L.recherche_autre || '+ 1 autre passage')).replace('{n}', n)); pl.type = 'button'; pl.onclick = () => { pl.remove(); its.slice(3).forEach(ajoute); window.typoFr?.(g); }; g.append(pl); }
+    liste.append(g);
+  });
+  window.typoFr?.(liste);
+}
+let rchPanneau = null;
+function rchOuvrir() {
+  const L = SITE.libelles || {};
+  if (!rchPanneau) {
+    rchPanneau = el('div', 'rch'); rchPanneau.setAttribute('role', 'dialog'); rchPanneau.setAttribute('aria-label', L.recherche || 'Rechercher');
+    const w = el('div', 'wrap rch-in'), lig = el('div', 'rch-ligne');
+    const ip = el('input'); ip.type = 'search'; ip.placeholder = L.recherche_placeholder || 'Un nom, un lieu, une notion…'; ip.setAttribute('aria-label', L.recherche || 'Rechercher'); ip.autocomplete = 'off';
+    const x = el('button', 'rch-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.recherche_fermer || 'Fermer la recherche'); x.onclick = rchFermer;
+    const liste = el('div', 'rch-liste'); liste.setAttribute('aria-live', 'polite');
+    lig.append(RCH_LOUPE_EL(), ip, x); w.append(lig, liste); rchPanneau.append(w);
+    let t; ip.oninput = () => { clearTimeout(t); t = setTimeout(() => rchIndex().then(() => rchChercher(ip.value, liste)), 120); };
+    ip.onkeydown = e => { if (e.key === 'Enter') { const a = liste.querySelector('.rch-res'); a?.click(); } };
+    document.body.append(rchPanneau);
+    const voile = el('div', 'rch-voile'); voile.onclick = rchFermer; document.body.append(voile);
+  }
+  RCH.ouvert = true; document.documentElement.classList.add('rch-on');
+  const h = $('header.bar')?.getBoundingClientRect().bottom || 60; rchPanneau.style.top = Math.max(0, h) + 'px';
+  rchIndex(); setTimeout(() => rchPanneau.querySelector('input').focus(), 30);
+}
+function rchFermer() { RCH.ouvert = false; document.documentElement.classList.remove('rch-on'); }
+const RCH_LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+function RCH_LOUPE_EL() { const s = el('span', 'rch-loupe'); s.innerHTML = RCH_LOUPE; return s; }
+function rchBouton() {
+  if ($('.rch-btn')) return; const nav = $('header.bar nav'); if (!nav) return;
+  const L = SITE.libelles || {}, b = el('button', 'rch-btn'); b.type = 'button'; b.innerHTML = RCH_LOUPE;
+  b.setAttribute('aria-label', L.recherche || 'Rechercher'); b.title = L.recherche || 'Rechercher';
+  b.onclick = () => RCH.ouvert ? rchFermer() : rchOuvrir(); nav.after(b);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && RCH.ouvert) rchFermer(); else if ((e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); rchOuvrir(); } });
+  addEventListener('hashchange', () => { if (RCH.ouvert) rchFermer(); });
+}
+
 
 /* ------------------------------------------------------------ accueil */
 const ACCUEIL_ECOUTE = {};   // écouteurs de l'accueil affiché, retirés au retour suivant sur l'accueil (audit 10/12 soir)
