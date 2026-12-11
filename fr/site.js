@@ -491,6 +491,7 @@ function drawFrise(box, det, cap) {
   // espacement : « mixte » (par défaut, choix de Bap 3/12 : moitié rang, moitié temps), « reguliere » ou « temps » (à l'échelle)
   const echelle = new URLSearchParams(location.search).get('frise') || FRISE.echelle || 'mixte';
   const tps = e => { const [y, m, j] = e.date.split('-').map(Number); return y + ((m || 1) - 1) / 12 + ((j || 1) - 1) / 365; };
+  let centree = false;
   const layout = () => {
     const W = box.clientWidth, n = evs.length, pad = 56;
     let xs;
@@ -509,6 +510,8 @@ function drawFrise(box, det, cap) {
       }
     }
     track.style.width = Math.max(W, xs[n - 1] + pad) + 'px';
+    // à l'arrivée, frise centrée sur l'événement choisi (site.json frise.centre = date, Bap 11/12 : 1er brevet de Joliot)
+    if (!centree && W > 0) { centree = true; const k = evs.findIndex(e => e.date === SITE.frise?.centre); if (k >= 0) box.scrollLeft = Math.max(0, xs[k] - W / 2); }
     requestAnimationFrame(() => box.classList.toggle('defile', box.scrollWidth > box.clientWidth + 2));
     btns.forEach((b, i) => {
       const g = Math.min(i ? xs[i] - xs[i - 1] : 1e9, i < n - 1 ? xs[i + 1] - xs[i] : 1e9);

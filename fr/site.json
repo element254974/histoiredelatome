@@ -645,7 +645,8 @@
    }
   ],
   "version": 2,
-  "suspense_texte": "La suite dans un prochain épisode…"
+  "suspense_texte": "La suite dans un prochain épisode…",
+  "centre": "1939-05-01"
  },
  "episodes_titre": "Les épisodes",
  "apropos_titre": "À propos",

@@ -388,7 +388,8 @@
    }
   ],
   "version": 2,
-  "suspense_texte": "To be revealed in a coming episode…"
+  "suspense_texte": "To be revealed in a coming episode…",
+  "centre": "1939-05-01"
  },
  "episodes_titre": "The episodes",
  "apropos_titre": "About",
