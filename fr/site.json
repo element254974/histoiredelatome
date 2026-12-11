@@ -9,7 +9,7 @@
   "evenements": [
    {
     "affiche": true,
-    "court": "Rayons X",
+    "court": "Rayons\ninconnus",
     "date": "1895-11-08",
     "texte": "Dans son laboratoire de Wurtzbourg, Wilhelm Röntgen découvre un rayonnement inconnu qui traverse la matière. Sa radiographie la plus célèbre ? La main de son épouse, alliance comprise.",
     "titre": "Röntgen découvre les rayons X"
@@ -23,9 +23,9 @@
    },
    {
     "affiche": true,
-    "court": "Électron",
+    "court": "Première\nparticule",
     "date": "1897-04-30",
-    "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome, que l’on croyait indivisible, renferme donc des particules plus petites que lui.",
+    "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron, première particule subatomique connue. L’atome, que l’on croyait indivisible, renferme donc des particules plus petites que lui.",
     "titre": "Thomson découvre l’électron"
    },
    {
@@ -125,7 +125,7 @@
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Meitner et Frisch",
+    "court": "Fission\nexpliquée",
     "date": "1939-02-11",
     "texte": "Lise Meitner et son neveu Otto Frisch expliquent le phénomène : le noyau d’uranium se scinde en deux en libérant une énergie considérable. Pour le nommer, ils empruntent un mot à la biologie : « fission ».",
     "titre": "Lise Meitner et Otto Frisch interprètent la fission"
@@ -181,7 +181,7 @@
    {
     "affiche": true,
     "article": "des-brevets-visionnaires",
-    "court": "Bohr et Wheeler",
+    "court": "Mécanisme\nde la fission",
     "date": "1939-09-01",
     "texte": "Le jour même où l’Allemagne envahit la Pologne, Niels Bohr et John Wheeler publient le mécanisme de la fission. Ils expliquent pourquoi l’uranium 235, isotope rare, fissionnerait avec les neutrons lents.",
     "titre": "Bohr et Wheeler publient le mécanisme de la fission"
@@ -541,7 +541,7 @@
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "Guillaumat",
+    "court": "Nouvel\nadministrateur",
     "date": "1951-11-08",
     "texte": "Après la mort de Raoul Dautry, l’ingénieur Pierre Guillaumat, venu de la direction des Carburants, prend la tête du CEA sur proposition de Félix Gaillard. Le Commissariat va changer d’échelle.",
     "titre": "Pierre Guillaumat prend la tête du CEA"

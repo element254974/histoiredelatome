@@ -8,7 +8,7 @@
   "evenements": [
    {
     "date": "1895-11-08",
-    "court": "X-rays",
+    "court": "Unknown\nrays",
     "titre": "Röntgen discovers X-rays",
     "texte": "In his laboratory in Würzburg, Wilhelm Röntgen discovers an unknown radiation that passes through matter. His most famous radiograph? His wife’s hand, wedding ring and all.",
     "affiche": true
@@ -22,9 +22,9 @@
    },
    {
     "date": "1897-04-30",
-    "court": "Electron",
+    "court": "First\nparticle",
     "titre": "Thomson discovers the electron",
-    "texte": "While studying cathode rays, Joseph John Thomson identifies the electron. The atom, once thought indivisible, therefore contains particles smaller than itself.",
+    "texte": "While studying cathode rays, Joseph John Thomson identifies the electron, the first subatomic particle known. The atom, once thought indivisible, therefore contains particles smaller than itself.",
     "affiche": true
    },
    {
@@ -116,7 +116,7 @@
    {
     "affiche": true,
     "article": "a-new-era",
-    "court": "Meitner and Frisch",
+    "court": "Fission\nexplained",
     "date": "1939-02-11",
     "titre": "Lise Meitner and Otto Frisch interpret fission",
     "texte": "Lise Meitner and her nephew Otto Frisch explain the phenomenon: the uranium nucleus splits in two, releasing a considerable amount of energy. To name it, they borrow a word from biology: “fission”."
@@ -155,7 +155,7 @@
    },
    {
     "date": "1939-09-01",
-    "court": "Bohr and Wheeler",
+    "court": "Mechanism\nof fission",
     "titre": "Bohr and Wheeler publish the mechanism of fission",
     "article": "visionary-patents",
     "texte": "On the very day Germany invades Poland, Niels Bohr and John Wheeler publish the mechanism of fission. They explain why uranium-235, a rare isotope, should fission with slow neutrons.",
@@ -331,7 +331,7 @@
    },
    {
     "date": "1951-11-08",
-    "court": "Guillaumat",
+    "court": "New\nadministrator",
     "titre": "Pierre Guillaumat takes charge of the CEA",
     "article": "atomic-ambition",
     "texte": "After the death of Raoul Dautry, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA on Félix Gaillard’s proposal. The Commission is about to change scale.",
