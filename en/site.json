@@ -54,7 +54,7 @@
     "court": "Neutron identified",
     "titre": "Chadwick discovers the neutron",
     "article": "a-new-era",
-    "texte": "In Cambridge, James Chadwick unravels the secret of Bothe and Becker’s radiation: it is the neutron, the neutral particle imagined twelve years earlier by Rutherford.",
+    "texte": "In Cambridge, James Chadwick unravels the secret of Bothe and Becker’s radiation: it is the neutron, the neutral particle imagined twelve years earlier by Rutherford, his mentor.",
     "affiche": true
    },
    {
@@ -94,7 +94,7 @@
     "court": "Nuclear fission",
     "titre": "Hahn and Strassmann discover nuclear fission",
     "article": "a-new-era",
-    "texte": "The journal Naturwissenschaften receives a paper by Otto Hahn and Fritz Strassmann that will have an immense impact. Bombarded with neutrons, uranium yields barium, a far lighter element. The two chemists themselves can hardly believe it.",
+    "texte": "The journal Naturwissenschaften receives a paper by Otto Hahn and Fritz Strassmann that will have an immense impact. Bombarded with neutrons, uranium yields barium, a far lighter element…",
     "affiche": true
    },
    {
@@ -102,7 +102,7 @@
     "court": "Joliot’s proof",
     "titre": "Joliot provides physical proof of fission",
     "article": "a-new-era",
-    "texte": "At the Collège de France, Frédéric Joliot collects the fragments thrown out during the fission of the uranium nucleus. He already suspects that fission also releases neutrons.",
+    "texte": "At the Collège de France, Frédéric Joliot collects the fragments thrown out during the fission of uranium nuclei. He already suspects that fission also releases neutrons.",
     "affiche": true
    },
    {
@@ -119,14 +119,14 @@
     "court": "Meitner and Frisch",
     "date": "1939-02-11",
     "titre": "Lise Meitner and Otto Frisch interpret fission",
-    "texte": "In Nature, Lise Meitner and her nephew Otto Frisch explain the phenomenon: the uranium nucleus splits in two, releasing a considerable amount of energy. To name it, they borrow a word from biology: “fission”."
+    "texte": "Lise Meitner and her nephew Otto Frisch explain the phenomenon: the uranium nucleus splits in two, releasing a considerable amount of energy. To name it, they borrow a word from biology: “fission”."
    },
    {
     "date": "1939-03-18",
     "court": "Neutrons released",
     "titre": "Fission releases neutrons",
     "article": "visionary-patents",
-    "texte": "Hans Halban, Frédéric Joliot and Lew Kowarski show in Nature that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
+    "texte": "Hans Halban, Frédéric Joliot and Lew Kowarski show that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
     "affiche": true
    },
    {
@@ -159,7 +159,7 @@
     "court": "Norwegian heavy water",
     "date": "1940-03-12",
     "titre": "The Norwegian heavy water leaves Oslo",
-    "texte": "Jacques Allier brings Norsk Hydro’s heavy water back to France. The Germans covet it too: the flight he pretended to take is diverted to Hamburg."
+    "texte": "Jacques Allier brings Norsk Hydro’s heavy water back to France, right under the noses of the Germans who covet it. France wins the first battle of heavy water."
    },
    {
     "date": "1940-05-10",
@@ -175,14 +175,14 @@
     "court": "Element 93",
     "date": "1940-05-27",
     "titre": "McMillan and Abelson discover element 93",
-    "texte": "At Berkeley, Edwin McMillan and Philip Abelson finally identify an element heavier than uranium: element 93. The quest for transuranium elements, launched in 1934, succeeds."
+    "texte": "At Berkeley, Edwin McMillan and Philip Abelson identify an element heavier than uranium: element 93. The quest for transuranium elements, launched in 1934, finally succeeds."
    },
    {
     "date": "1940-06-17",
     "court": "Uranium to safety",
-    "titre": "The 130 crates of uranium leave Bordeaux",
+    "titre": "The 130 crates of a strategic material leave Bordeaux",
     "article": "radioactive-luggage",
-    "texte": "Armed with a mission order for the United Kingdom, Serge Gorodetzky nevertheless sails for Casablanca with 130 crates of uranium. The Germans will never find them.",
+    "texte": "Serge Gorodetzky boards a ship bound for Morocco with 130 crates of a strategic material. The Germans will never find them.",
     "affiche": true
    },
    {
@@ -190,7 +190,7 @@
     "court": "Heavy water to safety",
     "titre": "The 26 cans of heavy water leave Bordeaux",
     "article": "the-moderators-odyssey",
-    "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water, the world’s entire stock. The ship heads for the United Kingdom.",
+    "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water, the world’s entire stock. Destination: the United Kingdom.",
     "affiche": true
    },
    {
@@ -199,14 +199,14 @@
     "court": "Armistice",
     "date": "1940-06-22",
     "titre": "The armistice is signed",
-    "texte": "France signs the armistice. On the BBC, de Gaulle gives a new speech, the one whose recording survives, often mistaken for the Appeal of 18 June."
+    "texte": "Marshal Pétain’s France signs the armistice. On the BBC, de Gaulle gives a new speech, the one whose recording survives, often mistaken for the Appeal of 18 June."
    },
    {
     "date": "1941-02-24",
     "court": "Element 94",
-    "titre": "Element 94 is identified",
+    "titre": "Seaborg and Wahl discover element 94",
     "article": "beyond-the-known-world",
-    "texte": "On the night of 23 to 24 February, Arthur Wahl achieves the decisive oxidation. Element 94 is identified. It will be called plutonium, and its symbol hides a joke.",
+    "texte": "At Berkeley, on the night of 23 to 24 February, Arthur Wahl, a student of Glenn Seaborg, achieves the decisive oxidation. Element 94 is identified. It will be called plutonium, and its symbol hides a joke.",
     "affiche": true
    },
    {
@@ -222,15 +222,15 @@
     "court": "CP-1 goes critical",
     "titre": "Fermi’s pile goes critical",
     "article": "atomic-ambition",
-    "texte": "Beneath the stands of a Chicago stadium, CP-1, the pile designed by Enrico Fermi, sustains the first controlled chain reaction. “The Italian navigator has landed in the New World,” Arthur Compton announces in a coded message.",
+    "texte": "In Chicago, CP-1, the pile designed by Enrico Fermi, sustains the first controlled chain reaction. “The Italian navigator has landed in the New World,” Arthur Compton announces in a coded message.",
     "affiche": true
    },
    {
     "date": "1945-08-06",
-    "court": "Hiroshima",
+    "court": "Bombing of Hiroshima",
     "titre": "The United States drops an atomic bomb on Hiroshima",
     "article": "atomic-ambition",
-    "texte": "A uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the power of the atom.",
+    "texte": "An atomic uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the terrible power of the atom.",
     "affiche": true
    },
    {
@@ -263,14 +263,14 @@
     "court": "Uranium returns",
     "date": "1946-04",
     "titre": "The uranium hidden in Morocco returns to France",
-    "texte": "After six years in a walled-up gallery, the eight tonnes of uranium oxide hidden in Morocco return to France. They will finally be put to use."
+    "texte": "After six years hidden in a Moroccan mine, the eight tonnes of uranium oxide return to France. They will finally be put to use."
    },
    {
     "date": "1948-11-25",
     "court": "La Crouzille deposit",
     "titre": "The CEA discovers its first uranium deposit",
     "article": "atomic-ambition",
-    "texte": "CEA prospectors discover France’s first uranium deposit at La Crouzille, in the Haute-Vienne. France will no longer depend solely on pre-war stocks.",
+    "texte": "CEA prospectors discover France’s first major uranium deposit at La Crouzille, in the Haute-Vienne. France will no longer depend solely on pre-war stocks.",
     "affiche": true
    },
    {
