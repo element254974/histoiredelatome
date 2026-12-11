@@ -69,14 +69,14 @@
     "court": "Radioactivité artificielle",
     "date": "1934-01",
     "texte": "En bombardant de l’aluminium avec des particules alpha, Irène Curie et Frédéric Joliot fabriquent un isotope radioactif du phosphore, inconnu dans la nature. Le Nobel de chimie suivra en 1935.",
-    "titre": "Irène Curie et Frédéric Joliot créent la radioactivité artificielle"
+    "titre": "Irène Curie et Frédéric Joliot découvrent la radioactivité artificielle"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Expériences de Fermi",
     "date": "1934-03",
-    "texte": "À Rome, Enrico Fermi bombarde un à un les éléments avec des neutrons. Avec l’uranium, il pense créer de nouveaux éléments. Il vient en réalité de frôler une découverte bien plus grande.",
+    "texte": "À Rome, Enrico Fermi bombarde un à un les éléments avec des neutrons. Avec l’uranium, il pense créer de nouveaux éléments plus lourds. Il vient en réalité de frôler une découverte bien plus grande.",
     "titre": "Fermi bombarde la matière avec des neutrons"
    },
    {
@@ -85,22 +85,22 @@
     "court": "Géniale intuition",
     "date": "1934-09",
     "titre": "Ida Noddack entrevoit la fission",
-    "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack conteste Fermi : le noyau d’uranium pourrait se briser en gros fragments. Personne ne la prend au sérieux."
+    "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack conteste Fermi : le noyau d’uranium pourrait se briser en plusieurs fragments. Personne ne la prend au sérieux."
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Nobel de Fermi",
     "date": "1938-12-10",
-    "texte": "Enrico Fermi reçoit le Nobel à Stockholm pour ses travaux sur les neutrons et la supposée découverte de transuraniens. Il ne rentrera pas en Italie : avec sa famille, il file vers les États-Unis.",
-    "titre": "Fermi reçoit le Nobel de physique"
+    "texte": "Enrico Fermi reçoit le prix Nobel à Stockholm pour ses travaux sur les neutrons et la supposée découverte de transuraniens. Il ne rentrera pas en Italie : avec sa famille, il file vers les États-Unis.",
+    "titre": "Fermi reçoit le prix Nobel de physique"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Fission nucléaire",
     "date": "1938-12-22",
-    "texte": "La revue Naturwissenschaften reçoit l’article d’Otto Hahn et Fritz Strassmann. Bombardé par des neutrons, l’uranium donne du baryum, bien plus léger. Les deux chimistes eux-mêmes hésitent à y croire.",
+    "texte": "La revue Naturwissenschaften reçoit un article d’Otto Hahn et Fritz Strassmann au retentissement immense. Bombardé par des neutrons, l’uranium donne du baryum, un élément bien plus léger. Les deux chimistes eux-mêmes hésitent à y croire.",
     "titre": "Hahn et Strassmann découvrent la fission nucléaire"
    },
    {
@@ -116,7 +116,7 @@
     "article": "une-nouvelle-ere",
     "court": "Preuve de Joliot",
     "date": "1939-01-30",
-    "texte": "Au Collège de France, Frédéric Joliot recueille les fragments projetés lors de l’éclatement du noyau d’uranium. Il pressent déjà que la fission libère aussi des neutrons.",
+    "texte": "Au Collège de France, Frédéric Joliot recueille les fragments projetés lors de la fission du noyau d’uranium. Il pressent déjà que la fission libère aussi des neutrons.",
     "titre": "Joliot apporte une preuve physique de la fission"
    },
    {
@@ -124,7 +124,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Lettre de Szilard",
     "date": "1939-02-02",
-    "texte": "Inquiet d’une possible bombe allemande, Leo Szilard demande à Joliot de ne plus rien publier sur les neutrons de fission. Joliot va-t-il jouer le jeu du secret ?",
+    "texte": "Inquiet d’une possible bombe allemande, Leo Szilard demande à Joliot de ne plus rien publier sur les neutrons issus de la fission. Joliot va-t-il jouer le jeu du secret ?",
     "titre": "Leo Szilard écrit à Joliot"
    },
    {
@@ -140,7 +140,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Neutrons libérés",
     "date": "1939-03-18",
-    "texte": "Halban, Joliot et Kowarski montrent dans Nature que la fission libère des neutrons. Chacun peut provoquer une nouvelle fission : la réaction en chaîne n’est plus un rêve.",
+    "texte": "Hans Halban, Frédéric Joliot et Lew Kowarski montrent dans Nature que la fission libère des neutrons. Chacun peut provoquer une nouvelle fission : la réaction en chaîne n’est plus un rêve.",
     "titre": "La fission libère des neutrons"
    },
    {
@@ -164,7 +164,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Premier brevet",
     "date": "1939-05-01",
-    "texte": "Joliot, Halban, Kowarski et Perrin déposent le premier d’une série de brevets visionnaires. L’énergie nucléaire n’existe encore que sur le papier, mais ses applications y sont déjà.",
+    "texte": "Frédéric Joliot, Hans Halban, Lew Kowarski et Francis Perrin déposent le premier d’une série de brevets visionnaires. L’énergie nucléaire n’existe encore que sur le papier, mais ses éventuelles applications y sont déjà.",
     "titre": "L’équipe Joliot dépose son premier brevet"
    },
    {
@@ -188,7 +188,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Bohr et Wheeler",
     "date": "1939-09-01",
-    "texte": "Le jour même où l’Allemagne envahit la Pologne, Niels Bohr et John Wheeler publient le mécanisme de la fission. Ils expliquent pourquoi l’uranium 235, isotope rare, fissionne avec les neutrons lents.",
+    "texte": "Le jour même où l’Allemagne envahit la Pologne, Niels Bohr et John Wheeler publient le mécanisme de la fission. Ils expliquent pourquoi l’uranium 235, isotope rare, fissionnerait avec les neutrons lents.",
     "titre": "Bohr et Wheeler publient le mécanisme de la fission"
    },
    {
@@ -236,7 +236,7 @@
     "article": "la-bataille-de-france",
     "court": "Bataille de France",
     "date": "1940-05-10",
-    "texte": "La « drôle de guerre » prend fin. L’Allemagne attaque à l’Ouest et ses blindés surgissent là où personne ne les attendait : dans les Ardennes.",
+    "texte": "La « drôle de guerre » prend fin. L’Allemagne attaque et ses blindés surgissent là où personne ne les attendait : dans les Ardennes.",
     "titre": "L’Allemagne lance la bataille de France"
    },
    {
@@ -269,7 +269,7 @@
     "court": "Élément 93",
     "date": "1940-05-27",
     "texte": "À Berkeley, Edwin McMillan et Philip Abelson identifient enfin un élément plus lourd que l’uranium : l’élément 93. La quête des transuraniens, lancée en 1934, aboutit.",
-    "titre": "McMillan et Abelson découvrent le neptunium"
+    "titre": "McMillan et Abelson découvrent l’élément 93"
    },
    {
     "affiche": false,
@@ -314,10 +314,10 @@
    {
     "affiche": true,
     "article": "l-odyssee-du-moderateur",
-    "court": "Eau lourde à l’abri",
+    "court": "Mise à l’abri de l’eau lourde",
     "date": "1940-06-18",
-    "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde : tout le stock mondial. Le navire descend la Gironde en convoi.",
-    "titre": "Halban et Kowarski embarquent sur le Broompark"
+    "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde, soit tout le stock mondial. Le navire se dirige vers le Royaume-Uni.",
+    "titre": "Les 26 bidons d’eau lourde quittent Bordeaux"
    },
    {
     "affiche": false,
@@ -364,7 +364,7 @@
     "article": "au-dela-du-monde-connu",
     "court": "Plutonium fissile",
     "date": "1941-05-18",
-    "texte": "Segrè et Seaborg le confirment : le plutonium 239 fissionne mieux encore que l’uranium 235. Un second chemin vers la bombe vient de s’ouvrir.",
+    "texte": "Segrè et Seaborg confirment le caractère fissile du plutonium 239. Il fissionne mieux encore que l’uranium 235. Un second chemin vers la bombe vient de s’ouvrir.",
     "titre": "Le plutonium 239 est fissile"
    },
    {
@@ -372,7 +372,7 @@
     "article": "l-ambition-atomique",
     "court": "Divergence de CP-1",
     "date": "1942-12-02",
-    "texte": "Sous les gradins d’un stade de Chicago, la pile d’Enrico Fermi entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde. »",
+    "texte": "Sous les gradins d’un stade de Chicago, la pile CP-1, imaginée par Enrico Fermi, entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde », annonce Arthur Compton dans un message codé.",
     "titre": "La pile de Fermi diverge"
    },
    {
@@ -397,7 +397,7 @@
     "court": "Hiroshima",
     "date": "1945-08-06",
     "texte": "Une bombe à l’uranium détruit Hiroshima. Trois jours plus tard, une bombe au plutonium frappe Nagasaki. Le monde découvre la puissance de l’atome.",
-    "titre": "Les États-Unis larguent la bombe sur Hiroshima"
+    "titre": "Les États-Unis larguent une bombe atomique sur Hiroshima"
    },
    {
     "affiche": false,
@@ -420,7 +420,7 @@
     "article": "l-ambition-atomique",
     "court": "Création du CEA",
     "date": "1945-10-18",
-    "texte": "Le général de Gaulle crée par ordonnance le Commissariat à l’énergie atomique. Mission : mettre l’atome au service de la science, de l’industrie et de la défense nationale.",
+    "texte": "Le général de Gaulle crée par ordonnance le Commissariat à l’énergie atomique (CEA). Sa mission : mettre l’atome au service de la science, de l’industrie et de la défense nationale.",
     "titre": "Le CEA voit le jour"
    },
    {
@@ -436,7 +436,7 @@
     "article": "l-ambition-atomique",
     "court": "De Gaulle démissionne",
     "date": "1946-01-20",
-    "texte": "Trois mois après avoir créé le CEA, le général de Gaulle démissionne de la présidence du Gouvernement provisoire. Il ne reviendra qu’en 1958.",
+    "texte": "Trois mois après avoir créé le CEA, le général de Gaulle démissionne de la présidence du Gouvernement provisoire (GPRF). Il ne reviendra qu’en 1958.",
     "titre": "Le général de Gaulle quitte le pouvoir"
    },
    {
@@ -477,7 +477,7 @@
     "court": "Usine du Bouchet",
     "date": "1947-10",
     "texte": "Les premiers kilogrammes d’oxyde d’uranium purifié sortent de l’usine du Bouchet. Sans cette pureté extrême, pas de pile atomique possible.",
-    "titre": "Premier uranium purifié au Bouchet"
+    "titre": "Premiers kilogrammes d’uranium purifiés au Bouchet"
    },
    {
     "affiche": true,
@@ -508,7 +508,7 @@
     "article": "l-ambition-atomique",
     "court": "Bombe H",
     "date": "1950-01-31",
-    "texte": "Quelques mois après la première bombe soviétique, le président Truman décide de développer la bombe H, autrement plus puissante. La course aux armements s’emballe.",
+    "texte": "Quelques mois après la première bombe A soviétique, le président Truman décide de développer la bombe H, autrement plus puissante. La course aux armements s’emballe.",
     "titre": "Truman lance la bombe thermonucléaire"
    },
    {
@@ -516,7 +516,7 @@
     "article": "l-ambition-atomique",
     "court": "Appel de Stockholm",
     "date": "1950-03-19",
-    "texte": "Le Mouvement mondial des partisans de la paix, présidé par Frédéric Joliot, réclame l’interdiction de l’arme atomique. Le haut-commissaire du CEA se retrouve en première ligne.",
+    "texte": "Le Mouvement mondial des partisans de la paix, présidé par Frédéric Joliot, réclame l’interdiction de l’arme atomique. Le haut-commissaire du CEA se voit fragilisé.",
     "titre": "Les partisans de la paix lancent l’Appel de Stockholm"
    },
    {
@@ -556,7 +556,7 @@
     "article": "au-dela-du-monde-connu",
     "court": "Nobel McMillan-Seaborg",
     "date": "1951-12",
-    "texte": "Edwin McMillan et Glenn Seaborg reçoivent le Nobel de chimie pour leurs découvertes sur les éléments transuraniens, du neptunium au plutonium.",
+    "texte": "Edwin McMillan et Glenn Seaborg reçoivent le Nobel de chimie pour leurs découvertes sur les éléments transuraniens : le neptunium et le plutonium.",
     "titre": "Prix Nobel de chimie pour McMillan et Seaborg"
    },
    {
@@ -564,7 +564,7 @@
     "article": "l-ambition-atomique",
     "court": "Plan Gaillard",
     "date": "1952-07-24",
-    "texte": "Vincent Auriol promulgue la loi Gaillard, premier plan quinquennal de l’énergie atomique. Au programme : deux réacteurs producteurs de plutonium et une usine pour l’extraire. Du plutonium, mais pour quoi faire ?",
+    "texte": "Vincent Auriol promulgue le premier plan quinquennal de l’énergie atomique. Au programme : deux réacteurs producteurs de plutonium et une usine pour l’extraire. Du plutonium, mais pour quoi faire ?",
     "titre": "Le plan Gaillard devient loi"
    },
    {
@@ -578,9 +578,9 @@
    {
     "affiche": true,
     "article": "",
-    "court": "Comité des explosifs",
-    "date": "1954-11-04",
-    "texte": "Le Comité des explosifs nucléaires, puis le Bureau d’études générales du CEA voient le jour. Leur mission secrète : étudier une arme au plutonium. Officiellement, rien n’est décidé.",
+    "court": "Création du CEN et du BEG",
+    "date": "1954-11",
+    "texte": "En novembre naît le Comité des explosifs nucléaires (CEN), puis le 29 décembre le Bureau d’études générales (BEG) du CEA. Leur mission secrète : étudier une arme au plutonium. Officiellement, rien n’est décidé.",
     "titre": "Le CEA étudie la bombe en secret"
    },
    {
@@ -604,7 +604,7 @@
     "article": "",
     "court": "2ᵉ protocole",
     "date": "1956-11-30",
-    "texte": "Sur décision du gouvernement, le CEA fabriquera un prototype d’arme nucléaire et réalisera les explosions expérimentales. Les armées assureront la logistique. La bombe n’est plus un tabou.",
+    "texte": "Le CEA fabriquera un prototype d’arme atomique et réalisera les explosions expérimentales. Les armées assureront la logistique. La bombe est en marche.",
     "titre": "Le CEA est chargé de construire la bombe"
    },
    {
@@ -612,7 +612,7 @@
     "article": "",
     "court": "Création du CSEM",
     "date": "1957-07-15",
-    "texte": "L’armée crée le Centre saharien d’expérimentations militaires, près de Reggane. Il accueillera bientôt un champ de tir pour une arme qui n’existe pas encore.",
+    "texte": "L’armée crée le Centre saharien d’expérimentations militaires (CSEM), près de Reggane. Il accueillera bientôt un champ de tir pour une arme qui n’existe pas encore.",
     "titre": "L’armée installe son centre d’essais au Sahara"
    },
    {
@@ -621,14 +621,14 @@
     "court": "Décision de l’essai",
     "date": "1958-04-11",
     "texte": "Le président du Conseil Félix Gaillard signe l’ordre de préparer un essai nucléaire pour le début de 1960. Le compte à rebours est lancé.",
-    "titre": "Félix Gaillard ordonne le premier essai nucléaire"
+    "titre": "Félix Gaillard lance la préparation du premier essai nucléaire"
    },
    {
     "affiche": true,
     "article": "",
     "court": "Lingot de plutonium",
     "date": "1959-02-20",
-    "texte": "Le CEA obtient son premier lingot de plutonium métallique. La matière première de la bombe est désormais entre ses mains.",
+    "texte": "Le CEA obtient son premier lingot de plutonium métallique. L’obtention de la matière première pour la bombe est en bonne voie.",
     "titre": "Le CEA obtient son premier lingot de plutonium"
    },
    {
@@ -636,7 +636,7 @@
     "article": "",
     "court": "Gerboise bleue",
     "date": "1960-02-13",
-    "texte": "À Reggane, dans le Sahara, l’essai Gerboise bleue libère quelque 70 kilotonnes. « Hourra pour la France ! », télégraphie de Gaulle. La France devient la quatrième puissance nucléaire.",
+    "texte": "À Reggane, dans le Sahara, l’essai Gerboise bleue libère quelque 70 kilotonnes. « Hourra pour la France ! », télégraphie de Gaulle. La France devient la quatrième puissance atomique.",
     "titre": "La France fait exploser sa première bombe"
    }
   ],
