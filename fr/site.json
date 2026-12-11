@@ -147,11 +147,11 @@
     "titre": "L’Allemagne lance un programme atomique"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "3,5 neutrons",
     "date": "1939-04-22",
-    "texte": "Dans Nature, l’équipe Joliot estime à 3,5 le nombre moyen de neutrons libérés par fission. La valeur réelle est plutôt de 2,4, mais la réaction en chaîne est bel et bien possible.",
+    "texte": "L’équipe Joliot estime à 3,5 le nombre moyen de neutrons libérés par fission. La réaction en chaîne est bel et bien possible.",
     "titre": "L’équipe Joliot compte les neutrons de la fission"
    },
    {
@@ -163,11 +163,11 @@
     "titre": "L’équipe Joliot dépose son premier brevet"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "des-brevets-visionnaires",
     "court": "Charges explosives",
     "date": "1939-05-04",
-    "texte": "Le troisième brevet de l’équipe Joliot décrit le principe d’une bombe atomique. Le même jour, Joliot contacte l’Union minière du Haut-Katanga : il lui faut de l’uranium.",
+    "texte": "Le troisième brevet de l’équipe Joliot décrit le principe d’une bombe atomique. Le même jour, Joliot contacte l’Union minière du Haut-Katanga : il a besoin d’uranium pour mener ses recherches.",
     "titre": "Troisième brevet : « Perfectionnements aux charges explosives »"
    },
    {
@@ -283,11 +283,11 @@
     "titre": "Les Allemands entrent dans Paris"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "l-odyssee-du-moderateur",
     "court": "Ordre de mission",
     "date": "1940-06-16",
-    "texte": "Daté de ce jour mais remis le lendemain à Bordeaux, un ordre de mission charge Halban et Kowarski de poursuivre leurs recherches outre-Manche. Ce 16 juin, le gouvernement Reynaud démissionne.",
+    "texte": "Un ordre de mission charge Halban et Kowarski de poursuivre leurs recherches outre-Manche. Remis le 17 juin à Bordeaux, il est antidaté au 16 pour précéder la démission du gouvernement Reynaud.",
     "titre": "Ordre de mission de Halban et Kowarski"
    },
    {
@@ -547,11 +547,11 @@
     "titre": "Pierre Guillaumat prend la tête du CEA"
    },
    {
-    "affiche": false,
+    "affiche": true,
     "article": "au-dela-du-monde-connu",
-    "court": "Nobel McMillan-Seaborg",
-    "date": "1951-12",
-    "texte": "Edwin McMillan et Glenn Seaborg reçoivent le Nobel de chimie pour leurs découvertes sur les éléments transuraniens : le neptunium et le plutonium.",
+    "court": "Nobel de chimie",
+    "date": "1951-12-10",
+    "texte": "Edwin McMillan et Glenn Seaborg reçoivent le prix Nobel de chimie pour leurs découvertes sur les éléments transuraniens, dont le neptunium et le plutonium.",
     "titre": "Prix Nobel de chimie pour McMillan et Seaborg"
    },
    {

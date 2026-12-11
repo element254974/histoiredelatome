@@ -130,11 +130,27 @@
     "affiche": true
    },
    {
+    "date": "1939-04-22",
+    "court": "3.5 neutrons",
+    "titre": "The Joliot team counts the neutrons from fission",
+    "texte": "The Joliot team estimates the average number of neutrons released per fission at 3.5. A chain reaction is indeed possible.",
+    "article": "visionary-patents",
+    "affiche": true
+   },
+   {
     "date": "1939-05-01",
     "court": "First patent",
     "titre": "The Joliot team files its first patent",
     "article": "visionary-patents",
     "texte": "Frédéric Joliot, Hans Halban, Lew Kowarski and Francis Perrin file the first of a series of visionary patents. Nuclear energy still exists only on paper, but its possible applications are already there.",
+    "affiche": true
+   },
+   {
+    "date": "1939-05-04",
+    "court": "Explosive charges",
+    "titre": "Third patent: “Improvements to Explosive Charges”",
+    "texte": "The Joliot team’s third patent describes the principle of an atomic bomb. That same day, Joliot contacts the Union Minière du Haut-Katanga: he needs uranium to carry out his research.",
+    "article": "visionary-patents",
     "affiche": true
    },
    {
@@ -176,6 +192,14 @@
     "date": "1940-05-27",
     "titre": "McMillan and Abelson discover element 93",
     "texte": "At Berkeley, Edwin McMillan and Philip Abelson identify an element heavier than uranium: element 93. The quest for transuranium elements, launched in 1934, finally succeeds."
+   },
+   {
+    "date": "1940-06-16",
+    "court": "Mission order",
+    "titre": "Halban and Kowarski’s mission order",
+    "texte": "A mission order instructs Halban and Kowarski to pursue their research across the Channel. Handed over in Bordeaux on 17 June, it is backdated to the 16th so as to precede the resignation of Paul Reynaud’s government.",
+    "article": "the-moderators-odyssey",
+    "affiche": true
    },
    {
     "date": "1940-06-17",
@@ -311,6 +335,14 @@
     "titre": "Pierre Guillaumat takes charge of the CEA",
     "article": "atomic-ambition",
     "texte": "After the death of Raoul Dautry, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA on Félix Gaillard’s proposal. The Commission is about to change scale.",
+    "affiche": true
+   },
+   {
+    "date": "1951-12-10",
+    "court": "Chemistry Nobel",
+    "titre": "McMillan and Seaborg receive the Nobel Prize in Chemistry",
+    "texte": "Edwin McMillan and Glenn Seaborg receive the Nobel Prize in Chemistry for their discoveries in the transuranium elements, including neptunium and plutonium.",
+    "article": "beyond-the-known-world",
     "affiche": true
    },
    {
