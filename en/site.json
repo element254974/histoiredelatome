@@ -335,7 +335,7 @@
    },
    {
     "date": "1955-05-20",
-    "court": "1st protocol",
+    "court": "1st protocol\nArmy–CEA",
     "titre": "The armed forces secretly fund the CEA",
     "texte": "Out of their own budget, the armed forces fund a third pile, a plutonium extraction plant and a nuclear-powered ship. All in the utmost secrecy.",
     "affiche": true
@@ -349,7 +349,7 @@
    },
    {
     "date": "1956-11-30",
-    "court": "2nd protocol",
+    "court": "2nd protocol\nArmy–CEA",
     "titre": "The CEA is tasked with building the bomb",
     "texte": "The CEA will build a prototype atomic weapon and carry out the experimental explosions. The armed forces will handle logistics. The bomb is under way.",
     "affiche": true
