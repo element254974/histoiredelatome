@@ -135,7 +135,7 @@
     "article": "des-brevets-visionnaires",
     "court": "Neutrons libérés",
     "date": "1939-03-18",
-    "texte": "Hans Halban, Frédéric Joliot et Lew Kowarski montrent que la fission libère des neutrons. Chacun peut provoquer une nouvelle fission : la réaction en chaîne n’est plus un rêve.",
+    "texte": "Hans Halban, Frédéric Joliot et Lew Kowarski montrent que la fission libère des neutrons. Reste à savoir combien. La réaction en chaîne ne serait-elle plus un rêve ?",
     "titre": "La fission libère des neutrons"
    },
    {
@@ -151,7 +151,7 @@
     "article": "des-brevets-visionnaires",
     "court": "3,5 neutrons",
     "date": "1939-04-22",
-    "texte": "L’équipe Joliot estime à 3,5 le nombre moyen de neutrons libérés par fission. La réaction en chaîne est bel et bien possible.",
+    "texte": "L’équipe Joliot estime à 3,5 le nombre moyen de neutrons libérés par fission, chacun pouvant provoquer de nouvelles fissions. La réaction en chaîne est bel et bien possible.",
     "titre": "L’équipe Joliot compte les neutrons de la fission"
    },
    {
@@ -287,7 +287,7 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Ordre de mission",
     "date": "1940-06-16",
-    "texte": "Un ordre de mission charge Halban et Kowarski de poursuivre leurs recherches outre-Manche. Remis le 17 juin à Bordeaux, il est antidaté au 16 pour précéder la démission du gouvernement Reynaud.",
+    "texte": "Un ordre de mission charge Hans Halban et Lew Kowarski de poursuivre leurs recherches outre-Manche. Remis le 17 juin à Bordeaux, il est antidaté au 16 pour précéder la démission du gouvernement Reynaud.",
     "titre": "Ordre de mission de Halban et Kowarski"
    },
    {
@@ -296,7 +296,7 @@
     "court": "Mise à l’abri de l’uranium",
     "date": "1940-06-17",
     "texte": "Serge Gorodetzky embarque à bord d’un navire en partance pour le Maroc avec 130 caisses d’une matière stratégique. Les Allemands ne les trouveront jamais.",
-    "titre": "Les 130 caisses d’une matière stratégique quittent Bordeaux"
+    "titre": "130 caisses d’une précieuse cargaison quittent la France"
    },
    {
     "affiche": false,
@@ -311,8 +311,8 @@
     "article": "l-odyssee-du-moderateur",
     "court": "Mise à l’abri de l’eau lourde",
     "date": "1940-06-18",
-    "texte": "Halban et Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde, soit tout le stock mondial. Direction le Royaume-Uni.",
-    "titre": "Les 26 bidons d’eau lourde quittent Bordeaux"
+    "texte": "Hans Halban et Lew Kowarski embarquent sur le charbonnier britannique Broompark avec 26 bidons d’eau lourde, soit tout le stock mondial. Direction le Royaume-Uni.",
+    "titre": "26 bidons d’eau lourde quittent la France"
    },
    {
     "affiche": false,
