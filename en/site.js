@@ -821,15 +821,18 @@ function partageUrl(ep) {
 function partageLigne(ep) {
   if (!ep || ep.pending) return null;
   const L = SITE.libelles || {}, url = partageUrl(ep), titre = ep.title;
-  const p = el('div', 'partage-ligne'), lab = el('span', 'partage-label', L.partage || 'Partager cet épisode');
-  lab.setAttribute('aria-live', 'polite');   // « Lien copié » annoncé aux lecteurs d'écran (audit 10/12 soir)
+  // les deux libellés occupent la même case : « Lien copié » remplace « Partager cet épisode » sans rien décaler (Bap 11/12)
+  const p = el('div', 'partage-ligne'), lab = el('span', 'partage-label'), copie = L.partage_copie || 'Lien copié';
+  const vivant = el('span', 'pt-vivant'); vivant.setAttribute('aria-live', 'polite');   // « Lien copié » annoncé aux lecteurs d'écran (audit 10/12 soir)
+  const lc = el('span', 'pl-copie', copie); lc.setAttribute('aria-hidden', 'true');
+  lab.append(el('span', 'pl-partage', L.partage || 'Partager cet épisode'), lc, vivant);
   const ico = el('span', 'partage-icones');
   const bouton = (cle, nom, tag) => { const b = el(tag || 'a', 'partage-btn pt-' + cle); b.innerHTML = PT_ICO[cle]; b.setAttribute('aria-label', nom); b.title = nom; return b; };
   const cp = bouton('lien', L.partage_copier || 'Copier le lien', 'button'); cp.type = 'button';
   cp.onclick = async () => {
     try { await navigator.clipboard.writeText(url); } catch (e) { const t = el('textarea'); t.value = url; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove(); }
-    lab.textContent = L.partage_copie || 'Lien copié'; p.classList.add('copie'); clearTimeout(cp._t);
-    cp._t = setTimeout(() => { lab.textContent = L.partage || 'Partager cet épisode'; p.classList.remove('copie'); }, 2200);
+    vivant.textContent = copie; p.classList.add('copie'); clearTimeout(cp._t);
+    cp._t = setTimeout(() => { vivant.textContent = ''; p.classList.remove('copie'); }, 2200);
   };
   const ml = bouton('mail', L.partage_email || 'Envoyer par email'); const remp = t => t.replace(/\{titre\}/g, titre).replace(/\{serie\}/g, (SITE.titre || '').replace(/'/g, '\u2019')).replace(/\{url\}/g, url);
   ml.href = 'mailto:?subject=' + encodeURIComponent(remp(L.partage_email_objet || 'À lire\u00a0: «\u00a0{titre}\u00a0»')) + '&body=' + encodeURIComponent(remp(L.partage_email_texte || 'Je pense que cet épisode d’{serie} va te plaire\u00a0: «\u00a0{titre}\u00a0».\n\n{url}'));

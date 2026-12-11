@@ -613,3 +613,5 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 .fd-card .fd-flou{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}   /* événements d’un épisode à paraître (Bap 11/12) */
 .fd-card .fd-suite{margin:8px 0 0;color:var(--h-accent);font-weight:500;opacity:1}
 @media (max-width:600px){.bar .brand{white-space:normal}.bar .brand span{white-space:normal;line-height:1.15;display:block;max-width:9.5em}}   /* titre de l’en-tête sur deux lignes sur téléphone (choix A de Bap 11/12) */
+.partage-label{display:inline-grid;text-align:center}.partage-label>span{grid-area:1/1}.partage-label .pl-copie,.partage-ligne.copie .pl-partage{visibility:hidden}.partage-ligne.copie .pl-copie{visibility:visible}   /* « Lien copié » à la place du libellé, sans décaler les icônes (Bap 11/12) */
+.pt-vivant{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
