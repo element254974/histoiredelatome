@@ -7,7 +7,7 @@
   "titre": "The atomic adventure at a glance",
   "evenements": [
    {
-    "date": "1895",
+    "date": "1895-11-08",
     "court": "X-rays",
     "titre": "Röntgen discovers X-rays",
     "article": "a-new-era",
@@ -15,7 +15,7 @@
     "affiche": true
    },
    {
-    "date": "1896",
+    "date": "1896-03-01",
     "court": "Natural radioactivity",
     "titre": "Becquerel discovers natural radioactivity",
     "article": "a-new-era",
@@ -23,7 +23,7 @@
     "affiche": true
    },
    {
-    "date": "1897",
+    "date": "1897-04-30",
     "court": "Electron",
     "titre": "Thomson discovers the electron",
     "article": "a-new-era",
@@ -31,16 +31,16 @@
     "affiche": true
    },
    {
-    "date": "1911",
-    "court": "Atomic nucleus",
+    "date": "1911-03-07",
+    "court": "Atomic\nnucleus",
     "titre": "Rutherford discovers the atomic nucleus",
     "article": "a-new-era",
     "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
     "affiche": true
    },
    {
-    "date": "1920",
-    "court": "Neutron imagined",
+    "date": "1920-06-03",
+    "court": "Neutron\nimagined",
     "titre": "Rutherford imagines the neutron",
     "texte": "Ernest Rutherford supposes that the nucleus harbours a particle with no electric charge. It still has to be found: it will elude physicists for twelve years.",
     "article": "a-new-era",
@@ -48,14 +48,14 @@
    },
    {
     "date": "1930",
-    "court": "Bothe and Becker",
+    "court": "Mysterious radiation",
     "titre": "Bothe and Becker observe a mysterious radiation",
     "texte": "Walther Bothe and Herbert Becker bombard beryllium with alpha particles. Out comes a highly penetrating radiation… which they take for gamma rays.",
     "article": "a-new-era",
     "affiche": true
    },
    {
-    "date": "1932-02",
+    "date": "1932-02-17",
     "court": "Neutron identified",
     "titre": "Chadwick discovers the neutron",
     "article": "a-new-era",
@@ -81,7 +81,7 @@
    {
     "affiche": true,
     "article": "a-new-era",
-    "court": "Ida Noddack",
+    "court": "Brilliant intuition",
     "date": "1934-09",
     "titre": "Ida Noddack foresees fission",
     "texte": "In “Über das Element 93”, the chemist Ida Noddack challenges Fermi: the uranium nucleus might break into large fragments. No one takes her seriously."
@@ -124,7 +124,7 @@
     "court": "Meitner and Frisch",
     "date": "1939-02-11",
     "titre": "Lise Meitner and Otto Frisch interpret fission",
-    "texte": "In Nature, Lise Meitner and her nephew Otto Frisch explain the phenomenon: the uranium nucleus splits in two. They borrow a word from biology: “fission”."
+    "texte": "In Nature, Lise Meitner and her nephew Otto Frisch explain the phenomenon: the uranium nucleus splits in two, releasing a considerable amount of energy. To name it, they borrow a word from biology: “fission”."
    },
    {
     "date": "1939-03-18",
@@ -139,7 +139,7 @@
     "court": "First patent",
     "titre": "The Joliot team files its first patent",
     "article": "visionary-patents",
-    "texte": "Joliot, Halban, Kowarski and Perrin file the first of a series of visionary patents. Nuclear energy exists only on paper, but its applications are already there.",
+    "texte": "Joliot, Halban, Kowarski and Perrin file the first of a series of visionary patents. Nuclear energy still exists only on paper, but its applications are already there.",
     "affiche": true
    },
    {
@@ -224,7 +224,7 @@
    },
    {
     "date": "1942-12-02",
-    "court": "CP-1",
+    "court": "CP-1 goes critical",
     "titre": "Fermi’s pile goes critical",
     "article": "atomic-ambition",
     "texte": "Beneath the stands of a Chicago stadium, Enrico Fermi’s pile sustains the first controlled chain reaction. “The Italian navigator has landed in the New World.”",
@@ -240,7 +240,7 @@
    },
    {
     "date": "1945-10-18",
-    "court": "CEA",
+    "court": "CEA founded",
     "titre": "The French Atomic Energy Commission is created",
     "article": "atomic-ambition",
     "texte": "General de Gaulle creates the Commissariat à l’énergie atomique (CEA) by ordinance. Its mission: to put the atom at the service of science, industry and national defence.",
@@ -307,7 +307,7 @@
     "court": "Joliot dismissed",
     "titre": "The government dismisses Frédéric Joliot",
     "article": "atomic-ambition",
-    "texte": "After his statement of 5 April at the French Communist Party congress, Georges Bidault’s government removes Frédéric Joliot from his post as High Commissioner. The CEA loses its scientific founder.",
+    "texte": "After Frédéric Joliot’s statement of 5 April at the French Communist Party congress, Georges Bidault’s government removes him from his post as High Commissioner. The CEA loses its scientific founder.",
     "affiche": true
    },
    {

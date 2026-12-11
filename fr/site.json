@@ -11,7 +11,7 @@
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Rayons X",
-    "date": "1895",
+    "date": "1895-11-08",
     "texte": "Dans son laboratoire de Wurtzbourg, Wilhelm Röntgen découvre un rayonnement inconnu qui traverse la matière. Sa radiographie la plus célèbre ? La main de son épouse, alliance comprise.",
     "titre": "Röntgen découvre les rayons X"
    },
@@ -19,7 +19,7 @@
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Radioactivité naturelle",
-    "date": "1896",
+    "date": "1896-03-01",
     "texte": "Un ciel trop nuageux contrarie l’expérience d’Henri Becquerel. Ses sels d’uranium, rangés dans un tiroir, impressionnent pourtant la plaque photographique. Ils rayonnent tout seuls…",
     "titre": "Becquerel découvre la radioactivité naturelle"
    },
@@ -27,30 +27,30 @@
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Électron",
-    "date": "1897",
+    "date": "1897-04-30",
     "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome renferme donc des particules plus petites que lui.",
     "titre": "Thomson découvre l’électron"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Noyau atomique",
-    "date": "1911",
+    "court": "Noyau\natomique",
+    "date": "1911-03-07",
     "texte": "Envoyées sur une mince feuille d’or, quelques particules alpha rebondissent. Ernest Rutherford en tire une conclusion vertigineuse : la masse de l’atome tient dans un minuscule noyau.",
     "titre": "Rutherford découvre le noyau atomique"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Neutron imaginé",
-    "date": "1920",
+    "court": "Neutron\nimaginé",
+    "date": "1920-06-03",
     "texte": "Ernest Rutherford suppose que le noyau abrite une particule sans charge électrique. Encore faut-il la trouver : elle se dérobera pendant douze ans.",
     "titre": "Rutherford imagine le neutron"
    },
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Bothe et Becker",
+    "court": "Rayonnement mystérieux",
     "date": "1930",
     "texte": "Walther Bothe et Herbert Becker bombardent du béryllium avec des particules alpha. Il en sort un rayonnement très pénétrant… qu’ils prennent pour des rayons gamma.",
     "titre": "Bothe et Becker observent un rayonnement mystérieux"
@@ -59,7 +59,7 @@
     "affiche": true,
     "article": "une-nouvelle-ere",
     "court": "Neutron identifié",
-    "date": "1932-02",
+    "date": "1932-02-17",
     "texte": "À Cambridge, James Chadwick perce le secret du rayonnement de Bothe et Becker : c’est le neutron, cette particule neutre imaginée douze ans plus tôt par Rutherford.",
     "titre": "Chadwick découvre le neutron"
    },
@@ -82,7 +82,7 @@
    {
     "affiche": true,
     "article": "une-nouvelle-ere",
-    "court": "Ida Noddack",
+    "court": "Géniale intuition",
     "date": "1934-09",
     "titre": "Ida Noddack entrevoit la fission",
     "texte": "Dans « Über das Element 93 », la chimiste Ida Noddack conteste Fermi : le noyau d’uranium pourrait se briser en gros fragments. Personne ne la prend au sérieux."
@@ -132,7 +132,7 @@
     "article": "une-nouvelle-ere",
     "court": "Meitner et Frisch",
     "date": "1939-02-11",
-    "texte": "Dans Nature, Lise Meitner et son neveu Otto Frisch expliquent le phénomène : le noyau d’uranium se scinde en deux. Ils lui empruntent un mot à la biologie, « fission ».",
+    "texte": "Dans Nature, Lise Meitner et son neveu Otto Frisch expliquent le phénomène : le noyau d’uranium se scinde en deux en libérant une énergie considérable. Pour le nommer, ils empruntent un mot à la biologie : « fission ».",
     "titre": "Lise Meitner et Otto Frisch interprètent la fission"
    },
    {
@@ -370,7 +370,7 @@
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "CP-1",
+    "court": "Divergence de CP-1",
     "date": "1942-12-02",
     "texte": "Sous les gradins d’un stade de Chicago, la pile d’Enrico Fermi entretient la première réaction en chaîne contrôlée. « Le navigateur italien a débarqué dans le Nouveau Monde. »",
     "titre": "La pile de Fermi diverge"
@@ -418,7 +418,7 @@
    {
     "affiche": true,
     "article": "l-ambition-atomique",
-    "court": "CEA",
+    "court": "Création du CEA",
     "date": "1945-10-18",
     "texte": "Le général de Gaulle crée par ordonnance le Commissariat à l’énergie atomique. Mission : mettre l’atome au service de la science, de l’industrie et de la défense nationale.",
     "titre": "Le CEA voit le jour"
@@ -524,7 +524,7 @@
     "article": "l-ambition-atomique",
     "court": "Joliot révoqué",
     "date": "1950-04-28",
-    "texte": "Après sa déclaration du 5 avril au congrès du PCF, le gouvernement de Georges Bidault démet Frédéric Joliot de ses fonctions de haut-commissaire. Le CEA perd son fondateur scientifique.",
+    "texte": "Après la déclaration de Frédéric Joliot le 5 avril au congrès du PCF, le gouvernement de Georges Bidault le démet de ses fonctions de haut-commissaire. Le CEA perd son fondateur scientifique.",
     "titre": "Le gouvernement révoque Frédéric Joliot"
    },
    {
