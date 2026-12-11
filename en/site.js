@@ -278,30 +278,36 @@ let rchPanneau = null;
 function rchOuvrir() {
   const L = SITE.libelles || {};
   if (!rchPanneau) {
-    rchPanneau = el('div', 'rch'); rchPanneau.setAttribute('role', 'dialog'); rchPanneau.setAttribute('aria-label', L.recherche || 'Rechercher');
+    rchPanneau = el('div', 'rch'); rchPanneau.setAttribute('role', 'dialog'); rchPanneau.setAttribute('aria-modal', 'true'); rchPanneau.setAttribute('aria-label', L.recherche || 'Rechercher');
     const w = el('div', 'wrap rch-in'), lig = el('div', 'rch-ligne');
     const ip = el('input'); ip.type = 'search'; ip.placeholder = L.recherche_placeholder || 'Un nom, un lieu, une notion…'; ip.setAttribute('aria-label', L.recherche || 'Rechercher'); ip.autocomplete = 'off';
-    const x = el('button', 'rch-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.recherche_fermer || 'Fermer la recherche'); x.onclick = rchFermer;
+    const x = el('button', 'rch-x', '×'); x.type = 'button'; x.setAttribute('aria-label', L.recherche_fermer || 'Fermer la recherche'); x.onclick = rchRendre;
     const liste = el('div', 'rch-liste'); liste.setAttribute('aria-live', 'polite');
     lig.append(RCH_LOUPE_EL(), ip, x); w.append(lig, liste); rchPanneau.append(w);
     let t; ip.oninput = () => { clearTimeout(t); t = setTimeout(() => rchIndex().then(() => rchChercher(ip.value, liste)), 120); };
     ip.onkeydown = e => { if (e.key === 'Enter') { const a = liste.querySelector('.rch-res'); a?.click(); } };
+    rchPanneau.addEventListener('keydown', e => {   // Tab reste dans le panneau tant qu'il est ouvert (audit 11/12)
+      if (e.key !== 'Tab') return; const f = [...rchPanneau.querySelectorAll('input,button,a[href]')].filter(n => n.offsetParent); if (!f.length) return;
+      const p = f[0], d = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === p) { e.preventDefault(); d.focus(); } else if (!e.shiftKey && document.activeElement === d) { e.preventDefault(); p.focus(); }
+    });
     document.body.append(rchPanneau);
-    const voile = el('div', 'rch-voile'); voile.onclick = rchFermer; document.body.append(voile);
+    const voile = el('div', 'rch-voile'); voile.onclick = rchRendre; document.body.append(voile);
   }
   RCH.ouvert = true; document.documentElement.classList.add('rch-on');
   const h = $('header.bar')?.getBoundingClientRect().bottom || 60; rchPanneau.style.top = Math.max(0, h) + 'px';
   rchIndex(); setTimeout(() => rchPanneau.querySelector('input').focus(), 30);
 }
 function rchFermer() { RCH.ouvert = false; document.documentElement.classList.remove('rch-on'); }
+function rchRendre() { rchFermer(); $('.rch-btn')?.focus(); }   // fermeture par le lecteur : le clavier revient sur la loupe (audit 11/12)
 const RCH_LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 function RCH_LOUPE_EL() { const s = el('span', 'rch-loupe'); s.innerHTML = RCH_LOUPE; return s; }
 function rchBouton() {
   if ($('.rch-btn')) return; const nav = $('header.bar nav'); if (!nav) return;
   const L = SITE.libelles || {}, b = el('button', 'rch-btn'); b.type = 'button'; b.innerHTML = RCH_LOUPE;
   b.setAttribute('aria-label', L.recherche || 'Rechercher'); b.title = L.recherche || 'Rechercher';
-  b.onclick = () => RCH.ouvert ? rchFermer() : rchOuvrir(); nav.after(b);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && RCH.ouvert) rchFermer(); else if ((e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); rchOuvrir(); } });
+  b.onclick = () => RCH.ouvert ? rchRendre() : rchOuvrir(); nav.after(b);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && RCH.ouvert) rchRendre(); else if ((e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); rchOuvrir(); } });
   addEventListener('hashchange', () => { if (RCH.ouvert) rchFermer(); });
 }
 
