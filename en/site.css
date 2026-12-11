@@ -612,3 +612,4 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 .frise-ev>.fe-nom{white-space:pre-line}   /* retour à la ligne voulu dans une étiquette de la frise (Bap 11/12) */
 .fd-card .fd-flou{filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none}   /* événements d’un épisode à paraître (Bap 11/12) */
 .fd-card .fd-suite{margin:8px 0 0;color:var(--h-accent);font-weight:500;opacity:1}
+@media (max-width:600px){.bar .brand{white-space:normal}.bar .brand span{white-space:normal;line-height:1.15;display:block;max-width:9.5em}}   /* titre de l’en-tête sur deux lignes sur téléphone (choix A de Bap 11/12) */
