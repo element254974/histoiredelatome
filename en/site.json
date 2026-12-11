@@ -65,7 +65,7 @@
    {
     "date": "1934-01",
     "court": "Artificial radioactivity",
-    "titre": "Irène Curie and Frédéric Joliot create artificial radioactivity",
+    "titre": "Irène Curie and Frédéric Joliot discover artificial radioactivity",
     "article": "a-new-era",
     "texte": "By bombarding aluminium with alpha particles, Irène Curie and Frédéric Joliot produce a radioactive isotope of phosphorus unknown in nature. The Nobel Prize in Chemistry follows in 1935.",
     "affiche": true
@@ -75,7 +75,7 @@
     "court": "Fermi’s experiments",
     "titre": "Fermi bombards matter with neutrons",
     "article": "a-new-era",
-    "texte": "In Rome, Enrico Fermi bombards the elements one by one with neutrons. With uranium, he believes he is creating new elements. In fact, he has just brushed past a far greater discovery.",
+    "texte": "In Rome, Enrico Fermi bombards the elements one by one with neutrons. With uranium, he believes he is creating new, heavier elements. In fact, he has just brushed past a far greater discovery.",
     "affiche": true
    },
    {
@@ -84,7 +84,7 @@
     "court": "Brilliant intuition",
     "date": "1934-09",
     "titre": "Ida Noddack foresees fission",
-    "texte": "In “Über das Element 93”, the chemist Ida Noddack challenges Fermi: the uranium nucleus might break into large fragments. No one takes her seriously."
+    "texte": "In “Über das Element 93”, the chemist Ida Noddack challenges Fermi: the uranium nucleus might break into several fragments. No one takes her seriously."
    },
    {
     "date": "1938-12-10",
@@ -99,7 +99,7 @@
     "court": "Nuclear fission",
     "titre": "Hahn and Strassmann discover nuclear fission",
     "article": "a-new-era",
-    "texte": "The journal Naturwissenschaften receives Otto Hahn and Fritz Strassmann’s paper. Bombarded with neutrons, uranium yields barium, a far lighter element. The two chemists themselves can hardly believe it.",
+    "texte": "The journal Naturwissenschaften receives a paper by Otto Hahn and Fritz Strassmann that will have an immense impact. Bombarded with neutrons, uranium yields barium, a far lighter element. The two chemists themselves can hardly believe it.",
     "affiche": true
    },
    {
@@ -107,7 +107,7 @@
     "court": "Joliot’s proof",
     "titre": "Joliot provides physical proof of fission",
     "article": "a-new-era",
-    "texte": "At the Collège de France, Frédéric Joliot collects the fragments thrown out when the uranium nucleus bursts apart. He already suspects that fission also releases neutrons.",
+    "texte": "At the Collège de France, Frédéric Joliot collects the fragments thrown out during the fission of the uranium nucleus. He already suspects that fission also releases neutrons.",
     "affiche": true
    },
    {
@@ -115,7 +115,7 @@
     "court": "Szilard’s letter",
     "titre": "Leo Szilard writes to Joliot",
     "article": "visionary-patents",
-    "texte": "Fearing a German bomb, Leo Szilard asks Joliot to stop publishing anything on fission neutrons. Will Joliot play along with the secrecy?",
+    "texte": "Fearing a German bomb, Leo Szilard asks Joliot to stop publishing anything on the neutrons released by fission. Will Joliot play along with the secrecy?",
     "affiche": true
    },
    {
@@ -131,7 +131,7 @@
     "court": "Neutrons released",
     "titre": "Fission releases neutrons",
     "article": "visionary-patents",
-    "texte": "Halban, Joliot and Kowarski show in Nature that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
+    "texte": "Hans Halban, Frédéric Joliot and Lew Kowarski show in Nature that fission releases neutrons. Each one can trigger a new fission: the chain reaction is no longer a dream.",
     "affiche": true
    },
    {
@@ -139,7 +139,7 @@
     "court": "First patent",
     "titre": "The Joliot team files its first patent",
     "article": "visionary-patents",
-    "texte": "Joliot, Halban, Kowarski and Perrin file the first of a series of visionary patents. Nuclear energy still exists only on paper, but its applications are already there.",
+    "texte": "Frédéric Joliot, Hans Halban, Lew Kowarski and Francis Perrin file the first of a series of visionary patents. Nuclear energy still exists only on paper, but its possible applications are already there.",
     "affiche": true
    },
    {
@@ -147,7 +147,7 @@
     "court": "Bohr and Wheeler",
     "titre": "Bohr and Wheeler publish the mechanism of fission",
     "article": "visionary-patents",
-    "texte": "On the very day Germany invades Poland, Niels Bohr and John Wheeler publish the mechanism of fission. They explain why uranium-235, a rare isotope, fissions with slow neutrons.",
+    "texte": "On the very day Germany invades Poland, Niels Bohr and John Wheeler publish the mechanism of fission. They explain why uranium-235, a rare isotope, should fission with slow neutrons.",
     "affiche": true
    },
    {
@@ -171,7 +171,7 @@
     "court": "Battle of France",
     "titre": "Germany launches the Battle of France",
     "article": "the-battle-of-france",
-    "texte": "The “Phoney War” is over. Germany attacks in the West, and its tanks burst out where no one expected them: in the Ardennes.",
+    "texte": "The “Phoney War” is over. Germany attacks, and its tanks burst out where no one expected them: in the Ardennes.",
     "affiche": true
    },
    {
@@ -179,7 +179,7 @@
     "article": "beyond-the-known-world",
     "court": "Element 93",
     "date": "1940-05-27",
-    "titre": "McMillan and Abelson discover neptunium",
+    "titre": "McMillan and Abelson discover element 93",
     "texte": "At Berkeley, Edwin McMillan and Philip Abelson finally identify an element heavier than uranium: element 93. The quest for transuranium elements, launched in 1934, succeeds."
    },
    {
@@ -193,9 +193,9 @@
    {
     "date": "1940-06-18",
     "court": "Heavy water to safety",
-    "titre": "Halban and Kowarski board the Broompark",
+    "titre": "The 26 cans of heavy water leave Bordeaux",
     "article": "the-moderators-odyssey",
-    "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water: the world’s entire stock. The ship heads down the Gironde in convoy.",
+    "texte": "Halban and Kowarski board the British collier Broompark with 26 cans of heavy water, the world’s entire stock. The ship heads for the United Kingdom.",
     "affiche": true
    },
    {
@@ -219,7 +219,7 @@
     "court": "Fissile plutonium",
     "titre": "Plutonium-239 is fissile",
     "article": "beyond-the-known-world",
-    "texte": "Segrè and Seaborg confirm it: plutonium-239 fissions even better than uranium-235. A second road to the bomb has just opened.",
+    "texte": "Segrè and Seaborg confirm that plutonium-239 is fissile. It fissions even better than uranium-235. A second road to the bomb has just opened.",
     "affiche": true
    },
    {
@@ -227,13 +227,13 @@
     "court": "CP-1 goes critical",
     "titre": "Fermi’s pile goes critical",
     "article": "atomic-ambition",
-    "texte": "Beneath the stands of a Chicago stadium, Enrico Fermi’s pile sustains the first controlled chain reaction. “The Italian navigator has landed in the New World.”",
+    "texte": "Beneath the stands of a Chicago stadium, CP-1, the pile designed by Enrico Fermi, sustains the first controlled chain reaction. “The Italian navigator has landed in the New World,” Arthur Compton announces in a coded message.",
     "affiche": true
    },
    {
     "date": "1945-08-06",
     "court": "Hiroshima",
-    "titre": "The United States drops the bomb on Hiroshima",
+    "titre": "The United States drops an atomic bomb on Hiroshima",
     "article": "atomic-ambition",
     "texte": "A uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the power of the atom.",
     "affiche": true
@@ -259,7 +259,7 @@
     "court": "De Gaulle steps down",
     "titre": "General de Gaulle leaves power",
     "article": "atomic-ambition",
-    "texte": "Three months after creating the CEA, General de Gaulle resigns as head of the Provisional Government. He will not return until 1958.",
+    "texte": "Three months after creating the CEA, General de Gaulle resigns as head of the Provisional Government (GPRF). He will not return until 1958.",
     "affiche": true
    },
    {
@@ -299,7 +299,7 @@
     "court": "Stockholm Appeal",
     "titre": "The Partisans of Peace launch the Stockholm Appeal",
     "article": "atomic-ambition",
-    "texte": "The Partisans of Peace movement, chaired by Frédéric Joliot, calls for atomic weapons to be banned. The CEA’s High Commissioner finds himself on the front line.",
+    "texte": "The Partisans of Peace movement, chaired by Frédéric Joliot, calls for atomic weapons to be banned. The CEA’s High Commissioner is left in a fragile position.",
     "affiche": true
    },
    {
@@ -323,14 +323,14 @@
     "court": "Gaillard Plan",
     "titre": "The Gaillard Plan becomes law",
     "article": "atomic-ambition",
-    "texte": "Vincent Auriol promulgates the Gaillard Act, the first five-year plan for atomic energy. On the programme: two plutonium-producing reactors and a plant to extract it. Plutonium, but what for?",
+    "texte": "Vincent Auriol promulgates the first five-year plan for atomic energy. On the programme: two plutonium-producing reactors and a plant to extract it. Plutonium, but what for?",
     "affiche": true
    },
    {
-    "date": "1954-11-04",
-    "court": "Explosives committee",
+    "date": "1954-11",
+    "court": "CEN and BEG created",
     "titre": "The CEA secretly studies the bomb",
-    "texte": "The Nuclear Explosives Committee (CEN), then the CEA’s General Studies Bureau (BEG), come into being. Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
+    "texte": "In November the Nuclear Explosives Committee (CEN) is born, followed on 29 December by the CEA’s General Studies Bureau (BEG). Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
     "affiche": true
    },
    {
@@ -351,7 +351,7 @@
     "date": "1956-11-30",
     "court": "2nd protocol",
     "titre": "The CEA is tasked with building the bomb",
-    "texte": "By government decision, the CEA will build a prototype nuclear weapon and carry out the experimental explosions. The armed forces will handle logistics. The bomb is no longer taboo.",
+    "texte": "The CEA will build a prototype atomic weapon and carry out the experimental explosions. The armed forces will handle logistics. The bomb is under way.",
     "affiche": true
    },
    {
@@ -364,7 +364,7 @@
    {
     "date": "1958-04-11",
     "court": "Test decided",
-    "titre": "Félix Gaillard orders the first nuclear test",
+    "titre": "Félix Gaillard sets preparations for the first nuclear test in motion",
     "texte": "President of the Council Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
     "affiche": true
    },
@@ -372,14 +372,14 @@
     "date": "1959-02-20",
     "court": "Plutonium ingot",
     "titre": "The CEA obtains its first plutonium ingot",
-    "texte": "The CEA obtains its first ingot of plutonium metal. The raw material of the bomb is now in its hands.",
+    "texte": "The CEA obtains its first ingot of plutonium metal. It is well on the way to securing the raw material for the bomb.",
     "affiche": true
    },
    {
     "date": "1960-02-13",
     "court": "Gerboise Bleue",
     "titre": "France detonates its first bomb",
-    "texte": "At Reggane, in the Sahara, the Gerboise Bleue test releases some 70 kilotons. “Hurrah for France!” de Gaulle cables. France becomes the world’s fourth nuclear power.",
+    "texte": "At Reggane, in the Sahara, the Gerboise Bleue test releases some 70 kilotons. “Hurrah for France!” de Gaulle cables. France becomes the world’s fourth atomic power.",
     "affiche": true
    }
   ],
