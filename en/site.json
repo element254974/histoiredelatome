@@ -10,7 +10,6 @@
     "date": "1895-11-08",
     "court": "X-rays",
     "titre": "Röntgen discovers X-rays",
-    "article": "a-new-era",
     "texte": "In his laboratory in Würzburg, Wilhelm Röntgen discovers an unknown radiation that passes through matter. His most famous radiograph? His wife’s hand, wedding ring and all.",
     "affiche": true
    },
@@ -18,15 +17,13 @@
     "date": "1896-03-01",
     "court": "Natural radioactivity",
     "titre": "Becquerel discovers natural radioactivity",
-    "article": "a-new-era",
-    "texte": "A cloudy sky thwarts Henri Becquerel’s experiment. Yet his uranium salts, put away in a drawer, still leave their mark on the photographic plate. They radiate all by themselves…",
+    "texte": "With no sunshine to “activate” his uranium salts, Henri Becquerel puts them away in a drawer, on a photographic plate. Yet the plate is exposed: uranium radiates on its own!",
     "affiche": true
    },
    {
     "date": "1897-04-30",
     "court": "Electron",
     "titre": "Thomson discovers the electron",
-    "article": "a-new-era",
     "texte": "While studying cathode rays, Joseph John Thomson identifies the electron. The atom, once thought indivisible, therefore contains particles smaller than itself.",
     "affiche": true
    },
@@ -34,7 +31,6 @@
     "date": "1911-03-07",
     "court": "Atomic\nnucleus",
     "titre": "Rutherford discovers the atomic nucleus",
-    "article": "a-new-era",
     "texte": "Fired at a thin sheet of gold, a few alpha particles bounce back. Ernest Rutherford draws a dizzying conclusion: the mass of the atom is packed into a tiny nucleus.",
     "affiche": true
    },
@@ -43,7 +39,6 @@
     "court": "Neutron\nimagined",
     "titre": "Rutherford imagines the neutron",
     "texte": "Ernest Rutherford supposes that the nucleus harbours a particle with no electric charge. It still has to be found: it will elude physicists for twelve years.",
-    "article": "a-new-era",
     "affiche": true
    },
    {

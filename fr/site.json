@@ -9,7 +9,6 @@
   "evenements": [
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Rayons X",
     "date": "1895-11-08",
     "texte": "Dans son laboratoire de Wurtzbourg, Wilhelm Röntgen découvre un rayonnement inconnu qui traverse la matière. Sa radiographie la plus célèbre ? La main de son épouse, alliance comprise.",
@@ -17,15 +16,13 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Radioactivité naturelle",
     "date": "1896-03-01",
-    "texte": "Un ciel trop nuageux contrarie l’expérience d’Henri Becquerel. Ses sels d’uranium, rangés dans un tiroir, impressionnent pourtant la plaque photographique. Ils rayonnent tout seuls…",
+    "texte": "Faute de soleil pour « activer » ses sels d’uranium, Henri Becquerel les range dans un tiroir, sur une plaque photographique. La plaque est pourtant impressionnée : l’uranium rayonne tout seul !",
     "titre": "Becquerel découvre la radioactivité naturelle"
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Électron",
     "date": "1897-04-30",
     "texte": "En étudiant les rayons cathodiques, Joseph John Thomson identifie l’électron. L’atome, que l’on croyait indivisible, renferme donc des particules plus petites que lui.",
@@ -33,7 +30,6 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Noyau\natomique",
     "date": "1911-03-07",
     "texte": "Envoyées sur une mince feuille d’or, quelques particules alpha rebondissent. Ernest Rutherford en tire une conclusion vertigineuse : la masse de l’atome tient dans un minuscule noyau.",
@@ -41,7 +37,6 @@
    },
    {
     "affiche": true,
-    "article": "une-nouvelle-ere",
     "court": "Neutron\nimaginé",
     "date": "1920-06-03",
     "texte": "Ernest Rutherford suppose que le noyau abrite une particule sans charge électrique. Encore faut-il la trouver : elle se dérobera pendant douze ans.",
