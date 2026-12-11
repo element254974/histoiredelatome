@@ -432,9 +432,11 @@ function renderHome(anchor) {
    ou version modifiée en ligne). Espacement régulier, étiquettes en quinconce. */
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-function dateFr(d, court) {
+function dateFr(d, court, fin) { // fin = « AAAA-MM » : période de mois, ex. nov.-déc. 1954 (Bap 11/12)
   const [y, m, j] = String(d || '').split('-').map(Number); if (!y) return '';
   const M = court ? MOIS_C : MOIS;
+  const [y2, m2] = String(fin || '').split('-').map(Number);
+  if (m && y2 === y && m2 && m2 !== m) return M[m - 1] + '-' + M[m2 - 1] + ' ' + y;
   return (j ? (j === 1 ? '1er' : j) + ' ' : '') + (m ? M[m - 1] + ' ' : '') + y;
 }
 // date de publication → « Publié le jj/mm/aaaa » (accepte 2025-03-12, 12/03/2025 ou 12 mars 2025)
@@ -464,7 +466,7 @@ function drawFrise(box, det, cap) {
   const NIV = ['haut-1', 'bas-1', 'haut-2', 'bas-2'];
   const btns = evs.map((e, i) => {
     const b = el('button', 'frise-ev ' + NIV[i % 4]); b.type = 'button';
-    b.append(el('span', 'fe-date', dateFr(e.date, true)), el('span', 'fe-nom', typo(e.court || e.titre || '')));
+    b.append(el('span', 'fe-date', dateFr(e.date, true, e.fin)), el('span', 'fe-nom', typo(e.court || e.titre || '')));
     let prevY = i && evs[i - 1].date.slice(0, 4);
     if (!i || prevY !== e.date.slice(0, 4)) b.classList.add('an');   // première date de l'année : point plus marqué
     b.onclick = () => show(i, true);
@@ -475,7 +477,7 @@ function drawFrise(box, det, cap) {
     btns.forEach((b, k) => b.classList.toggle('on', k === i));
     det.replaceChildren(); det.classList.remove('vide');
     const c = el('div', 'fd-card');
-    c.append(el('span', 'fd-date', dateFr(e.date)), el('b', null, typo(e.titre || e.court || '')));
+    c.append(el('span', 'fd-date', dateFr(e.date, false, e.fin)), el('b', null, typo(e.titre || e.court || '')));
     if (e.texte) c.append(el('p', null, typo(e.texte)));
     if (e.suspense) { // événement d'un épisode à paraître : encart flouté, pour le suspense (Bap 11/12). Retirer « suspense » à la parution.
       c.classList.add('fd-suspense'); [...c.children].slice(1).forEach(x => { x.classList.add('fd-flou'); x.setAttribute('aria-hidden', 'true'); });

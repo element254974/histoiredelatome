@@ -332,7 +332,8 @@
     "titre": "The CEA secretly studies the bomb",
     "texte": "In November the Nuclear Explosives Committee (CEN) is born, followed on 29 December by the CEA’s General Studies Bureau (BEG). Their secret mission: to study a plutonium weapon. Officially, nothing has been decided.",
     "affiche": true,
-    "suspense": true
+    "suspense": true,
+    "fin": "1954-12"
    },
    {
     "date": "1955-05-20",
