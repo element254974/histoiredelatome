@@ -7,7 +7,7 @@
   "titre": "The atomic adventure at a glance",
   "evenements": [
    {
-    "date": "1895",
+    "date": "1895-11-08",
     "court": "X-rays",
     "titre": "Röntgen discovers X-rays",
     "article": "a-new-era",
@@ -15,7 +15,7 @@
     "affiche": true
    },
    {
-    "date": "1896",
+    "date": "1896-03-01",
     "court": "Natural radioactivity",
     "titre": "Becquerel discovers natural radioactivity",
     "article": "a-new-era",
@@ -23,7 +23,7 @@
     "affiche": true
    },
    {
-    "date": "1897",
+    "date": "1897-04-30",
     "court": "Electron",
     "titre": "Thomson discovers the electron",
     "article": "a-new-era",
@@ -31,7 +31,7 @@
     "affiche": true
    },
    {
-    "date": "1911",
+    "date": "1911-03-07",
     "court": "Atomic\nnucleus",
     "titre": "Rutherford discovers the atomic nucleus",
     "article": "a-new-era",
@@ -39,7 +39,7 @@
     "affiche": true
    },
    {
-    "date": "1920",
+    "date": "1920-06-03",
     "court": "Neutron\nimagined",
     "titre": "Rutherford imagines the neutron",
     "texte": "Ernest Rutherford supposes that the nucleus harbours a particle with no electric charge. It still has to be found: it will elude physicists for twelve years.",
@@ -55,7 +55,7 @@
     "affiche": true
    },
    {
-    "date": "1932-02",
+    "date": "1932-02-17",
     "court": "Neutron identified",
     "titre": "Chadwick discovers the neutron",
     "article": "a-new-era",
