@@ -576,3 +576,6 @@ footer{position:relative}
 .sources summary .devise{font-style:normal}   /* et en romain (Bap 10/12) */
 .sources summary .devise::before{content:"«\202F"}.sources summary .devise::after{content:"\202F»"}   /* devise entre guillemets (Bap 10/12) */
 html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .sources summary .devise::after{content:"”"}
+
+.sources-kicker::after{color:var(--encre)}   /* point entre « Sources » et la devise en noir (Bap 11/12) */
+@media (max-width:600px){.sources summary .devise{display:none}}   /* devise des Sources masquée sur téléphone (Bap 11/12) */
