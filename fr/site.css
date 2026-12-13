@@ -617,9 +617,9 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 .pt-vivant{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* « À lire absolument » sur la référence des Sources, texte au survol / au toucher (Bap 11/12, proposition A) */
-.post li.a-lire{cursor:help}
+.post li.a-lire .a-lire-tag{cursor:help}
 .a-lire-tag{display:inline-block;text-indent:0;margin:0 .55em 0 0;padding:1px 9px 0;border:1px solid color-mix(in srgb,var(--sarcelle) 50%,transparent);border-radius:99px;font:600 .68rem/1.6 var(--police-titre);letter-spacing:.1em;text-transform:uppercase;color:var(--sarcelle);vertical-align:.12em;white-space:nowrap;transition:background .15s,color .15s}
-.post li.a-lire:hover .a-lire-tag,.post li.a-lire:focus-visible .a-lire-tag{background:var(--sarcelle);color:#fff;border-color:var(--sarcelle)}
+.post li.a-lire .a-lire-tag:hover,.post li.a-lire:focus-visible .a-lire-tag{background:var(--sarcelle);color:#fff;border-color:var(--sarcelle)}
 .a-lire-texte{display:none}
 .pop.pop-lire{max-width:min(27rem,calc(100vw - 32px));border-top-color:var(--sarcelle);font:400 1rem/1.55 var(--police-titre);text-align:var(--alignement-texte)}
 .pop-lire .pop-kicker{display:block;margin-bottom:6px;font:600 .72rem var(--police-titre);letter-spacing:.12em;text-transform:uppercase;color:var(--sarcelle)}
