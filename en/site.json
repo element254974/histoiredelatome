@@ -24,7 +24,7 @@
     "date": "1897-04-30",
     "court": "First\nparticle",
     "titre": "Thomson discovers the electron",
-    "texte": "While studying cathode rays, Joseph John Thomson identifies the electron, the first subatomic particle known. The atom, once thought indivisible, therefore contains particles smaller than itself.",
+    "texte": "While studying cathode rays, Joseph John Thomson identifies the electron, the first known subatomic particle. The atom, once thought indivisible, therefore contains particles smaller than itself.",
     "affiche": true
    },
    {
@@ -254,7 +254,7 @@
     "court": "Bombing of Hiroshima",
     "titre": "The United States drops an atomic bomb on Hiroshima",
     "article": "atomic-ambition",
-    "texte": "An atomic uranium bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the terrible power of the atom.",
+    "texte": "A uranium atomic bomb destroys Hiroshima. Three days later, a plutonium bomb strikes Nagasaki. The world discovers the terrible power of the atom.",
     "affiche": true
    },
    {
@@ -341,7 +341,7 @@
     "date": "1951-12-10",
     "court": "Chemistry Nobel",
     "titre": "McMillan and Seaborg receive the Nobel Prize in Chemistry",
-    "texte": "Edwin McMillan and Glenn Seaborg receive the Nobel Prize in Chemistry for their discoveries in the transuranium elements, including neptunium and plutonium.",
+    "texte": "Edwin McMillan and Glenn Seaborg receive the Nobel Prize in Chemistry for their discoveries in the chemistry of the transuranium elements, including neptunium and plutonium.",
     "article": "beyond-the-known-world",
     "affiche": true
    },
