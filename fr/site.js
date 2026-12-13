@@ -609,7 +609,24 @@ function renderArticle(ep) {
       if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit|book|memoir|traces/i.test(li.textContent)) {
         p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
       }
-      if (p && A2.encart_lecture !== true) { p.remove(); return; }   // encart « À lire absolument » supprimé (Bap 10/12) ; rétablir : site.json article.encart_lecture = true
+      if (p && A2.encart_lecture !== true) {   // « À lire absolument » : plus d'encart en bas, mais une étiquette sur LA référence, texte au survol (Bap 11/12)
+        const nz = s => s.replace(/[’']/g, "'").replace(/[\s  ]+/g, ' ').trim().toLowerCase();
+        const titres = [...p.querySelectorAll('em, i')].map(x => nz(x.textContent)).filter(x => x.length > 6);
+        const lis = [...d.querySelectorAll(':scope > ul > li')];
+        let refs = lis.filter(x => titres.some(t => nz(x.textContent).includes(t))).slice(0, 1);
+        if (!refs.length) {   // pas de titre en italique (ex. conférences Nobel) : la ou les références qui partagent le plus de mots avec le texte
+          const mots = new Set(nz(p.textContent).split(/[^a-zà-ÿ0-9]+/).filter(m => m.length > 3));
+          const sc = lis.map(x => new Set(nz(x.textContent).split(/[^a-zà-ÿ0-9]+/).filter(m => mots.has(m))).size), max = Math.max(0, ...sc);
+          if (max >= 3) refs = lis.filter((x, i) => sc[i] === max).slice(0, 2);
+        }
+        refs.forEach((ref, k) => { if (ref.classList.contains('a-lire')) return;
+          ref.classList.add('a-lire'); ref.tabIndex = 0;
+          const tag = el('span', 'a-lire-tag', (L.pour_aller_plus_loin || 'À lire absolument'));
+          const fl = ref.querySelector(':scope > .fl'); if (fl) fl.after(tag); else ref.prepend(tag);
+          const tx = el('span', 'a-lire-texte'); tx.hidden = true; tx.append(...[...p.childNodes].map(n => n.cloneNode(true))); ref.append(tx);
+        });
+        p.remove(); return;
+      }   // encart « À lire absolument » supprimé (Bap 10/12) ; rétablir : site.json article.encart_lecture = true
       if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
     });
     { // « Une remarque sur cet épisode ? » : juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
@@ -703,6 +720,8 @@ document.addEventListener('click', ev => {
     if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
     return;
   }
+  const al = ev.target.closest('.post li.a-lire');   // « À lire absolument » au doigt : un toucher ouvre, un second ferme
+  if (al && !ev.target.closest('a')) { if (popFor === al) hidePop(true); else showPop(al); return; }
   const fn = ev.target.closest('.fn-ref');
   if (fn) {
     if (innerWidth >= 1320) { const f = fn.parentElement; f.classList.add('hl'); setTimeout(() => f.classList.remove('hl'), 1400); }
@@ -897,8 +916,11 @@ let popFor = null, hideT = 0;
 function showPop(t) {
   clearTimeout(hideT);
   const L = SITE.libelles;
-  pop.replaceChildren();
-  if (t.classList.contains('term')) {
+  pop.replaceChildren(); pop.classList.remove('pop-lire');
+  if (t.matches('li.a-lire')) {
+    const tx = t.querySelector('.a-lire-texte'); if (!tx) return;
+    pop.classList.add('pop-lire'); pop.append(el('span', 'pop-kicker', (L.pour_aller_plus_loin || 'À lire absolument')), ...[...tx.childNodes].map(n => n.cloneNode(true)));
+  } else if (t.classList.contains('term')) {
     pop.append(el('b', null, t.dataset.term.replace(/^[a-zà-ÿ]/, c => c.toUpperCase())), document.createTextNode(t.dataset.def));
     const ep = EPS.find(e => e.slug === t.dataset.from);
     const f = el('span', 'from');
@@ -917,7 +939,7 @@ function showPop(t) {
   } else return;
   popFor = t; pop.style.left = '0px'; pop.style.top = '0px'; pop.hidden = false;
   const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
-  const r = t.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const r = (t.matches('li.a-lire') && t.querySelector('.a-lire-tag') || t).getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   const left = Math.min(Math.max(16, r.left + r.width / 2 - pw / 2), W - pw - 16);
   let top = r.bottom + 10; if (top + ph > H - 10) top = r.top - ph - 10;
   pop.style.left = left + 'px'; pop.style.top = Math.max(10, top) + 'px';
@@ -927,7 +949,7 @@ function hidePop(now) {
   const h = () => { pop.hidden = true; popFor = null; };
   if (now) h(); else hideT = setTimeout(h, 220);
 }
-const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
+const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref, .post li.a-lire';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
 document.addEventListener('mouseover', e => {
   if (!matchMedia('(hover: hover)').matches) return;
   if (e.target.closest('.pop')) { clearTimeout(hideT); return; }
