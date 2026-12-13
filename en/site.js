@@ -723,7 +723,7 @@ document.addEventListener('click', ev => {
     if (ROUTE() === slug) goAnchor(id); else { pendingAnchor = id; ALLER(slug); }
     return;
   }
-  const al = ev.target.closest('.post li.a-lire');   // « À lire absolument » au doigt : un toucher ouvre, un second ferme
+  const al = ev.target.closest('.post li.a-lire .a-lire-tag')?.closest('li.a-lire');   // « À lire absolument » au doigt : un toucher ouvre, un second ferme
   if (al && !ev.target.closest('a')) { if (popFor === al) hidePop(true); else showPop(al); return; }
   const fn = ev.target.closest('.fn-ref');
   if (fn) {
@@ -952,11 +952,11 @@ function hidePop(now) {
   const h = () => { pop.hidden = true; popFor = null; };
   if (now) h(); else hideT = setTimeout(h, 220);
 }
-const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref, .post li.a-lire';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
+const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref, .post li.a-lire .a-lire-tag';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
 document.addEventListener('mouseover', e => {
   if (!matchMedia('(hover: hover)').matches) return;
   if (e.target.closest('.pop')) { clearTimeout(hideT); return; }
-  const t = e.target.closest(POPS);
+  let t = e.target.closest(POPS); if (t?.classList.contains('a-lire-tag')) t = t.closest('li.a-lire');   // « À lire absolument » : bulle au survol de l'étiquette seulement (Bap 13/12)
   if (t && t !== popFor) showPop(t); else if (t) clearTimeout(hideT);
 });
 document.addEventListener('mouseout', e => {
