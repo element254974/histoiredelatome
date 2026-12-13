@@ -32,6 +32,9 @@
   .langue .sw a { font-weight: 500; transition: color .2s; }
   .langue .sw a:hover { color: var(--sarcelle); }
   .langue .sw a:focus-visible { outline: 2px solid var(--sarcelle); outline-offset: -2px; }
+  .devise { margin: -1.3rem 0 2rem; font: 600 1.25rem/1.3 var(--police-texte); color: var(--encre-douce); }   /* devise latine (Bap 13/12), comme celle des Sources */
+  .devise::before { content: "«\202F"; } .devise::after { content: "\202F»"; }
+  html[lang|=en] .devise::before { content: "“"; } html[lang|=en] .devise::after { content: "”"; }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="dfec6ea7-c8d7-46ab-bc73-3be81fe321c7" data-domains="histoiredelatome.com" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
@@ -39,6 +42,7 @@
 <main>
   <div class="haut"><a class="retour" href="./">← A Brief History of the Atom</a><div class="langue"><span class="sw"><a href="/fr/mentions-legales.html" lang="fr" hreflang="fr" onclick="try{localStorage.setItem('langue',this.hreflang)}catch(e){}" title="Lire en français">FR</a><b>EN</b></span></div></div>
   <h1>Legal notice</h1>
+  <p class="devise" lang="la">Nemo censetur ignorare legem</p>
 
   <h2>Publisher</h2>
   <p>This is a personal, non-commercial website. Its texts are written by Bertrand Pelloux.</p>
