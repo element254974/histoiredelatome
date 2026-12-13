@@ -590,7 +590,7 @@ function renderArticle(ep) {
     main.querySelectorAll('details.notes').forEach(d => d.open = A2.notes_ouvertes !== false);
     // bloc « Notes » en fin d'article : masqué (Bap, 7/12) ; chaque note reste lisible au survol, au clic sur [n] et dans la marge. Rétablir : site.json article.bloc_notes = true
     if (A2.bloc_notes === false) main.querySelectorAll('details.notes').forEach(d => d.remove());
-    // sources : pas d'espace avant le texte ; la recommandation de lecture finale (sans flèche) reçoit un petit titre
+    // sources : pas d'espace avant le texte ; la recommandation de lecture finale devient l'étiquette « À lire absolument » (plus bas)
     main.querySelectorAll('details.sources:not(.notes) li').forEach(li => { const t = li.firstChild; if (t?.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^[\s\u00a0\u202f]+/, ''); });
     // le doigt 👉 des renvois vers un autre article devient la flèche des sources, en sarcelle
     main.querySelectorAll('.renvoi').forEach(n => n.replaceWith((n.querySelector('.renvoi-av')?.textContent || '') + '👉'));   // versions retouchées en ligne enregistrées avec la flèche
@@ -611,7 +611,7 @@ function renderArticle(ep) {
       if (!p && li && li.textContent.length > 150 && /ouvrage|livre|mémoires|retrace|récit|book|memoir|traces/i.test(li.textContent)) {
         p = el('p'); li.querySelector(':scope > .fl')?.remove(); p.append(...li.childNodes); li.closest('ul').after(p); li.remove();
       }
-      if (p && A2.encart_lecture !== true) {   // « À lire absolument » : plus d'encart en bas, mais une étiquette sur LA référence, texte au survol (Bap 11/12)
+      if (p) {   // « À lire absolument » : une étiquette sur LA référence, texte au survol (Bap 11/12) ; l'ancien encart en bas de page n'existe plus (Bap 13/12)
         const nz = s => s.replace(/[’']/g, "'").replace(/[\s  ]+/g, ' ').trim().toLowerCase();
         const titres = [...p.querySelectorAll('em, i')].map(x => nz(x.textContent)).filter(x => x.length > 6);
         const lis = [...d.querySelectorAll(':scope > ul > li')];
@@ -622,14 +622,13 @@ function renderArticle(ep) {
           if (max >= 3) refs = lis.filter((x, i) => sc[i] === max).slice(0, 2);
         }
         refs.forEach((ref, k) => { if (ref.classList.contains('a-lire')) return;
-          ref.classList.add('a-lire'); ref.tabIndex = 0;
-          const tag = el('span', 'a-lire-tag', (L.pour_aller_plus_loin || 'À lire absolument'));
+          ref.classList.add('a-lire');   // étiquette = vrai bouton : Tab + Entrée ouvrent la bulle, texte lu par les lecteurs d'écran (audit 13/12)
+          const tag = el('button', 'a-lire-tag', (L.pour_aller_plus_loin || 'À lire absolument')); tag.type = 'button'; tag.setAttribute('aria-expanded', 'false');
           const fl = ref.querySelector(':scope > .fl'); if (fl) fl.after(tag); else ref.prepend(tag);
-          const tx = el('span', 'a-lire-texte'); tx.hidden = true; tx.append(...[...p.childNodes].map(n => n.cloneNode(true))); ref.append(tx);
+          const tx = el('span', 'a-lire-texte'); tx.hidden = true; tx.id = 'a-lire-texte-' + k; tag.setAttribute('aria-describedby', tx.id); tx.append(...[...p.childNodes].map(n => n.cloneNode(true))); ref.append(tx);
         });
-        p.remove(); return;
-      }   // encart « À lire absolument » supprimé (Bap 10/12) ; rétablir : site.json article.encart_lecture = true
-      if (p && !p.classList.contains('lecture') && L.pour_aller_plus_loin !== '') { p.classList.add('lecture'); p.prepend(el('span', 'lecture-titre', L.pour_aller_plus_loin || 'Pour aller plus loin')); }
+        p.remove();
+      }
     });
     { // « Une remarque sur cet épisode ? » : juste après « Ce jour-là », au-dessus de « À lire absolument » (Bap 10/12)
       main.querySelectorAll('.contact-ligne').forEach(n => n.remove());   // une version enregistrée en mode Texte peut en contenir une
@@ -646,11 +645,8 @@ function renderArticle(ep) {
       const ab = abonnementBloc(ep);
       if (ab) { const nx = main.querySelector('.post aside.next'); if (nx) { const box = el('aside', 'next abo-seul'); box.append(ab); nx.after(box); } else { const c = main.querySelector('details.notes, details.sources'); const box = el('aside', 'next abo-seul'); box.append(ab); if (c) c.before(box); else (main.querySelector('.post') || main).append(box); } }
     }
-    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, remarque et partage (placés ci-dessus), notes, l'ouvrage à lire, sources, au prochain numéro, abonnement
+    { // ordre de fin (Bap 10/12, « article d'abord ») : Ce jour-là, remarque et partage (placés ci-dessus), notes, sources, au prochain numéro, abonnement
       const post = main.querySelector('.post') || main, sg = post.querySelector(':scope > p.signature');
-      const src = [...post.querySelectorAll(':scope > details.sources:not(.notes)')].pop();
-      const lec = src?.querySelector(':scope > p.lecture');
-      if (lec) src.before(lec);
       const der = [...post.querySelectorAll(':scope > details.notes, :scope > details.sources')].pop();
       // sans « Ce jour-là », la remarque et le partage suivent les sources
       const fin = [...(sg ? [] : [post.querySelector(':scope > .contact-ligne'), post.querySelector(':scope > .partage-ligne')]), post.querySelector(':scope > aside.next:not(.abo-seul)'), post.querySelector(':scope > aside.abo-seul')];
@@ -918,6 +914,7 @@ let popFor = null, hideT = 0;
 function showPop(t) {
   clearTimeout(hideT);
   const L = SITE.libelles;
+  if (popFor && popFor !== t) lireOuvert(false);
   pop.replaceChildren(); pop.classList.remove('pop-lire');
   if (t.matches('li.a-lire')) {
     const tx = t.querySelector('.a-lire-texte'); if (!tx) return;
@@ -939,16 +936,17 @@ function showPop(t) {
     const n = t.nextElementSibling.cloneNode(true); n.removeAttribute('id');
     pop.append(n);
   } else return;
-  popFor = t; pop.style.left = '0px'; pop.style.top = '0px'; pop.hidden = false;
+  popFor = t; lireOuvert(true); pop.style.left = '0px'; pop.style.top = '0px'; pop.hidden = false;
   const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const r = (t.matches('li.a-lire') && t.querySelector('.a-lire-tag') || t).getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
   const left = Math.min(Math.max(16, r.left + r.width / 2 - pw / 2), W - pw - 16);
   let top = r.bottom + 10; if (top + ph > H - 10) top = r.top - ph - 10;
   pop.style.left = left + 'px'; pop.style.top = Math.max(10, top) + 'px';
 }
+function lireOuvert(v) { if (popFor?.matches?.('li.a-lire')) popFor.querySelector('.a-lire-tag')?.setAttribute('aria-expanded', v); }   // « À lire absolument » : état de la bulle pour les lecteurs d'écran
 function hidePop(now) {
   clearTimeout(hideT);
-  const h = () => { pop.hidden = true; popFor = null; };
+  const h = () => { lireOuvert(false); pop.hidden = true; popFor = null; };
   if (now) h(); else hideT = setTimeout(h, 220);
 }
 const POPS = '.post a.term, .post a.xref:not(.next-link), .fn-ref, .post li.a-lire .a-lire-tag';   // pas de bulle sur le bouton « Lire … » d'Au prochain numéro (Bap 10/12)
@@ -966,6 +964,7 @@ document.addEventListener('mouseout', e => {
 let popY = 0; new MutationObserver(() => { if (!pop.hidden) popY = scrollY; }).observe(pop, { attributes: true, attributeFilter: ['hidden'] });
 addEventListener('scroll', () => { if (popFor && (matchMedia('(hover: hover)').matches || Math.abs(scrollY - popY) > 60)) hidePop(true); }, { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
+document.addEventListener('focusout', e => { if (e.target.matches?.('.a-lire-tag') && popFor === e.target.closest('li.a-lire')) hidePop(false); });   // au clavier : la bulle se ferme quand on quitte l'étiquette
 
 
 boot();
