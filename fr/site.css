@@ -623,3 +623,10 @@ html[lang|=en] .sources summary .devise::before{content:"“"}html[lang|=en] .so
 .a-lire-texte{display:none}
 .pop.pop-lire{max-width:min(27rem,calc(100vw - 32px));border-top-color:var(--sarcelle);font:400 1rem/1.55 var(--police-titre);text-align:var(--alignement-texte)}
 .pop-lire .pop-kicker{display:block;margin-bottom:6px;font:600 .72rem var(--police-titre);letter-spacing:.12em;text-transform:uppercase;color:var(--sarcelle)}
+
+/* devise d'Aristote au pied de page : latin en romain entre guillemets (Bap 13/12) */
+footer .foot-devise{font-style:normal}
+footer .foot-devise::before{content:"«\202F"}
+footer .foot-devise::after{content:"\202F»"}
+html[lang|=en] footer .foot-devise::before{content:"“"}
+html[lang|=en] footer .foot-devise::after{content:"”"}

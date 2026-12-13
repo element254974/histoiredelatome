@@ -151,6 +151,8 @@ function boot() {
       if (s.auteur && s.auteur_lien) { const f = $('#foot'), t = f.textContent, i = t.indexOf(s.auteur);
         if (i >= 0) { const a = el('a', 'lien-auteur', t.slice(i, i + s.auteur.length)); a.href = s.auteur_lien; a.target = '_blank'; a.rel = 'noopener';
           f.textContent = ''; f.append(t.slice(0, i), a, t.slice(i + s.auteur.length)); } }
+      // devise d'Aristote au pied de page, en latin, en romain entre guillemets (Bap 13/12)
+      if (s.pied_devise && !$('footer .foot-devise')) { const dv = el('div', 'wrap foot-devise', s.pied_devise); dv.lang = 'la'; $('#foot').after(dv); }
       // copyright : de l'année de création à l'année en cours (calculée automatiquement)
       if (s.copyright) { const an = new Date().getFullYear(), d = s.copyright.debut || an;
         const c = el('div', 'wrap copyright', `© ${d < an ? d + '–' + an : an} ${s.copyright.titulaire ?? ''}`.trim()); $('footer').append(c);
