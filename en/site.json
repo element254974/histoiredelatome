@@ -500,7 +500,15 @@
   "recherche_aucun": "No results.",
   "recherche_autres": "+ {n} more passages",
   "recherche_autre": "+ 1 more passage",
-  "recherche_fermer": "Close search"
+  "recherche_fermer": "Close search",
+  "emotions": {
+   "coeur": "Love it",
+   "bravo": "Bravo",
+   "triste": "Sad",
+   "question": "Puzzled",
+   "barre": "React to this passage",
+   "vous": "you"
+  }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",

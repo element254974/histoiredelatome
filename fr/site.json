@@ -727,7 +727,15 @@
   "recherche_aucun": "Aucun résultat.",
   "recherche_autres": "+ {n} autres passages",
   "recherche_autre": "+ 1 autre passage",
-  "recherche_fermer": "Fermer la recherche"
+  "recherche_fermer": "Fermer la recherche",
+  "emotions": {
+   "coeur": "J’aime",
+   "bravo": "Bravo",
+   "triste": "Triste",
+   "question": "Je m’interroge",
+   "barre": "Réagir à ce passage",
+   "vous": "vous"
+  }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "episodes": [
