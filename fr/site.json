@@ -729,12 +729,12 @@
   "recherche_autre": "+ 1 autre passage",
   "recherche_fermer": "Fermer la recherche",
   "emotions": {
-   "coeur": "J’aime",
-   "bravo": "Bravo",
-   "triste": "Triste",
-   "question": "Je m’interroge",
+   "coeur": "J’adore !",
+   "bravo": "Bravo !",
+   "triste": "Cela me fend le cœur !",
+   "question": "Je n’ai rien compris !",
    "barre": "Réagir à ce passage",
-   "vous": "vous"
+   "vous": "votre réaction"
   }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",

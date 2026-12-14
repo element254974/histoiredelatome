@@ -984,6 +984,7 @@ const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { 
 const EMO_P = '.post p:not(.signature):not(.contact-ligne):not(.lede)';
 const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
 const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
+const emoCourt = k => emoLib(k).replace(/[\s\u00a0\u202f]*[!?]$/, '');   // sans le point d’exclamation, pour les lecteurs d’écran
 const emoSurSite = () => /(^|\.)histoiredelatome\.com$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const emoApi = () => emoSurSite() ? ((SITE.reactions && SITE.reactions.api) || '').replace(/\/$/, '') : '';   // le service n'accepte que histoiredelatome.com : la maquette reste en aperçu
 const emoApercu = () => /[?&]emotions-apercu\b/.test(location.search) || !emoSurSite();   // maquette : compteurs fictifs ; site public sans adresse de service : fonction absente
@@ -1019,7 +1020,7 @@ function emoMarque(p) {
   const m = el('span', 'emo-marque'); m.contentEditable = 'false';
   EMO.forEach(([k]) => { if (!n[k]) return;
     const b = el('button', 'emo-n' + (moi[k] ? ' moi' : '')); b.type = 'button'; b.dataset.emo = k;
-    b.title = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoLib(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
+    b.dataset.bulle = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoCourt(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
     b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
   p.classList.add('emo-p');
   if (EMO_MARGE.matches) p.prepend(m); else p.append(m);   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
@@ -1048,19 +1049,22 @@ function emoDessiner(main, ep) {
   emoBap();
   cleanup.push(() => { emoCacher(); ['emo', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); EMO_VUE.ep = EMO_VUE.post = null; EMO_VUE.par = new Map(); });
 }
-function emoBasculer(p, k, texte) {   // ajoute (ou retire) l'émotion du lecteur sur ce paragraphe
+function emoBasculer(p, k, texte) {   // une seule émotion par lecteur et par paragraphe (Bap 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
   const s = emoEtat(), slug = EMO_VUE.ep.slug, cle = emoCle(p); s[slug] ||= {}; const m = s[slug][cle] ||= { e: {} };
   const avant = !!m.e[k], retirer = avant && texte === undefined;
+  const remplacees = retirer ? [] : Object.keys(m.e).filter(x => x !== k);
+  remplacees.forEach(x => delete m.e[x]);
   if (retirer) delete m.e[k]; else m.e[k] = 1;
   if (texte) m.t = texte; if (!Object.keys(m.e).length) delete s[slug][cle];
   emoSauver(s);
   const api = emoApi();
-  if (api && avant !== !retirer) {   // envoi au service partagé ; compteur mis à jour tout de suite
-    const c = EMO_VUE.serveur[cle] ||= {}; c[k] = Math.max(0, (c[k] || 0) + (retirer ? -1 : 1));
+  const envoyer = (e, ret) => {   // service partagé ; compteur mis à jour tout de suite
+    const c = EMO_VUE.serveur[cle] ||= {}; c[e] = Math.max(0, (c[e] || 0) + (ret ? -1 : 1));
     fetch(`${api}/reagir`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-      body: JSON.stringify({ slug, p: cle, emo: k, jeton: emoJeton(), texte: texte || '', debut: emoDebut(p), retirer }) })
+      body: JSON.stringify({ slug, p: cle, emo: e, jeton: emoJeton(), texte: ret ? '' : (texte || ''), debut: emoDebut(p), retirer: ret }) })
       .then(r => { if (!r.ok) throw r.status; }).catch(() => { });
-  }
+  };
+  if (api) { remplacees.forEach(e => envoyer(e, true)); if (avant !== !retirer) envoyer(k, retirer); }
   emoMarque(p); emoSurligner();
   const b = p.querySelector(`.emo-marque [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
 }
@@ -1068,7 +1072,7 @@ let EMO_BARRE = null, EMO_SOURIS = null;
 function emoBarre() {
   if (EMO_BARRE) return EMO_BARRE;
   const b = el('div', 'emo-barre'); b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', emoLib('barre')); b.hidden = true;
-  EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.title = emoLib(k); x.setAttribute('aria-label', emoLib(k)); x.append(emoIcone(k)); b.append(x); });
+  EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.dataset.bulle = emoLib(k); x.setAttribute('aria-label', emoCourt(k)); x.append(emoIcone(k)); b.append(x); });
   b.addEventListener('mousedown', e => e.preventDefault());   // garder la sélection au clic
   b.addEventListener('click', e => { const x = e.target.closest('button'); if (!x || !b._p) return;
     const t = (getSelection()?.toString() || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -1081,6 +1085,8 @@ function emoSelection() {
   const r = s.getRangeAt(0), n = r.startContainer, p = (n.nodeType === 1 ? n : n.parentElement)?.closest('p');
   if (!emoEligible(p) || !EMO_VUE.post.contains(p) || s.toString().trim().length < 3) return emoCacher();
   const b = emoBarre(); b._p = p; b.hidden = false;
+  const moi = emoEtat()[EMO_VUE.ep?.slug]?.[emoCle(p)]?.e || {};   // l'émotion déjà choisie pour ce paragraphe, mise en évidence
+  b.querySelectorAll('button').forEach(x => { const on = !!moi[x.dataset.emo]; x.classList.toggle('moi', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const rr = [...r.getClientRects()].filter(x => x.width), haut = rr[0] || r.getBoundingClientRect(), bas = rr.at(-1) || haut;
   const tactile = matchMedia('(pointer: coarse)').matches, bw = b.offsetWidth, bh = b.offsetHeight;
   const x = Math.min(Math.max(8, (tactile ? document.documentElement.clientWidth / 2 : (haut.left + haut.right) / 2) - bw / 2), document.documentElement.clientWidth - bw - 8);
