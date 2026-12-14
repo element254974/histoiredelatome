@@ -987,8 +987,9 @@ const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { 
 const EMO_P = '.post p:not(.signature):not(.contact-ligne):not(.lede)';
 const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
 const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
-const emoApi = () => ((SITE.reactions && SITE.reactions.api) || '').replace(/\/$/, '');
-const emoApercu = () => /[?&]emotions-apercu\b/.test(location.search) || !/(^|\.)histoiredelatome\.com$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // maquette : compteurs fictifs ; site public sans adresse de service : fonction absente
+const emoSurSite = () => /(^|\.)histoiredelatome\.com$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const emoApi = () => emoSurSite() ? ((SITE.reactions && SITE.reactions.api) || '').replace(/\/$/, '') : '';   // le service n'accepte que histoiredelatome.com : la maquette reste en aperçu
+const emoApercu = () => /[?&]emotions-apercu\b/.test(location.search) || !emoSurSite();   // maquette : compteurs fictifs ; site public sans adresse de service : fonction absente
 const emoLs = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
 function emoIcone(k) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'emo-ico'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = EMO.find(e => e[0] === k)[2]; return s; }
 const emoStock = () => emoApi() ? 'emotions' : 'emotions-apercu-2';
