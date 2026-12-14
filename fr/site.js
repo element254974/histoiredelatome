@@ -974,9 +974,9 @@ document.addEventListener('focusout', e => { if (e.target.matches?.('.a-lire-tag
 // Site public : compteurs partagés via le service Cloudflare (site.json « reactions.api ») ; maquette (sans adresse) :
 // aperçu avec compteurs fictifs, choix gardés dans le navigateur. Les mots choisis ne sont visibles que du lecteur
 // (et de Bap, par son lien privé ?reactions=CLE).
-const EMO = [   // cœur, applaudissement 👏, tristesse (visage triste, sans larme), interrogation (Bap 14/12) ; mains : Phosphor Icons « hands-clapping » (licence MIT)
-  ['coeur', 'J’aime', '<path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>'],
-  ['bravo', 'Bravo', '<g transform="scale(.09375)"><path class="plein" d="M160.22,24V8a8,8,0,0,1,16,0V24a8,8,0,0,1-16,0ZM196.1,41a7.91,7.91,0,0,0,4.17,1.17,8,8,0,0,0,6.84-3.83l8-13.11a8,8,0,0,0-13.68-8.33l-8,13.1A8,8,0,0,0,196.1,41Zm47.51,12.59a8,8,0,0,0-10.08-5.16l-15.06,4.85a8,8,0,0,0,2.46,15.62,8.15,8.15,0,0,0,2.46-.39l15.05-4.85A8,8,0,0,0,243.61,53.55ZM217,97.58a80.22,80.22,0,0,1-10.22,94c-.34,1.73-.72,3.46-1.19,5.18A80.17,80.17,0,0,1,58.77,216L23.5,155a26,26,0,0,1,19.24-38.79l-3-5.2a26,26,0,0,1,19.2-38.78L58.24,71A26,26,0,0,1,95.47,36.53,26.06,26.06,0,0,1,140.3,37l12.26,21.2A26.07,26.07,0,0,1,195.81,61ZM109.07,55l0,0h0l25,43.17a26,26,0,0,1,17.33-10L126.42,45a10,10,0,1,0-17.35,10ZM72.12,63l6.46,11.17a26.05,26.05,0,0,1,17.32-10L89.45,53A10,10,0,1,0,72.12,63Zm111.54,81-20.22-35a10,10,0,0,0-17.74,9.25L158.3,140a8,8,0,0,1-13.87,8l-36.5-63A10,10,0,1,0,90.58,95l26.05,45a8,8,0,0,1-13.87,8L71,93h0l0,0a10,10,0,0,0-17.33,10l35.22,61A8,8,0,0,1,75,172L54.72,137a10,10,0,0,0-17.34,10l35.27,61a64.12,64.12,0,0,0,117.42-15.44A63.52,63.52,0,0,0,183.66,144Zm19.41-38.42L181.93,69A10,10,0,0,0,164.55,79l33,57.05A80.2,80.2,0,0,1,207,161.51,64.23,64.23,0,0,0,203.07,105.58Z"/></g>'],
+const EMO = [   // (Bap 14/12) clé coeur = mains qui applaudissent « Quel exploit ! » (Phosphor « hands-clapping »), clé bravo = ampoule « Je l’ignorais ! » (Phosphor « lightbulb »), tristesse (visage triste, sans larme), interrogation ; clés gardées pour le service Cloudflare ; icônes Phosphor sous licence MIT
+  ['coeur', 'Quel exploit', '<g transform="scale(.09375)"><path class="plein" d="M160.22,24V8a8,8,0,0,1,16,0V24a8,8,0,0,1-16,0ZM196.1,41a7.91,7.91,0,0,0,4.17,1.17,8,8,0,0,0,6.84-3.83l8-13.11a8,8,0,0,0-13.68-8.33l-8,13.1A8,8,0,0,0,196.1,41Zm47.51,12.59a8,8,0,0,0-10.08-5.16l-15.06,4.85a8,8,0,0,0,2.46,15.62,8.15,8.15,0,0,0,2.46-.39l15.05-4.85A8,8,0,0,0,243.61,53.55ZM217,97.58a80.22,80.22,0,0,1-10.22,94c-.34,1.73-.72,3.46-1.19,5.18A80.17,80.17,0,0,1,58.77,216L23.5,155a26,26,0,0,1,19.24-38.79l-3-5.2a26,26,0,0,1,19.2-38.78L58.24,71A26,26,0,0,1,95.47,36.53,26.06,26.06,0,0,1,140.3,37l12.26,21.2A26.07,26.07,0,0,1,195.81,61ZM109.07,55l0,0h0l25,43.17a26,26,0,0,1,17.33-10L126.42,45a10,10,0,1,0-17.35,10ZM72.12,63l6.46,11.17a26.05,26.05,0,0,1,17.32-10L89.45,53A10,10,0,1,0,72.12,63Zm111.54,81-20.22-35a10,10,0,0,0-17.74,9.25L158.3,140a8,8,0,0,1-13.87,8l-36.5-63A10,10,0,1,0,90.58,95l26.05,45a8,8,0,0,1-13.87,8L71,93h0l0,0a10,10,0,0,0-17.33,10l35.22,61A8,8,0,0,1,75,172L54.72,137a10,10,0,0,0-17.34,10l35.27,61a64.12,64.12,0,0,0,117.42-15.44A63.52,63.52,0,0,0,183.66,144Zm19.41-38.42L181.93,69A10,10,0,0,0,164.55,79l33,57.05A80.2,80.2,0,0,1,207,161.51,64.23,64.23,0,0,0,203.07,105.58Z"/></g>'],
+  ['bravo', 'Je l’ignorais', '<g transform="scale(.09375)"><path class="plein" d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-16,0a72,72,0,0,0-73.74-72c-39,.92-70.47,33.39-70.26,72.39a71.65,71.65,0,0,0,27.64,56.3A32,32,0,0,1,96,186v6h64v-6a32.15,32.15,0,0,1,12.47-25.35A71.65,71.65,0,0,0,200,104Zm-16.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"/></g>'],
   ['triste', 'Triste', '<circle cx="12" cy="12" r="8.6"/><circle class="plein" cx="9" cy="10" r="1"/><circle class="plein" cx="15" cy="10" r="1"/><path d="M8.6 16.4a4.6 4.6 0 0 1 6.8 0"/>'],
   ['question', 'Je m’interroge', '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4"/><circle class="plein" cx="12" cy="16.6" r="1"/>']
 ];
@@ -984,6 +984,7 @@ const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { 
 const EMO_P = '.post p:not(.signature):not(.contact-ligne):not(.lede)';
 const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
 const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
+const emoCourt = k => emoLib(k).replace(/[\s\u00a0\u202f]*[!?]$/, '');   // sans le point d’exclamation, pour les lecteurs d’écran
 const emoSurSite = () => /(^|\.)histoiredelatome\.com$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const emoApi = () => emoSurSite() ? ((SITE.reactions && SITE.reactions.api) || '').replace(/\/$/, '') : '';   // le service n'accepte que histoiredelatome.com : la maquette reste en aperçu
 const emoApercu = () => /[?&]emotions-apercu\b/.test(location.search) || !emoSurSite();   // maquette : compteurs fictifs ; site public sans adresse de service : fonction absente
@@ -1003,6 +1004,8 @@ function emoDebut(p) {   // 80 premiers caractères du paragraphe, sans notes ni
 }
 function emoCle(p) { const t = emoDebut(p); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); }
 const emoEligible = p => p && p.matches(EMO_P) && !p.closest(EMO_HORS) && !p.isContentEditable;
+const EMO_MARGE = matchMedia('(min-width: 900px)');
+EMO_MARGE.addEventListener?.('change', () => emoTout());
 const EMO_VUE = { ep: null, post: null, par: new Map(), serveur: {} };
 function emoComptes(p, rang) {
   const cle = emoCle(p), moi = emoEtat()[EMO_VUE.ep?.slug]?.[cle]?.e || {};
@@ -1017,9 +1020,10 @@ function emoMarque(p) {
   const m = el('span', 'emo-marque'); m.contentEditable = 'false';
   EMO.forEach(([k]) => { if (!n[k]) return;
     const b = el('button', 'emo-n' + (moi[k] ? ' moi' : '')); b.type = 'button'; b.dataset.emo = k;
-    b.title = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoLib(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
+    b.dataset.bulle = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoCourt(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
     b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
-  p.classList.add('emo-p'); p.append(m);
+  p.classList.add('emo-p');
+  if (EMO_MARGE.matches) p.prepend(m); else p.append(m);   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
 }
 function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
   const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.fn-note, .fn-ref, .emo-marque') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -1045,27 +1049,30 @@ function emoDessiner(main, ep) {
   emoBap();
   cleanup.push(() => { emoCacher(); ['emo', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); EMO_VUE.ep = EMO_VUE.post = null; EMO_VUE.par = new Map(); });
 }
-function emoBasculer(p, k, texte) {   // ajoute (ou retire) l'émotion du lecteur sur ce paragraphe
+function emoBasculer(p, k, texte) {   // une seule émotion par lecteur et par paragraphe (Bap 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
   const s = emoEtat(), slug = EMO_VUE.ep.slug, cle = emoCle(p); s[slug] ||= {}; const m = s[slug][cle] ||= { e: {} };
   const avant = !!m.e[k], retirer = avant && texte === undefined;
+  const remplacees = retirer ? [] : Object.keys(m.e).filter(x => x !== k);
+  remplacees.forEach(x => delete m.e[x]);
   if (retirer) delete m.e[k]; else m.e[k] = 1;
   if (texte) m.t = texte; if (!Object.keys(m.e).length) delete s[slug][cle];
   emoSauver(s);
   const api = emoApi();
-  if (api && avant !== !retirer) {   // envoi au service partagé ; compteur mis à jour tout de suite
-    const c = EMO_VUE.serveur[cle] ||= {}; c[k] = Math.max(0, (c[k] || 0) + (retirer ? -1 : 1));
+  const envoyer = (e, ret) => {   // service partagé ; compteur mis à jour tout de suite
+    const c = EMO_VUE.serveur[cle] ||= {}; c[e] = Math.max(0, (c[e] || 0) + (ret ? -1 : 1));
     fetch(`${api}/reagir`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-      body: JSON.stringify({ slug, p: cle, emo: k, jeton: emoJeton(), texte: texte || '', debut: emoDebut(p), retirer }) })
+      body: JSON.stringify({ slug, p: cle, emo: e, jeton: emoJeton(), texte: ret ? '' : (texte || ''), debut: emoDebut(p), retirer: ret }) })
       .then(r => { if (!r.ok) throw r.status; }).catch(() => { });
-  }
+  };
+  if (api) { remplacees.forEach(e => envoyer(e, true)); if (avant !== !retirer) envoyer(k, retirer); }
   emoMarque(p); emoSurligner();
   const b = p.querySelector(`.emo-marque [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
 }
-let EMO_BARRE = null;
+let EMO_BARRE = null, EMO_SOURIS = null;
 function emoBarre() {
   if (EMO_BARRE) return EMO_BARRE;
   const b = el('div', 'emo-barre'); b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', emoLib('barre')); b.hidden = true;
-  EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.title = emoLib(k); x.setAttribute('aria-label', emoLib(k)); x.append(emoIcone(k)); b.append(x); });
+  EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.dataset.bulle = emoLib(k); x.setAttribute('aria-label', emoCourt(k)); x.append(emoIcone(k)); b.append(x); });
   b.addEventListener('mousedown', e => e.preventDefault());   // garder la sélection au clic
   b.addEventListener('click', e => { const x = e.target.closest('button'); if (!x || !b._p) return;
     const t = (getSelection()?.toString() || '').replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -1078,14 +1085,21 @@ function emoSelection() {
   const r = s.getRangeAt(0), n = r.startContainer, p = (n.nodeType === 1 ? n : n.parentElement)?.closest('p');
   if (!emoEligible(p) || !EMO_VUE.post.contains(p) || s.toString().trim().length < 3) return emoCacher();
   const b = emoBarre(); b._p = p; b.hidden = false;
+  const moi = emoEtat()[EMO_VUE.ep?.slug]?.[emoCle(p)]?.e || {};   // l'émotion déjà choisie pour ce paragraphe, mise en évidence
+  b.querySelectorAll('button').forEach(x => { const on = !!moi[x.dataset.emo]; x.classList.toggle('moi', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const rr = [...r.getClientRects()].filter(x => x.width), haut = rr[0] || r.getBoundingClientRect(), bas = rr.at(-1) || haut;
   const tactile = matchMedia('(pointer: coarse)').matches, bw = b.offsetWidth, bh = b.offsetHeight;
   const x = Math.min(Math.max(8, (tactile ? document.documentElement.clientWidth / 2 : (haut.left + haut.right) / 2) - bw / 2), document.documentElement.clientWidth - bw - 8);
-  const y = tactile ? bas.bottom + 14 : (haut.top - bh - 10 < 8 ? bas.bottom + 10 : haut.top - bh - 10);   // téléphone : sous la sélection, pour laisser le menu Copier au-dessus
-  b.style.left = (x + scrollX) + 'px'; b.style.top = (y + scrollY) + 'px';
+  let y = tactile ? bas.bottom + 14 : (haut.top - bh - 10 < 8 ? bas.bottom + 10 : haut.top - bh - 10);   // téléphone : sous la sélection, pour laisser le menu Copier au-dessus
+  let xx = x; const vw = document.documentElement.clientWidth, vh = innerHeight, s0 = EMO_SOURIS;
+  if (!tactile && s0 && Date.now() - s0.t < 1500) {   // ordinateur : en bas à droite de la souris (Bap 14/12), à l'écart du menu de sélection du navigateur
+    xx = s0.x + 12 + bw > vw - 8 ? Math.max(8, s0.x - bw - 12) : s0.x + 12;
+    y = s0.y + 18 + bh > vh - 8 ? s0.y - bh - 14 : s0.y + 18;
+  }
+  b.style.left = (xx + scrollX) + 'px'; b.style.top = (y + scrollY) + 'px';
 }
 { let t = 0;
-  document.addEventListener('mouseup', e => { if (!e.target.closest?.('.emo-barre')) setTimeout(emoSelection, 0); });
+  document.addEventListener('mouseup', e => { if (e.target.closest?.('.emo-barre')) return; EMO_SOURIS = { x: e.clientX, y: e.clientY, t: Date.now() }; setTimeout(emoSelection, 0); });
   document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') emoSelection(); if (e.key === 'Escape') emoCacher(); });
   document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(); if (!s || s.isCollapsed) emoCacher(); else if (matchMedia('(pointer: coarse)').matches) emoSelection(); }, 300); });
   document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b) return; const p = b.closest('p'); if (p && EMO_VUE.ep) emoBasculer(p, b.dataset.emo); });

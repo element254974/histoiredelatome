@@ -625,6 +625,16 @@ html[lang|=en] footer .foot-devise::after{content:"”"}
 .emo-barre button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--sarcelle);cursor:pointer}
 .emo-barre button:hover,.emo-barre button:focus-visible{background:var(--sarcelle-pale)}
 .emo-barre .emo-ico{width:20px;height:20px}
+.emo-barre button.moi{background:var(--sarcelle-pale)}
+/* petit texte au survol (Bap 14/12) : « Quel exploit ! », « Je l’ignorais ! »… */
+@media (hover:hover){
+.emo-barre button[data-bulle],.emo-n[data-bulle]{position:relative}
+.emo-barre button[data-bulle]:hover::after,.emo-n[data-bulle]:hover::after{content:attr(data-bulle);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:80;white-space:nowrap;padding:5px 10px;border-radius:6px;background:var(--sarcelle);color:#fff;font:500 .8rem/1.2 var(--police-titre);letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}
+}
+.emo-barre button[data-bulle]:first-child:hover::after{left:-4px;transform:none}.emo-barre button[data-bulle]:last-child:hover::after{left:auto;right:-4px;transform:none}   /* aux bords : ne sort pas de l’écran */
+@media (hover:hover) and (min-width:900px){.post .emo-marque .emo-n[data-bulle]:hover::after{left:auto;right:calc(100% + 10px);bottom:auto;top:50%;transform:translateY(-50%)}}   /* dans la marge : à gauche de l’icône */
+
+.emo-barre button.moi .emo-ico{fill:color-mix(in srgb,var(--sarcelle) 22%,transparent)}
 .emo-ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .emo-ico .plein{fill:currentColor;stroke:none}
 .emo-marque{display:inline-flex;gap:12px;margin-left:.6em;vertical-align:baseline;white-space:nowrap;text-indent:0}
@@ -665,5 +675,6 @@ html[lang|=fr] .emo-pp q::before{content:"«\202F"}html[lang|=fr] .emo-pp q::aft
 .emo-pp-q{display:block;margin-top:3px}
 .post p.emo-flash{animation:emo-flash 1.8s ease-out}
 @keyframes emo-flash{0%,55%{background:color-mix(in srgb,var(--sarcelle-pale) 90%,transparent)}100%{background:transparent}}
+/* fin émotions */
 .post sub.chim,.fn-note sub.chim{font-size:.7em;vertical-align:-.3em;line-height:0}   /* indices chimiques H2O, D2O, UO3 (Bap 14/12) */
 .post sup.chim,.fn-note sup.chim{font-size:.7em;vertical-align:.45em;line-height:0}   /* exposants chimiques ²³⁹U, β⁻ (Bap 14/12) */

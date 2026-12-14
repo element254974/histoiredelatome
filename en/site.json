@@ -502,12 +502,12 @@
   "recherche_autre": "+ 1 more passage",
   "recherche_fermer": "Close search",
   "emotions": {
-   "coeur": "Love it",
-   "bravo": "Bravo",
-   "triste": "Sad",
-   "question": "Puzzled",
+   "coeur": "What a feat!",
+   "bravo": "I didn’t know that!",
+   "triste": "It breaks my heart!",
+   "question": "I didn’t get it!",
    "barre": "React to this passage",
-   "vous": "you"
+   "vous": "your reaction"
   }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
