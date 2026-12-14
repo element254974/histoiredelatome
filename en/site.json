@@ -175,7 +175,7 @@
     "court": "Norwegian heavy water",
     "date": "1940-03-12",
     "titre": "The Norwegian heavy water leaves Oslo",
-    "texte": "Jacques Allier brings Norsk Hydro’s heavy water back to France, right under the noses of the Germans who covet it. France wins the first battle of heavy water."
+    "texte": "Jacques Allier brings Norsk Hydro’s heavy water back to France, right under the noses of the Germans who covet it. France wins the first battle for heavy water."
    },
    {
     "date": "1940-05-10",
@@ -195,9 +195,9 @@
    },
    {
     "date": "1940-06-16",
-    "court": "Mission order",
-    "titre": "Halban and Kowarski’s mission order",
-    "texte": "A mission order instructs Hans Halban and Lew Kowarski to pursue their research across the Channel. Handed over in Bordeaux on 17 June, it is backdated to the 16th so as to precede the resignation of Paul Reynaud’s government.",
+    "court": "Travel orders",
+    "titre": "Halban and Kowarski’s travel orders",
+    "texte": "Travel orders instruct Hans Halban and Lew Kowarski to pursue their research across the Channel. Handed over in Bordeaux on 17 June, they are backdated to the 16th so as to precede the resignation of Paul Reynaud’s government.",
     "article": "the-moderators-odyssey",
     "affiche": true
    },
@@ -230,7 +230,7 @@
     "court": "Element 94",
     "titre": "Seaborg and Wahl discover element 94",
     "article": "beyond-the-known-world",
-    "texte": "At Berkeley, on the night of 23 to 24 February, Arthur Wahl, a student of Glenn Seaborg, achieves the decisive oxidation. Element 94 is identified. It will be called plutonium.",
+    "texte": "At Berkeley, on the night of 23–24 February, Arthur Wahl, a student of Glenn Seaborg, achieves the decisive oxidation. Element 94 is identified. It will be called plutonium.",
     "affiche": true
    },
    {
@@ -334,7 +334,7 @@
     "court": "New\nadministrator",
     "titre": "Pierre Guillaumat takes charge of the CEA",
     "article": "atomic-ambition",
-    "texte": "After the death of Raoul Dautry, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA on Félix Gaillard’s proposal. The Commission is about to change scale.",
+    "texte": "After the death of Raoul Dautry, the engineer Pierre Guillaumat, formerly head of the Fuels Directorate, takes charge of the CEA on Félix Gaillard’s proposal. The Commission is about to move up a gear.",
     "affiche": true
    },
    {
@@ -398,7 +398,7 @@
     "date": "1958-04-11",
     "court": "Test decided",
     "titre": "Félix Gaillard sets preparations for the first nuclear test in motion",
-    "texte": "President of the Council Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
+    "texte": "Prime Minister Félix Gaillard signs the order to prepare a nuclear test for early 1960. The countdown has begun.",
     "affiche": true,
     "suspense": true
    },
@@ -430,10 +430,10 @@
   "kicker": "Behind the scenes",
   "question": "Anatomy of an episode",
   "paragraphes": [
-   "When I embarked on this series in 2020, before writing even the first article, I set myself a goal: to build a structure common to every episode, both playful and original. Although this is probably of no interest to anyone, I am happy to share with you the philosophy behind each article.",
+   "When I embarked on this series in 2020, before writing a single article, I set myself a goal: to build a structure common to every episode, both playful and original. Although this is probably of no interest to anyone, I am happy to share with you the philosophy behind each article.",
    "First, a slightly humorous title that sheds little or no light on the subject. Then a subtitle that steers the reader a little and piques their curiosity, without giving too much away.",
    "The first paragraph always begins with a date, proudly enthroned in its illuminated frame: it is the landing point, the final destination. The opening words never change: “On that day”. The next few lines set the scene. Then the story really begins. Blending history, the history of science and popular science, in proportions that vary with the subject (and the mood of the moment), it retraces the path, sometimes a winding one, that led to that famous day.",
-   "Each episode closes with an epilogue, punctuated by the same sentence: “On that day, atoms made history.” Those atoms that make and unmake what we are.",
+   "Each episode closes with an epilogue that ends with the same sentence: “On that day, atoms made history.” Those atoms that make and unmake what we are.",
    "The articles make no claim to be exhaustive. For each subject covered, there are reference works and specialist studies that go much further. The aim here is simply to tell the story of nuclear energy in an accessible yet always rigorous way, both historically and scientifically. And, as you will no doubt have noticed, humour is an integral part of the series."
   ]
  },
