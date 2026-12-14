@@ -1006,6 +1006,8 @@ function emoDebut(p) {   // 80 premiers caractères du paragraphe, sans notes ni
 }
 function emoCle(p) { const t = emoDebut(p); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); }
 const emoEligible = p => p && p.matches(EMO_P) && !p.closest(EMO_HORS) && !p.isContentEditable;
+const EMO_MARGE = matchMedia('(min-width: 900px)');
+EMO_MARGE.addEventListener?.('change', () => emoTout());
 const EMO_VUE = { ep: null, post: null, par: new Map(), serveur: {} };
 function emoComptes(p, rang) {
   const cle = emoCle(p), moi = emoEtat()[EMO_VUE.ep?.slug]?.[cle]?.e || {};
@@ -1022,7 +1024,8 @@ function emoMarque(p) {
     const b = el('button', 'emo-n' + (moi[k] ? ' moi' : '')); b.type = 'button'; b.dataset.emo = k;
     b.title = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoLib(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
     b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
-  p.classList.add('emo-p'); p.append(m);
+  p.classList.add('emo-p');
+  if (EMO_MARGE.matches) p.prepend(m); else p.append(m);   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
 }
 function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
   const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.fn-note, .fn-ref, .emo-marque') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
@@ -1064,7 +1067,7 @@ function emoBasculer(p, k, texte) {   // ajoute (ou retire) l'émotion du lecteu
   emoMarque(p); emoSurligner();
   const b = p.querySelector(`.emo-marque [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
 }
-let EMO_BARRE = null;
+let EMO_BARRE = null, EMO_SOURIS = null;
 function emoBarre() {
   if (EMO_BARRE) return EMO_BARRE;
   const b = el('div', 'emo-barre'); b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', emoLib('barre')); b.hidden = true;
@@ -1084,11 +1087,16 @@ function emoSelection() {
   const rr = [...r.getClientRects()].filter(x => x.width), haut = rr[0] || r.getBoundingClientRect(), bas = rr.at(-1) || haut;
   const tactile = matchMedia('(pointer: coarse)').matches, bw = b.offsetWidth, bh = b.offsetHeight;
   const x = Math.min(Math.max(8, (tactile ? document.documentElement.clientWidth / 2 : (haut.left + haut.right) / 2) - bw / 2), document.documentElement.clientWidth - bw - 8);
-  const y = tactile ? bas.bottom + 14 : (haut.top - bh - 10 < 8 ? bas.bottom + 10 : haut.top - bh - 10);   // téléphone : sous la sélection, pour laisser le menu Copier au-dessus
-  b.style.left = (x + scrollX) + 'px'; b.style.top = (y + scrollY) + 'px';
+  let y = tactile ? bas.bottom + 14 : (haut.top - bh - 10 < 8 ? bas.bottom + 10 : haut.top - bh - 10);   // téléphone : sous la sélection, pour laisser le menu Copier au-dessus
+  let xx = x; const vw = document.documentElement.clientWidth, vh = innerHeight, s0 = EMO_SOURIS;
+  if (!tactile && s0 && Date.now() - s0.t < 1500) {   // ordinateur : en bas à droite de la souris (Bap 14/12), à l'écart du menu de sélection du navigateur
+    xx = s0.x + 12 + bw > vw - 8 ? Math.max(8, s0.x - bw - 12) : s0.x + 12;
+    y = s0.y + 18 + bh > vh - 8 ? s0.y - bh - 14 : s0.y + 18;
+  }
+  b.style.left = (xx + scrollX) + 'px'; b.style.top = (y + scrollY) + 'px';
 }
 { let t = 0;
-  document.addEventListener('mouseup', e => { if (!e.target.closest?.('.emo-barre')) setTimeout(emoSelection, 0); });
+  document.addEventListener('mouseup', e => { if (e.target.closest?.('.emo-barre')) return; EMO_SOURIS = { x: e.clientX, y: e.clientY, t: Date.now() }; setTimeout(emoSelection, 0); });
   document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') emoSelection(); if (e.key === 'Escape') emoCacher(); });
   document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(); if (!s || s.isCollapsed) emoCacher(); else if (matchMedia('(pointer: coarse)').matches) emoSelection(); }, 300); });
   document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b) return; const p = b.closest('p'); if (p && EMO_VUE.ep) emoBasculer(p, b.dataset.emo); });
