@@ -981,7 +981,7 @@ const EMO = [   // (Bap 14/12) clé coeur = mains qui applaudissent « Quel expl
   ['question', 'Je m’interroge', '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4"/><circle class="plein" cx="12" cy="16.6" r="1"/>']
 ];
 const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { question: 4 } };   // compteurs fictifs de l'aperçu (maquette), par rang de paragraphe
-const EMO_P = '.post p:not(.signature):not(.contact-ligne):not(.lede)';
+const EMO_P = '.post p:not(.signature):not(.contact-ligne)';   // paragraphe d’ouverture « Ce jour-là… » compris (Bap 14/12)
 const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
 const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
 const emoCourt = k => emoLib(k).replace(/[\s\u00a0\u202f]*[!?]$/, '');   // sans le point d’exclamation, pour les lecteurs d’écran
@@ -1023,7 +1023,7 @@ function emoMarque(p) {
     b.dataset.bulle = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoCourt(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
     b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
   p.classList.add('emo-p');
-  if (EMO_MARGE.matches) p.prepend(m); else p.append(m);   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
+  if (!EMO_MARGE.matches) p.append(m); else if (p.firstChild && p.firstChild.nodeType === 1) p.firstChild.after(m); else p.prepend(m);   // en tête, mais après un premier élément (« Ce jour-là » en strong:first-child garde son style)   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
 }
 function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
   const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.fn-note, .fn-ref, .emo-marque') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
