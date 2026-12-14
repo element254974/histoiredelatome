@@ -666,3 +666,4 @@ html[lang|=fr] .emo-pp q::before{content:"«\202F"}html[lang|=fr] .emo-pp q::aft
 .post p.emo-flash{animation:emo-flash 1.8s ease-out}
 @keyframes emo-flash{0%,55%{background:color-mix(in srgb,var(--sarcelle-pale) 90%,transparent)}100%{background:transparent}}
 .post sub.chim,.fn-note sub.chim{font-size:.7em;vertical-align:-.3em;line-height:0}   /* indices chimiques H2O, D2O, UO3 (Bap 14/12) */
+.post sup.chim,.fn-note sup.chim{font-size:.7em;vertical-align:.45em;line-height:0}   /* exposants chimiques ²³⁹U, β⁻ (Bap 14/12) */
