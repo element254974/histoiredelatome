@@ -727,7 +727,15 @@
   "recherche_aucun": "Aucun résultat.",
   "recherche_autres": "+ {n} autres passages",
   "recherche_autre": "+ 1 autre passage",
-  "recherche_fermer": "Fermer la recherche"
+  "recherche_fermer": "Fermer la recherche",
+  "emotions": {
+   "coeur": "J’aime",
+   "bravo": "Bravo",
+   "triste": "Triste",
+   "question": "Je m’interroge",
+   "barre": "Réagir à ce passage",
+   "vous": "vous"
+  }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "episodes": [
@@ -812,5 +820,8 @@
   "erreur": "L’inscription n’a pas abouti. Vérifiez l’adresse ou réessayez dans un instant.",
   "apercu": "Aperçu : depuis la maquette, rien n’est envoyé. Sur le site, ce bouton inscrit vraiment le lecteur.",
   "action": "https://f3940c1c.sibforms.com/serve/MUIFAPsmtogOTFzT9kWKVHCJZJu5egKLx2JmPKuIrB7ivBQPMR08q0vXXzUoXOu6MI5FG1D4c5QrvidU6kvaLPj6EQK200HLboCxdPeJEbCWe792wU79HNU4GmpHWMEncaPN98NWlvFtefRCaVfMQM4pf5Kit8ln8ZlsUBN13ngixRmVvY6D1p30YjAvjZN9C91T9OU-pYlgN6WzPg=="
+ },
+ "reactions": {
+  "api": "https://reactions.histoiredelatome.workers.dev"
  }
 }

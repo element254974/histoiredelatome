@@ -619,3 +619,49 @@ footer .foot-devise::before{content:"«\202F"}
 footer .foot-devise::after{content:"\202F»"}
 html[lang|=en] footer .foot-devise::before{content:"“"}
 html[lang|=en] footer .foot-devise::after{content:"”"}
+/* Émotions sur un passage (Bap 14/12) : barre au-dessus de la sélection, icône + compteur dans la marge */
+.emo-barre{position:absolute;z-index:70;display:flex;gap:2px;padding:4px;background:var(--papier);border:1px solid var(--filet);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.emo-barre[hidden]{display:none}
+.emo-barre button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--sarcelle);cursor:pointer}
+.emo-barre button:hover,.emo-barre button:focus-visible{background:var(--sarcelle-pale)}
+.emo-barre .emo-ico{width:20px;height:20px}
+.emo-ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.emo-ico .plein{fill:currentColor;stroke:none}
+.emo-marque{display:inline-flex;gap:12px;margin-left:.6em;vertical-align:baseline;white-space:nowrap;text-indent:0}
+.emo-n{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--encre-douce);font:500 .8rem/1 var(--police-titre);cursor:pointer}
+.emo-n .emo-ico{width:15px;height:15px;color:var(--sarcelle)}
+.emo-n.moi .emo-c{color:var(--sarcelle);font-weight:600}
+.emo-n.moi .emo-ico{fill:var(--sarcelle-pale)}
+.emo-n:hover .emo-c{color:var(--encre)}
+.emo-n.emo-pulse .emo-ico{animation:emo-pulse .45s ease-out}
+@keyframes emo-pulse{40%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.emo-n.emo-pulse .emo-ico{animation:none}}
+@media (min-width:900px){
+  .post p.emo-p{position:relative}
+  .emo-marque{position:absolute;top:.3em;left:calc(100% + 16px);margin:0;flex-direction:column;align-items:flex-start;gap:9px}
+}
+::highlight(emo){background-color:color-mix(in srgb,var(--moutarde) 26%,transparent)}
+/* vue de Bap (lien privé) : passages des lecteurs, du plus clair au plus soutenu */
+::highlight(emo-l1){background-color:color-mix(in srgb,var(--sarcelle) 12%,transparent)}
+::highlight(emo-l2){background-color:color-mix(in srgb,var(--sarcelle) 22%,transparent)}
+::highlight(emo-l3){background-color:color-mix(in srgb,var(--sarcelle) 36%,transparent)}
+.emo-bap{position:fixed;left:16px;bottom:16px;z-index:65;font:600 .85rem/1 var(--police-titre);background:var(--papier);color:var(--sarcelle);border:1px solid var(--sarcelle);border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.emo-panneau{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);box-sizing:border-box;z-index:80;background:var(--papier);border-left:1px solid var(--filet);box-shadow:-8px 0 24px rgba(0,0,0,.08);overflow:auto;padding:18px 20px 40px;font-family:var(--police-titre);color:var(--encre)}
+.emo-panneau[hidden]{display:none}
+.emo-panneau h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font:600 1.05rem/1.3 var(--police-titre)}
+.emo-panneau .emo-fermer{border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--encre-douce)}
+.emo-panneau label{display:flex;gap:8px;align-items:center;margin:0 0 14px;font-size:.9rem;cursor:pointer}
+.emo-panneau .emo-vide{color:var(--encre-douce);font-size:.9rem}
+.emo-pp{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--filet);background:none;padding:12px 0;cursor:pointer;color:var(--encre);font:inherit}
+.emo-pp:hover{background:color-mix(in srgb,var(--sarcelle-pale) 50%,transparent)}
+.emo-pp-n{display:flex;gap:14px;font:600 .85rem/1 var(--police-titre);color:var(--encre-douce)}
+.emo-pp-n span{display:inline-flex;align-items:center;gap:3px}
+.emo-pp-n .emo-ico{width:15px;height:15px;color:var(--sarcelle)}
+.emo-pp-debut{display:block;margin:7px 0 5px;color:var(--encre-douce);font:italic .85rem/1.4 var(--police-texte)}
+.emo-pp q{font:.95rem/1.45 var(--police-texte)}
+.emo-pp-q small,.emo-pp-perdu{color:var(--encre-douce);font-size:.78rem}
+.emo-pp q::after{content:"\201D"}.emo-pp q::before{content:"\201C"}
+html[lang|=fr] .emo-pp q::before{content:"«\202F"}html[lang|=fr] .emo-pp q::after{content:"\202F»"}
+.emo-pp-q{display:block;margin-top:3px}
+.post p.emo-flash{animation:emo-flash 1.8s ease-out}
+@keyframes emo-flash{0%,55%{background:color-mix(in srgb,var(--sarcelle-pale) 90%,transparent)}100%{background:transparent}}

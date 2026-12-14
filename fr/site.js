@@ -671,6 +671,7 @@ function renderArticle(ep) {
     appliquerTailles(); requestAnimationFrame(geometrieImages);
     setupTocSpy(toc, main); requestAnimationFrame(centrerToc);
     setupProgress(main);
+    emoDessiner(main, ep);   // émotions sur un passage (Bap 14/12)
     if (pendingY !== null) { const y = pendingY; pendingY = null; requestAnimationFrame(() => scrollTo(0, y)); }
     else if (pendingAnchor) { const a = pendingAnchor; pendingAnchor = null; requestAnimationFrame(() => goAnchor(a)); } else scrollTo(0, 0);
   });
@@ -966,6 +967,172 @@ addEventListener('scroll', () => { if (popFor && (matchMedia('(hover: hover)').m
 addEventListener('keydown', e => { if (e.key === 'Escape') hidePop(true); });
 document.addEventListener('focusout', e => { if (e.target.matches?.('.a-lire-tag') && popFor === e.target.closest('li.a-lire')) hidePop(false); });   // au clavier : la bulle se ferme quand on quitte l'étiquette
 
+
+// ——— Émotions sur un passage (Bap 14/12) ———
+// Le lecteur sélectionne un passage ; une petite barre propose 4 émotions ; l'icône et le compteur s'affichent dans la marge
+// (en fin de paragraphe sur téléphone). Comptage PAR PARAGRAPHE : une fois par émotion et par lecteur.
+// Site public : compteurs partagés via le service Cloudflare (site.json « reactions.api ») ; maquette (sans adresse) :
+// aperçu avec compteurs fictifs, choix gardés dans le navigateur. Les mots choisis ne sont visibles que du lecteur
+// (et de Bap, par son lien privé ?reactions=CLE).
+const EMO = [   // cœur, applaudissement 👏, tristesse (visage triste, sans larme), interrogation (Bap 14/12) ; mains : Phosphor Icons « hands-clapping » (licence MIT)
+  ['coeur', 'J’aime', '<path d="M12 20.3s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.7c0 5.6-7.6 10.2-7.6 10.2z"/>'],
+  ['bravo', 'Bravo', '<g transform="scale(.09375)"><path class="plein" d="M160.22,24V8a8,8,0,0,1,16,0V24a8,8,0,0,1-16,0ZM196.1,41a7.91,7.91,0,0,0,4.17,1.17,8,8,0,0,0,6.84-3.83l8-13.11a8,8,0,0,0-13.68-8.33l-8,13.1A8,8,0,0,0,196.1,41Zm47.51,12.59a8,8,0,0,0-10.08-5.16l-15.06,4.85a8,8,0,0,0,2.46,15.62,8.15,8.15,0,0,0,2.46-.39l15.05-4.85A8,8,0,0,0,243.61,53.55ZM217,97.58a80.22,80.22,0,0,1-10.22,94c-.34,1.73-.72,3.46-1.19,5.18A80.17,80.17,0,0,1,58.77,216L23.5,155a26,26,0,0,1,19.24-38.79l-3-5.2a26,26,0,0,1,19.2-38.78L58.24,71A26,26,0,0,1,95.47,36.53,26.06,26.06,0,0,1,140.3,37l12.26,21.2A26.07,26.07,0,0,1,195.81,61ZM109.07,55l0,0h0l25,43.17a26,26,0,0,1,17.33-10L126.42,45a10,10,0,1,0-17.35,10ZM72.12,63l6.46,11.17a26.05,26.05,0,0,1,17.32-10L89.45,53A10,10,0,1,0,72.12,63Zm111.54,81-20.22-35a10,10,0,0,0-17.74,9.25L158.3,140a8,8,0,0,1-13.87,8l-36.5-63A10,10,0,1,0,90.58,95l26.05,45a8,8,0,0,1-13.87,8L71,93h0l0,0a10,10,0,0,0-17.33,10l35.22,61A8,8,0,0,1,75,172L54.72,137a10,10,0,0,0-17.34,10l35.27,61a64.12,64.12,0,0,0,117.42-15.44A63.52,63.52,0,0,0,183.66,144Zm19.41-38.42L181.93,69A10,10,0,0,0,164.55,79l33,57.05A80.2,80.2,0,0,1,207,161.51,64.23,64.23,0,0,0,203.07,105.58Z"/></g>'],
+  ['triste', 'Triste', '<circle cx="12" cy="12" r="8.6"/><circle class="plein" cx="9" cy="10" r="1"/><circle class="plein" cx="15" cy="10" r="1"/><path d="M8.6 16.4a4.6 4.6 0 0 1 6.8 0"/>'],
+  ['question', 'Je m’interroge', '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4"/><circle class="plein" cx="12" cy="16.6" r="1"/>']
+];
+const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { question: 4 } };   // compteurs fictifs de l'aperçu (maquette), par rang de paragraphe
+const EMO_P = '.post p:not(.signature):not(.contact-ligne):not(.lede)';
+const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
+const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
+const emoSurSite = () => /(^|\.)histoiredelatome\.com$|^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const emoApi = () => emoSurSite() ? ((SITE.reactions && SITE.reactions.api) || '').replace(/\/$/, '') : '';   // le service n'accepte que histoiredelatome.com : la maquette reste en aperçu
+const emoApercu = () => /[?&]emotions-apercu\b/.test(location.search) || !emoSurSite();   // maquette : compteurs fictifs ; site public sans adresse de service : fonction absente
+const emoLs = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+function emoIcone(k) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'emo-ico'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = EMO.find(e => e[0] === k)[2]; return s; }
+const emoStock = () => emoApi() ? 'emotions' : 'emotions-apercu-2';
+function emoEtat() { try { return JSON.parse(emoLs(emoStock()) || '{}'); } catch (e) { return {}; } }
+function emoSauver(s) { emoLs(emoStock(), JSON.stringify(s)); }
+function emoJeton() {   // tiré au hasard, gardé dans le navigateur : permet de retirer sa réaction et de ne compter qu'une fois
+  let j = emoLs('emotions-jeton');
+  if (!j || !/^[a-z0-9]{16,40}$/.test(j)) { j = [...crypto.getRandomValues(new Uint8Array(24))].map(b => (b % 36).toString(36)).join(''); emoLs('emotions-jeton', j); }
+  return j;
+}
+function emoDebut(p) {   // 80 premiers caractères du paragraphe, sans notes ni espaces multiples
+  const c = p.cloneNode(true); c.querySelectorAll('.fn-note, .fn-ref, .emo-marque').forEach(n => n.remove());
+  return c.textContent.replace(/[\s  ]+/g, ' ').trim().slice(0, 80);
+}
+function emoCle(p) { const t = emoDebut(p); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); }
+const emoEligible = p => p && p.matches(EMO_P) && !p.closest(EMO_HORS) && !p.isContentEditable;
+const EMO_VUE = { ep: null, post: null, par: new Map(), serveur: {} };
+function emoComptes(p, rang) {
+  const cle = emoCle(p), moi = emoEtat()[EMO_VUE.ep?.slug]?.[cle]?.e || {};
+  let n;
+  if (emoApi()) { n = { ...(EMO_VUE.serveur[cle] || {}) }; Object.keys(moi).forEach(k => { if (!n[k]) n[k] = 1; }); }
+  else { n = { ...(EMO_DEMO[rang] || {}) }; Object.keys(moi).forEach(k => { n[k] = (n[k] || 0) + 1; }); }
+  return { n, moi };
+}
+function emoMarque(p) {
+  p.querySelector(':scope > .emo-marque')?.remove();
+  const { n, moi } = emoComptes(p, +p.dataset.emoRang); if (!EMO.some(([k]) => n[k])) { p.classList.remove('emo-p'); return; }
+  const m = el('span', 'emo-marque'); m.contentEditable = 'false';
+  EMO.forEach(([k]) => { if (!n[k]) return;
+    const b = el('button', 'emo-n' + (moi[k] ? ' moi' : '')); b.type = 'button'; b.dataset.emo = k;
+    b.title = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoLib(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
+    b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
+  p.classList.add('emo-p'); p.append(m);
+}
+function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
+  const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.fn-note, .fn-ref, .emo-marque') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nn = []; let tout = ''; while (w.nextNode()) { nn.push([w.currentNode, tout.length]); tout += w.currentNode.data; }
+  const i = tout.indexOf(t); if (!t || i < 0) return null; const fin = i + t.length;
+  const debut = nn.findLast(([, o]) => o <= i), der = nn.findLast(([, o]) => o < fin); if (!debut || !der) return null;
+  const r = new Range(); r.setStart(debut[0], i - debut[1]); r.setEnd(der[0], fin - der[1]); return r;
+}
+function emoSurligner() {   // les mots choisis par le lecteur, légèrement surlignés (API Highlight, sans toucher au texte)
+  if (!window.Highlight || !CSS.highlights) return; const hl = new Highlight();
+  const etat = emoEtat()[EMO_VUE.ep?.slug] || {};
+  EMO_VUE.par.forEach((p, cle) => { const r = emoPlage(p, etat[cle]?.t); if (r) hl.add(r); });
+  CSS.highlights.set('emo', hl);
+}
+const emoTout = () => EMO_VUE.par.forEach(p => emoMarque(p));
+function emoDessiner(main, ep) {
+  if (!emoApi() && !emoApercu()) return;
+  EMO_VUE.ep = ep; EMO_VUE.post = main.querySelector('.post') || main; EMO_VUE.par = new Map(); EMO_VUE.serveur = {};
+  [...EMO_VUE.post.querySelectorAll(EMO_P)].filter(emoEligible).forEach((p, i) => { p.dataset.emoRang = i; EMO_VUE.par.set(emoCle(p), p); });
+  emoTout(); emoSurligner();
+  const api = emoApi(), slug = ep.slug;
+  if (api) fetch(`${api}/comptes?slug=${encodeURIComponent(slug)}`).then(r => r.ok ? r.json() : {}).then(c => { if (EMO_VUE.ep?.slug !== slug) return; EMO_VUE.serveur = c || {}; emoTout(); }).catch(() => { });
+  emoBap();
+  cleanup.push(() => { emoCacher(); ['emo', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); EMO_VUE.ep = EMO_VUE.post = null; EMO_VUE.par = new Map(); });
+}
+function emoBasculer(p, k, texte) {   // ajoute (ou retire) l'émotion du lecteur sur ce paragraphe
+  const s = emoEtat(), slug = EMO_VUE.ep.slug, cle = emoCle(p); s[slug] ||= {}; const m = s[slug][cle] ||= { e: {} };
+  const avant = !!m.e[k], retirer = avant && texte === undefined;
+  if (retirer) delete m.e[k]; else m.e[k] = 1;
+  if (texte) m.t = texte; if (!Object.keys(m.e).length) delete s[slug][cle];
+  emoSauver(s);
+  const api = emoApi();
+  if (api && avant !== !retirer) {   // envoi au service partagé ; compteur mis à jour tout de suite
+    const c = EMO_VUE.serveur[cle] ||= {}; c[k] = Math.max(0, (c[k] || 0) + (retirer ? -1 : 1));
+    fetch(`${api}/reagir`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ slug, p: cle, emo: k, jeton: emoJeton(), texte: texte || '', debut: emoDebut(p), retirer }) })
+      .then(r => { if (!r.ok) throw r.status; }).catch(() => { });
+  }
+  emoMarque(p); emoSurligner();
+  const b = p.querySelector(`.emo-marque [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
+}
+let EMO_BARRE = null;
+function emoBarre() {
+  if (EMO_BARRE) return EMO_BARRE;
+  const b = el('div', 'emo-barre'); b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', emoLib('barre')); b.hidden = true;
+  EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.title = emoLib(k); x.setAttribute('aria-label', emoLib(k)); x.append(emoIcone(k)); b.append(x); });
+  b.addEventListener('mousedown', e => e.preventDefault());   // garder la sélection au clic
+  b.addEventListener('click', e => { const x = e.target.closest('button'); if (!x || !b._p) return;
+    const t = (getSelection()?.toString() || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    emoBasculer(b._p, x.dataset.emo, t); getSelection()?.removeAllRanges(); emoCacher(); });
+  document.body.append(b); return EMO_BARRE = b;
+}
+function emoCacher() { if (EMO_BARRE) { EMO_BARRE.hidden = true; EMO_BARRE._p = null; } }
+function emoSelection() {
+  const s = getSelection(); if (!EMO_VUE.post || !s || s.isCollapsed || !s.rangeCount) return emoCacher();
+  const r = s.getRangeAt(0), n = r.startContainer, p = (n.nodeType === 1 ? n : n.parentElement)?.closest('p');
+  if (!emoEligible(p) || !EMO_VUE.post.contains(p) || s.toString().trim().length < 3) return emoCacher();
+  const b = emoBarre(); b._p = p; b.hidden = false;
+  const rr = [...r.getClientRects()].filter(x => x.width), haut = rr[0] || r.getBoundingClientRect(), bas = rr.at(-1) || haut;
+  const tactile = matchMedia('(pointer: coarse)').matches, bw = b.offsetWidth, bh = b.offsetHeight;
+  const x = Math.min(Math.max(8, (tactile ? document.documentElement.clientWidth / 2 : (haut.left + haut.right) / 2) - bw / 2), document.documentElement.clientWidth - bw - 8);
+  const y = tactile ? bas.bottom + 14 : (haut.top - bh - 10 < 8 ? bas.bottom + 10 : haut.top - bh - 10);   // téléphone : sous la sélection, pour laisser le menu Copier au-dessus
+  b.style.left = (x + scrollX) + 'px'; b.style.top = (y + scrollY) + 'px';
+}
+{ let t = 0;
+  document.addEventListener('mouseup', e => { if (!e.target.closest?.('.emo-barre')) setTimeout(emoSelection, 0); });
+  document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') emoSelection(); if (e.key === 'Escape') emoCacher(); });
+  document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(); if (!s || s.isCollapsed) emoCacher(); else if (matchMedia('(pointer: coarse)').matches) emoSelection(); }, 300); });
+  document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b) return; const p = b.closest('p'); if (p && EMO_VUE.ep) emoBasculer(p, b.dataset.emo); });
+  addEventListener('resize', emoCacher);
+  // lien privé de Bap : ?reactions=CLE (gardé dans ce navigateur) ; ?reactions=non l'oublie
+  const q = new URLSearchParams(location.search).get('reactions');
+  if (q) { emoLs('reactions-cle', q === 'non' ? null : q); const u = new URL(location.href); u.searchParams.delete('reactions'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+}
+// Vue de Bap : bouton « Réactions », panneau des passages classés, interrupteur pour les voir surlignés dans le texte
+function emoBap() {
+  const cle = emoLs('reactions-cle'), api = emoApi(), ep = EMO_VUE.ep; if (!cle || !api || !ep) return;
+  const slug = ep.slug, btn = el('button', 'emo-bap', 'Réactions'), pan = el('aside', 'emo-panneau');
+  btn.type = 'button'; pan.hidden = true; pan.setAttribute('aria-label', 'Réactions des lecteurs'); document.body.append(btn, pan);
+  let lignes = null, voir = false;
+  const charger = () => fetch(`${api}/details?slug=${encodeURIComponent(slug)}&cle=${encodeURIComponent(cle)}`, { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status)).then(x => { lignes = x; btn.textContent = `Réactions (${x.length})`; if (voir) emoChaleur(); if (!pan.hidden) remplir(); });
+  charger().catch(s => { btn.textContent = s === 403 ? 'Réactions : clé refusée' : 'Réactions : service injoignable'; });
+  btn.onclick = () => { pan.hidden = !pan.hidden; if (!pan.hidden) { remplir(); charger().catch(() => { }); } };
+  function groupes() {
+    const g = new Map();
+    (lignes || []).forEach(r => { const x = g.get(r.p) || { p: r.p, debut: r.debut, n: {}, textes: new Map(), total: 0 };
+      x.n[r.emo] = (x.n[r.emo] || 0) + 1; x.total++; if (r.texte) x.textes.set(r.texte, (x.textes.get(r.texte) || 0) + 1); if (!x.debut && r.debut) x.debut = r.debut; g.set(r.p, x); });
+    return [...g.values()].sort((a, b) => b.total - a.total);
+  }
+  function emoChaleur() {   // passages choisis par les lecteurs : surlignage d'autant plus fort qu'ils reviennent souvent
+    if (!window.Highlight || !CSS.highlights) return;
+    const h = { 'emo-l1': new Highlight(), 'emo-l2': new Highlight(), 'emo-l3': new Highlight() };
+    if (voir) groupes().forEach(x => { const p = EMO_VUE.par.get(x.p); if (!p) return;
+      x.textes.forEach((n, t) => { const r = emoPlage(p, t); if (r) h[n >= 5 ? 'emo-l3' : n >= 2 ? 'emo-l2' : 'emo-l1'].add(r); }); });
+    Object.entries(h).forEach(([k, v]) => CSS.highlights.set(k, v));
+  }
+  function remplir() {
+    pan.replaceChildren();
+    const h = el('h2', null, 'Réactions des lecteurs'); const f = el('button', 'emo-fermer', '×'); f.type = 'button'; f.setAttribute('aria-label', 'Fermer'); f.onclick = () => { pan.hidden = true; btn.focus(); }; h.append(f);
+    const lab = el('label'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = voir; cb.onchange = () => { voir = cb.checked; emoChaleur(); }; lab.append(cb, ' Voir les passages des lecteurs dans le texte');
+    pan.append(h, lab);
+    const gs = groupes(); if (!lignes) { pan.append(el('p', 'emo-vide', 'Chargement…')); return; }
+    if (!gs.length) { pan.append(el('p', 'emo-vide', 'Aucune réaction pour cet épisode pour l’instant.')); return; }
+    gs.forEach(x => { const b = el('button', 'emo-pp'); b.type = 'button';
+      const n = el('span', 'emo-pp-n'); EMO.forEach(([k]) => { if (x.n[k]) { const s = el('span'); s.title = emoLib(k); s.append(emoIcone(k), ' ' + x.n[k]); n.append(s); } });
+      b.append(n, el('span', 'emo-pp-debut', (x.debut || '') + '…'));
+      [...x.textes].sort((a, c) => c[1] - a[1]).slice(0, 5).forEach(([t, k]) => { const d = el('span', 'emo-pp-q'); d.append(el('q', null, t)); if (k > 1) d.append(el('small', null, ' ×' + k)); b.append(d); });
+      const p = EMO_VUE.par.get(x.p); if (!p) b.append(el('small', 'emo-pp-perdu', 'Paragraphe modifié depuis : introuvable dans le texte actuel.'));
+      b.onclick = () => { if (!p) return; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); p.classList.remove('emo-flash'); void p.offsetWidth; p.classList.add('emo-flash'); };
+      pan.append(b); });
+  }
+}
 
 boot();
 }

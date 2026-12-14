@@ -500,7 +500,15 @@
   "recherche_aucun": "No results.",
   "recherche_autres": "+ {n} more passages",
   "recherche_autre": "+ 1 more passage",
-  "recherche_fermer": "Close search"
+  "recherche_fermer": "Close search",
+  "emotions": {
+   "coeur": "Love it",
+   "bravo": "Bravo",
+   "triste": "Sad",
+   "question": "Puzzled",
+   "barre": "React to this passage",
+   "vous": "you"
+  }
  },
  "episodes_note": "Ordre d'affichage de la série. 'fichier' = début du nom du .docx ; 'court' = étiquette sur la frise. 'publication' = date de publication affichée dans l'en-tête de l'article au format JJ/MM/AAAA (ex. « 12/03/2025 ») ; affichée « Publié le 12/03/2025 ».",
  "hors_series_titre": "Specials",
@@ -592,5 +600,8 @@
   "erreur": "Sign-up failed. Please check the address or try again in a moment.",
   "apercu": "Preview: nothing is sent from the mock-up. On the live site, this button really subscribes the reader.",
   "action": "https://f3940c1c.sibforms.com/serve/MUIFAGl2La6DumPheXnQrQVRNqoJnD8jSnObmISI_Q1TEps_S7Kbcj1tZjdezTv_WgP40g9TM-Yl1mE7HesCG2DE9DMKj2J3Q2yus1JCYubEc96obOIZWbED6e0bMzTH6mahp1mA0isrZn54W2i71zEkGTukM4rPBX7HFXp71HEqKuVa8TCZKRIV5qtjp0Vbz5piX4UiLMyZVUq5sQ=="
+ },
+ "reactions": {
+  "api": "https://reactions.histoiredelatome.workers.dev"
  }
 }
