@@ -95,6 +95,23 @@ function typoFr(root) {
     else if (/ $/.test(av) && /^[;!?»]/.test(zv)) a.nodeValue = av.slice(0, -1) + F;
   }
   ordinaux(root);
+  indices(root);
+}
+// chiffres en exposant ou en indice Unicode (²³⁹U, β⁻, H₂O) : absents de Newsreader, le navigateur les prenait dans une autre police → vrais <sup>/<sub> (Bap 14/12)
+const EXP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', IND = '₀₁₂₃₄₅₆₇₈₉₊₋';
+function indices(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), cibles = [];
+  while (w.nextNode()) { const n = w.currentNode; if (/[⁰¹²³⁴-⁹⁺⁻₀-₋]/.test(n.nodeValue) && !n.parentElement?.closest('sup,sub,.formule,.formule-encart,.formule-bloc,.formule-note,.nuc,' + SKIP)) cibles.push(n); }
+  const norm = (s, t) => [...s].map(c => '0123456789+−'[t.indexOf(c)]).join('');
+  cibles.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/([⁰¹²³⁴-⁹⁺⁻]+|[₀-₋]+)/).forEach((m, k) => {
+      if (!m) return;
+      if (k % 2) { const e = /[₀-₋]/.test(m[0]); const el = document.createElement(e ? 'sub' : 'sup'); el.className = 'chim'; el.textContent = norm(m, e ? IND : EXP); frag.append(el); }
+      else frag.append(m);
+    });
+    n.replaceWith(frag);
+  });
 }
 // parenthèses en romain autour d'un texte en italique : « (texte) » → (« texte » en italique)
 // crochets dans les citations et l'italique : « […] », « [uranium] » toujours en romain
