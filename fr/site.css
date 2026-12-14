@@ -637,7 +637,8 @@ html[lang|=en] footer .foot-devise::after{content:"”"}
 .emo-barre button.moi .emo-ico{fill:color-mix(in srgb,var(--sarcelle) 22%,transparent)}
 .emo-ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .emo-ico .plein{fill:currentColor;stroke:none}
-.emo-marque{display:inline-flex;gap:12px;margin-left:.6em;vertical-align:baseline;white-space:nowrap;text-indent:0}
+.emo-marque{display:inline-flex;gap:12px;margin-left:.6em;vertical-align:baseline;white-space:nowrap;text-indent:0;-webkit-user-select:none;user-select:none}
+html.emo-copie .emo-marque{display:none}   /* compteurs jamais copiés avec le texte (audit 14/12) */
 .emo-n{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:var(--encre-douce);font:500 .8rem/1 var(--police-titre);cursor:pointer}
 .emo-n .emo-ico{width:15px;height:15px;color:var(--sarcelle)}
 .emo-n.moi .emo-c{color:var(--sarcelle);font-weight:600}

@@ -552,7 +552,7 @@ function renderArticle(ep) {
     if (ep.cover && A.couverture) { const f = el('figure', 'cover'); const im = el('img'); im.src = ep.cover; im.alt = `Cover: ${ep.numero ? ep.numero + ', ' : ''}“${ep.title}”`; f.append(im); w.append(f); }
 
     const lay = el('div', 'layout');
-    const toc = el('nav', 'toc'); toc.append(el('p', null, L.sommaire));
+    const toc = el('nav', 'toc'); toc.setAttribute('aria-label', L.sommaire); toc.append(el('p', null, L.sommaire));   // zones de navigation nommées pour les lecteurs d'écran (audit 14/12)
     const ol = el('ol'); toc.append(ol);
     const tm = el('details', 'toc-mobile'); tm.append(el('summary', null, L.sommaire)); const ol2 = el('ol'); tm.append(ol2);
     ep.toc.filter(([, , niveau]) => niveau !== 3).forEach(([id, label, niveau]) => {   // sommaire : grands titres seulement, sans les intertitres (Bap 10/12)
@@ -657,7 +657,7 @@ function renderArticle(ep) {
     lay.append(toc, main, el('div'));
     w.append(lay);
 
-    const pg = el('nav', 'pager');
+    const pg = el('nav', 'pager'); pg.setAttribute('aria-label', /^fr/.test(document.documentElement.lang) ? 'Autres épisodes' : 'Other episodes');
     const mk = (e, _lab, cls) => { const lab = (cls === 'pv' ? '← ' : '') + e.numero + (cls === 'nx' ? ' →' : ''); return mk2(e, lab, cls); };
     const mk2 = (e, lab, cls) => { const a = el('a', cls); a.href = '#' + e.slug; a.append(el('small', null, lab), el('b', null, e.title)); return a; };
     if (EPS[i - 1]) pg.append(mk(EPS[i - 1], '← ' + L.precedent, 'pv'));
@@ -1105,6 +1105,16 @@ function emoSelection() {
   document.addEventListener('mouseup', e => { if (e.target.closest?.('.emo-barre')) return; EMO_SOURIS = { x: e.clientX, y: e.clientY, t: Date.now() }; setTimeout(emoSelection, 0); });
   document.addEventListener('keyup', e => { if (e.shiftKey || e.key === 'Shift') emoSelection(); if (e.key === 'Escape') emoCacher(); });
   document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(() => { const s = getSelection(); if (!s || s.isCollapsed) emoCacher(); else if (matchMedia('(pointer: coarse)').matches) emoSelection(); }, 300); });
+  // copier un passage : les compteurs n'entrent jamais dans le texte copié (audit 14/12) ; masqués le temps de lire la sélection, sans affichage entre-temps
+  document.addEventListener('copy', e => {
+    const s = getSelection(); if (!EMO_VUE.post || !s || s.isCollapsed || !s.rangeCount || !e.clipboardData) return;
+    const rs = [...Array(s.rangeCount)].map((_, i) => s.getRangeAt(i));   // (containsNode ignore les éléments hors sélection)
+    if (![...EMO_VUE.post.querySelectorAll('.emo-marque')].some(m => rs.some(r => r.intersectsNode(m)))) return;
+    const d = document.documentElement; d.classList.add('emo-copie');
+    const txt = s.toString(), div = document.createElement('div'); rs.forEach(r => div.append(r.cloneContents()));
+    d.classList.remove('emo-copie'); div.querySelectorAll('.emo-marque').forEach(n => n.remove());
+    e.clipboardData.setData('text/plain', txt); e.clipboardData.setData('text/html', div.innerHTML); e.preventDefault();
+  });
   document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b) return; const p = b.closest('p'); if (p && EMO_VUE.ep) emoBasculer(p, b.dataset.emo); });
   addEventListener('resize', emoCacher);
   // lien privé de Bap : ?reactions=CLE (gardé dans ce navigateur) ; ?reactions=non l'oublie
