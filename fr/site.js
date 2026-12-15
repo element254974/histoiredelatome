@@ -244,11 +244,16 @@ function rchAller(ep, texte) {
   const base = document.querySelector('base[href]'); if (base) { location.href = new URL(ep.slug + '/', base.href).href; return; }
   if (location.hash.slice(1) === ep.slug) rchCible(); else location.hash = ep.slug;
 }
-function rchCible(essai = 0, avant = view.firstElementChild) {
-  let c; try { c = JSON.parse(sessionStorage.getItem('rch-cible') || 'null'); } catch (e) {}
+const rchLien = (ep, t) => { const base = document.querySelector('base[href]'); return base ? new URL(ep.slug + '/?rch=' + encodeURIComponent(t.slice(0, 80)), base.href).href : '#' + ep.slug; };   // vraie adresse du résultat : Ctrl + clic l'ouvre dans un nouvel onglet (Bap 15/12)
+function rchCible(essai = 0, avant = view.firstElementChild, c = null) {
+  if (!c) {   // cible venue d'un nouvel onglet (?rch=…) ou de la même page (sessionStorage)
+    const q = new URLSearchParams(location.search).get('rch');
+    if (q) { c = { t: q }; try { history.replaceState(history.state, '', location.pathname + location.hash); } catch (e) {} }
+    else try { c = JSON.parse(sessionStorage.getItem('rch-cible') || 'null'); } catch (e) {}
+  }
   if (!c) return;
   const post = view.querySelector('.post');   // on attend le rendu de l'épisode (la page pré-affichée est remplacée)
-  if (!post || (view.firstElementChild === avant && essai < 15)) { if (essai < 40) setTimeout(() => rchCible(essai + 1, avant), 100); return; }
+  if (!post || (view.firstElementChild === avant && essai < 15)) { if (essai < 40) setTimeout(() => rchCible(essai + 1, avant, c), 100); return; }
   sessionStorage.removeItem('rch-cible');
   const cle = rchNorm(c.t).n.slice(0, 60);
   const b = rchBlocs(post).find(x => rchNorm(rchTexte(x)).n.includes(cle));
@@ -270,10 +275,10 @@ function rchChercher(q, liste) {
     const its = par.get(ep), g = el('section', 'rch-groupe');
     const tete = el('p', 'rch-ep'); tete.append(el('span', 'rch-num', ep.numero || '')); if (ep.numero) tete.append(el('span', 'rch-sep', '·')); tete.append(el('span', 'rch-titre', ep.title)); g.append(tete);
     const ajoute = it => {
-      const a = el('a', 'rch-res'); a.href = '#' + ep.slug;
+      const a = el('a', 'rch-res'); a.href = rchLien(ep, it.t);
       if (it.sec) a.append(el('span', 'rch-sec', it.sec));
       const x = el('span', 'rch-txt'); x.append(rchExtrait(it, mots, strict)); a.append(x);
-      a.onclick = ev => { ev.preventDefault(); rchAller(ep, it.t); };
+      a.onclick = ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); rchAller(ep, it.t); };   // Ctrl / Cmd / Maj + clic : nouvel onglet, la recherche reste ouverte
       g.append(a);
     };
     its.slice(0, 3).forEach(ajoute);
