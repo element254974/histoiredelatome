@@ -192,7 +192,7 @@ footer{background:var(--papier-2);font:400 .9rem var(--police-titre);color:var(-
 .post .ecouter path{fill:#fff}
 .post figcaption .credit{display:block;margin-top:3px;letter-spacing:.01em;opacity:.92}
 .post .signature{font:500 var(--taille-signature)/1.3 var(--police-titre);color:var(--sarcelle);text-align:center;margin:1.1em 0 2em;padding:0;border:0;hyphens:none}
-.post .signature::after{content:"·\00a0\00a0·\00a0\00a0·";display:block;margin-top:.5em;font-size:1.1em;letter-spacing:.1em;color:var(--sarcelle);opacity:.7}
+.post .signature::after{content:"·\00a0\00a0·\00a0\00a0·";display:block;margin-top:1.1em;font-size:1.1em;letter-spacing:.1em;color:var(--sarcelle);opacity:.7}
 .post a.term{color:inherit;text-decoration:underline dotted var(--sarcelle);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help}
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
@@ -436,7 +436,7 @@ footer #foot a.lien-auteur:hover{color:var(--sarcelle)}
 @media (max-width:600px){.contact-form{padding:24px 20px 20px}}
 .post .contact-ligne,.contact-ligne{text-align:center;hyphens:none}
 .post .fn-note,.post .fn-note *,.pop .fn-note,.pop .fn-note *{text-align:left!important;hyphens:manual}
-.post .contact-ligne{margin:-30px 0 0!important}
+.post .contact-ligne{margin:-15px 0 0!important}   /* plus d’air sous les trois points (Bap 15/12) */
 .post .contact-ligne+details.sources{margin-top:32px}
 #lb p .credit{display:block;margin-top:4px;font-size:.85em;opacity:.8}
 #lb p a{color:inherit}
