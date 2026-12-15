@@ -436,7 +436,7 @@ footer #foot a.lien-auteur:hover{color:var(--sarcelle)}
 @media (max-width:600px){.contact-form{padding:24px 20px 20px}}
 .post .contact-ligne,.contact-ligne{text-align:center;hyphens:none}
 .post .fn-note,.post .fn-note *,.pop .fn-note,.pop .fn-note *{text-align:left!important;hyphens:manual}
-.post .contact-ligne{margin:-8px 0 0!important}   /* plus d’air sous les trois points (Bap 15/12) */
+.post .contact-ligne{margin:-15px 0 0!important}   /* plus d’air sous les trois points (Bap 15/12) */
 .post .contact-ligne+details.sources{margin-top:32px}
 #lb p .credit{display:block;margin-top:4px;font-size:.85em;opacity:.8}
 #lb p a{color:inherit}
