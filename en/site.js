@@ -200,6 +200,12 @@ function route() {
    résultats par épisode, mot surligné ; clic → le bon paragraphe, surligné un instant. */
 const RCH = { idx: null, prom: null, ouvert: false };
 const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
+const rchAnalyse = q => {   // entre guillemets (« », " ", “ ”) : expression exacte, casse et accents compris, mots entiers (Bap 15/12)
+  const strict = [];
+  const libre = q.replace(/[«"“„]\s*([^«»"“”„]+?)\s*[»"”“]/g, (_, x) => { const p = x.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/’/g, "'").trim(); if (p) strict.push(p); return ' '; }).replace(/[«»"“”„]/g, ' ');
+  return { strict, libre };
+};
+const rchExact = (it, ph) => { const s = it.s ??= it.t.replace(/’/g, "'"), out = [], lettre = c => !!c && /[\p{L}\p{N}]/u.test(c); let k = s.indexOf(ph); while (k >= 0) { const e = k + ph.length; if (!lettre(s[k - 1]) && !lettre(s[e])) out.push([k, e]); k = s.indexOf(ph, k + 1); } return out; };
 const RCH_SEL = 'h2, h3, p, li, figcaption, blockquote, summary';
 function rchBlocs(racine) { return [...racine.querySelectorAll(RCH_SEL)].filter(b => !b.closest('.sources, nav, .partage-ligne, .contact-ligne, aside') && !b.parentElement.closest('p, li, figcaption, blockquote')); }
 function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, sup').forEach(x => x.remove()); c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('.kicker').forEach(x => x.after(' · '));   /* « Pour les Curie-eux · Vous avez dit… » (Bap 11/12) */ c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
@@ -219,13 +225,13 @@ function rchIndex() {
     }).catch(() => []);
   })).then(r => RCH.idx = r.flat());
 }
-function rchExtrait(it, mots) {
-  let p0 = it.n.search(new RegExp('(^|[^a-z0-9])' + mots[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); if (p0 < 0) p0 = 0; else if (!/[a-z0-9]/.test(it.n[p0])) p0++;
-  const o0 = it.map[p0] ?? 0, deb = Math.max(0, o0 - 60), fin = Math.min(it.t.length, o0 + 110);
-  let a = deb ? it.t.lastIndexOf(' ', deb) + 1 || deb : 0, z = fin < it.t.length ? (it.t.indexOf(' ', fin) + 1 || it.t.length) : it.t.length;
+function rchExtrait(it, mots, strict = []) {
   const zones = [];
   mots.forEach(m => { let k = it.n.indexOf(m); while (k >= 0) { if (!k || !/[a-z0-9]/.test(it.n[k - 1])) zones.push([it.map[k], it.map[k + m.length - 1] + 1]); k = it.n.indexOf(m, k + m.length); } });
+  strict.forEach(ph => zones.push(...rchExact(it, ph)));
   zones.sort((x, y) => x[0] - y[0]);
+  const o0 = zones.length ? zones[0][0] : 0, deb = Math.max(0, o0 - 60), fin = Math.min(it.t.length, o0 + 110);
+  let a = deb ? it.t.lastIndexOf(' ', deb) + 1 || deb : 0, z = fin < it.t.length ? (it.t.indexOf(' ', fin) + 1 || it.t.length) : it.t.length;
   const f = document.createDocumentFragment(); let cur = a;
   if (a > 0) f.append('… ');
   zones.forEach(([s, e]) => { if (e <= cur || s >= z) return; s = Math.max(s, cur); f.append(it.t.slice(cur, s), el('mark', null, it.t.slice(s, Math.min(e, z)))); cur = Math.min(e, z); });
@@ -252,12 +258,12 @@ function rchCible(essai = 0, avant = view.firstElementChild) {
   setTimeout(() => b.classList.remove('rch-trouve'), 2600);
 }
 function rchChercher(q, liste) {
-  const L = SITE.libelles || {}, mots = rchNorm(q.trim()).n.split(' ').filter(m => m.length > 1);
+  const L = SITE.libelles || {}, { strict, libre } = rchAnalyse(q), mots = rchNorm(libre.trim()).n.split(' ').filter(m => m.length > 1);
   liste.innerHTML = '';
-  if (!mots.length) return;
+  if (!mots.length && !strict.length) return;
   const debut = (n, m) => { let k = n.indexOf(m); while (k >= 0) { if (!k || !/[a-z0-9]/.test(n[k - 1])) return true; k = n.indexOf(m, k + 1); } return false; };
   const phrase = mots.join(' ');
-  const trouves = RCH.idx.filter(it => mots.every(m => debut(it.n, m))).sort((x, y) => (debut(y.n, phrase) ? 1 : 0) - (debut(x.n, phrase) ? 1 : 0));
+  const trouves = RCH.idx.filter(it => strict.every(ph => rchExact(it, ph).length) && mots.every(m => debut(it.n, m))).sort((x, y) => (debut(y.n, phrase) ? 1 : 0) - (debut(x.n, phrase) ? 1 : 0));
   if (!trouves.length) { liste.append(el('p', 'rch-vide', L.recherche_aucun || 'Aucun résultat.')); return; }
   const par = new Map(); trouves.forEach(it => { if (!par.has(it.ep)) par.set(it.ep, []); par.get(it.ep).push(it); });
   EPS.filter(e => par.has(e)).forEach(ep => {
@@ -266,7 +272,7 @@ function rchChercher(q, liste) {
     const ajoute = it => {
       const a = el('a', 'rch-res'); a.href = '#' + ep.slug;
       if (it.sec) a.append(el('span', 'rch-sec', it.sec));
-      const x = el('span', 'rch-txt'); x.append(rchExtrait(it, mots)); a.append(x);
+      const x = el('span', 'rch-txt'); x.append(rchExtrait(it, mots, strict)); a.append(x);
       a.onclick = ev => { ev.preventDefault(); rchAller(ep, it.t); };
       g.append(a);
     };
