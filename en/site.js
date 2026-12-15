@@ -244,7 +244,7 @@ function rchAller(ep, texte) {
   const base = document.querySelector('base[href]'); if (base) { location.href = new URL(ep.slug + '/', base.href).href; return; }
   if (location.hash.slice(1) === ep.slug) rchCible(); else location.hash = ep.slug;
 }
-const rchLien = (ep, t) => { const base = document.querySelector('base[href]'); return base ? new URL(ep.slug + '/?rch=' + encodeURIComponent(t.slice(0, 80)), base.href).href : '#' + ep.slug; };   // vraie adresse du résultat : Ctrl + clic l'ouvre dans un nouvel onglet (Bap 15/12)
+const rchLien = (ep, t) => { const base = document.querySelector('base[href]'); return base ? new URL(ep.slug + '/?rch=' + encodeURIComponent([...t].slice(0, 80).join('')), base.href).href : '#' + ep.slug; };   // vraie adresse du résultat (coupée par caractères : un emoji n'est jamais coupé en deux, sinon encodeURIComponent échoue) : Ctrl + clic l'ouvre dans un nouvel onglet (Bap 15/12)
 function rchCible(essai = 0, avant = view.firstElementChild, c = null) {
   if (!c) {   // cible venue d'un nouvel onglet (?rch=…) ou de la même page (sessionStorage)
     const q = new URLSearchParams(location.search).get('rch');
