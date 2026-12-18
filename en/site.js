@@ -698,11 +698,13 @@ function goAnchor(id) {
 }
 
 function setupTocSpy(toc, main) {
-  const links = [...toc.querySelectorAll('a')];
+  const links = [...toc.querySelectorAll('a')], ids = new Set(links.map(a => a.dataset.anchor));
+  const titre = new Map(); let sec = null;   // chaque intertitre h3 renvoie au grand titre h2 qui le précède : le sommaire n'affiche que les h2, la barre moutarde y reste (Bap 18/12)
+  main.querySelectorAll('h2[id], h3[id]').forEach(h => { if (ids.has(h.id)) sec = h.id; titre.set(h, ids.has(h.id) ? h.id : sec); });
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.dataset.anchor === e.target.id));
+    if (e.isIntersecting) { const id = titre.get(e.target); links.forEach(a => a.classList.toggle('on', a.dataset.anchor === id)); }
   }), { rootMargin: '-10% 0px -75% 0px' });
-  main.querySelectorAll('h2[id], h3[id]').forEach(h => io.observe(h));
+  titre.forEach((_, h) => io.observe(h));
   cleanup.push(() => io.disconnect());
 }
 
