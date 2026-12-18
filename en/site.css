@@ -539,8 +539,8 @@ footer{position:relative}
 /* abonnement : encart séparé, même modèle que « Au prochain numéro », petit écart (Bap 10/12) */
 .post .next:has(+.abo-seul){margin-bottom:12px}
 .post .next+.abo-seul{margin-top:12px}
-/* abonnement en fin d'épisode « au trait » : fond blanc, simple contour, pour ne pas répéter le bloc beige du prochain numéro (Bap 18/12) */
-.post aside.abo-seul{background:transparent;box-shadow:inset 0 0 0 1px var(--filet)}
+/* abonnement « au trait » (fin d'épisode puis accueil, Bap 18/12) : fond blanc, simple contour, pour ne pas répéter le bloc beige du prochain numéro (Bap 18/12) */
+:is(.post,.abo-accueil) .abo-seul{background:transparent;box-shadow:inset 0 0 0 1px var(--filet)}
 :is(.post,.abo-accueil) .abo-seul .abo .abo-titre{font:600 .765rem/1.3 var(--police-titre);text-transform:uppercase;letter-spacing:.14em;color:var(--tomate);margin:0 0 4px}
 :is(.post,.abo-accueil) .abo-seul .abo .abo-texte{color:var(--encre)}
 /* texte de l'encart en Jost 17 px partout, comme « Au prochain numéro » (choix de Bap, audit 10/12 soir) ; le message de remerciement suit */
