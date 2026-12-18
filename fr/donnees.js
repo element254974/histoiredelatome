@@ -31,11 +31,13 @@ const D = {
   }
  },
  "reglages/images": {
-  "maj": "2026-12-02T22:11:56.719Z",
+  "maj": "2026-12-18T21:31:12.847Z",
   "tailles": {
    "des-bagages-radioactifs/image5": "large",
+   "des-brevets-visionnaires/image2": "large",
    "des-brevets-visionnaires/image5": "large",
-   "des-brevets-visionnaires/image6": "large"
+   "des-brevets-visionnaires/image6": "large",
+   "l-odyssee-du-moderateur/image5": "large"
   }
  },
  "reglages/publications": {
