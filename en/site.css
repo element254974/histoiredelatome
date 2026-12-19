@@ -309,6 +309,8 @@ sup.ord{font-size:.68em;line-height:0;vertical-align:.5em;font-style:inherit;let
 .post>figure[data-taille=pleine]{width:var(--img-pleine-w,100vw);max-width:none;margin-left:var(--img-pleine-ml,0)}
 .post>figure[data-taille] img{width:100%;height:auto;max-height:none}
 .post>figure[data-taille=pleine] img{border-radius:0}
+.post>figure[data-taille=reduite] img{width:66.667%;margin:0 auto}   /* 2/3 de la largeur du texte, centrée (Bap 19/12) */
+@media (max-width:600px){.post>figure[data-taille=reduite] img{width:100%}}
 .post>figure[data-taille] figcaption{max-width:min(40rem,calc(100% - 32px))}
 .sources summary,.sources summary .devise{font-size:1.41rem}
 .hero .intro,.about p,.card p{font-size:1.06rem}
