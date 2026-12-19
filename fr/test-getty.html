@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Test Getty Images : de Gaulle en 2/3 (page privée)</title>
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+body{margin:0;background:var(--papier,#fff);color:var(--encre,#191919)}
+main{box-sizing:content-box;max-width:680px;margin:0 auto;padding:32px 20px 64px;font:400 var(--texte,20px)/1.6 var(--police-texte,'Newsreader',serif)}
+h1{font:600 1.6rem/1.2 var(--police-titre,'Jost',sans-serif);margin:0 0 .3em}
+.note{font:400 .9rem/1.4 var(--police-legende,'Jost',sans-serif);color:var(--encre-douce,#666);margin-bottom:1.5em}
+p{text-align:justify;hyphens:auto}
+blockquote{margin:1.2em 0;padding-left:1.2em;border-left:3px solid var(--moutarde,#d9a62e);font-style:italic}
+figure{margin:2em 0}
+figcaption{font:400 .95rem/1.45 var(--police-legende,'Jost',sans-serif);color:var(--encre-douce,#666);margin:10px auto 0;text-align:center;max-width:40rem}
+figcaption .credit{display:block;margin-top:3px}
+figcaption a{color:inherit}
+hr{border:0;border-top:1px solid #ddd;margin:3em 0 1em}
+h3{font:600 1.15rem/1.2 var(--police-titre,'Jost',sans-serif)}
+.getty-cadre{position:relative;width:100%;aspect-ratio:594/452;overflow:hidden;border-radius:6px}
+.getty-cadre iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.actuelle .getty-cadre{max-width:420px;margin:0 auto}
+.deux-tiers .getty-cadre{width:66.667%;margin:0 auto}
+@media (max-width:600px){.actuelle .getty-cadre,.deux-tiers .getty-cadre{max-width:none;width:100%}}
+</style>
+</head>
+<body>
+<main>
+<h1>Test : de Gaulle en 2/3 du texte</h1>
+<p class="note">Page privée de test, non référencée. Extrait d’« Un rongeur détonant » (V0), texte de 680&#160;px de large comme sur le site. Sur téléphone, les deux versions prennent toute la largeur : regarder sur ordinateur.</p>
+<hr>
+<p class="note"><strong>Version actuelle : 420 px (62 % du texte)</strong></p>
+<blockquote><p>… Il lui faudrait être, elle aussi, une puissance atomique. C’est pour cela que j’avais, dès 1945, créé le Haut-Commissariat […]. Par-dessus tout, restons la France, souveraine, indépendante et libre&#8239;!</p></blockquote>
+<figure class="actuelle">
+<div class="getty-cadre" style="aspect-ratio:574/594"><iframe src="https://embed.gettyimages.com/embed/106506685?et=LDEuw8DIQyZeP_sNoR_dWg&amp;tld=com&amp;sig=kyMYNP-PhDH8W0xf54yvuUlR9m3dZM0pONfxbhbO-4E%3D&amp;caption=false&amp;ver=1" width="574" height="594" style="width:574px;height:594px" title="Photo Getty Images : le général de Gaulle en conférence de presse, Paris, 7 avril 1954" loading="lazy" scrolling="no" frameborder="0"></iframe></div>
+<figcaption>Le général de Gaulle lors de sa conférence de presse du 7&#160;avril 1954, dans un hôtel parisien<span class="credit">© <a href="https://www.gettyimages.com/detail/106506685" rel="noopener" target="_blank">Keystone-France/Gamma-Keystone via Getty Images</a></span></figcaption>
+</figure>
+<h3>L’intégration européenne</h3>
+<p>Au début des années 1950, l’heure est à l’intégration européenne. Le 9&#160;mai 1950, le ministre des Affaires étrangères Robert Schuman propose…</p>
+<hr>
+<p class="note"><strong>Version 2/3 du texte : 453 px</strong></p>
+<blockquote><p>… Il lui faudrait être, elle aussi, une puissance atomique. C’est pour cela que j’avais, dès 1945, créé le Haut-Commissariat […]. Par-dessus tout, restons la France, souveraine, indépendante et libre&#8239;!</p></blockquote>
+<figure class="deux-tiers">
+<div class="getty-cadre" style="aspect-ratio:574/594"><iframe src="https://embed.gettyimages.com/embed/106506685?et=LDEuw8DIQyZeP_sNoR_dWg&amp;tld=com&amp;sig=kyMYNP-PhDH8W0xf54yvuUlR9m3dZM0pONfxbhbO-4E%3D&amp;caption=false&amp;ver=1" width="574" height="594" style="width:574px;height:594px" title="Photo Getty Images : le général de Gaulle en conférence de presse, Paris, 7 avril 1954" loading="lazy" scrolling="no" frameborder="0"></iframe></div>
+<figcaption>Le général de Gaulle lors de sa conférence de presse du 7&#160;avril 1954, dans un hôtel parisien<span class="credit">© <a href="https://www.gettyimages.com/detail/106506685" rel="noopener" target="_blank">Keystone-France/Gamma-Keystone via Getty Images</a></span></figcaption>
+</figure>
+<h3>L’intégration européenne</h3>
+<p>Au début des années 1950, l’heure est à l’intégration européenne. Le 9&#160;mai 1950, le ministre des Affaires étrangères Robert Schuman propose…</p>
+</main>
+<script>
+(function(){function ajuster(){document.querySelectorAll(".getty-cadre").forEach(function(c){var f=c.querySelector("iframe");f.style.transform="scale("+(c.clientWidth/(+f.getAttribute("width")||594))+")";});}
+window.addEventListener("resize",ajuster);ajuster();})();
+</script>
+</body>
+</html>
