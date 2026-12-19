@@ -687,3 +687,5 @@ html[lang|=fr] .emo-pp q::before{content:"«\202F"}html[lang|=fr] .emo-pp q::aft
 /* Photos Getty Images intégrées : cadre à la largeur du texte (site.js agrandit l'iframe 594×452) */
 .post .getty-cadre{position:relative;width:100%;aspect-ratio:594/452;overflow:hidden;border-radius:var(--rayon)}
 .post .getty-cadre iframe{position:absolute;left:0;top:0;width:594px;height:452px;border:0;transform-origin:0 0}
+.post figure.getty.deux-tiers .getty-cadre{width:66.667%;margin:0 auto}   /* photo Getty aux 2/3 du texte, comme l'option d'image (Bap 19/12) */
+@media (max-width:600px){.post figure.getty.deux-tiers .getty-cadre{width:100%}}

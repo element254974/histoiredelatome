@@ -12,13 +12,20 @@ const D = {
   }
  },
  "reglages/images": {
-  "maj": "2026-12-18T21:31:12.847Z",
+  "maj": "2026-12-19T16:09:32.225Z",
   "tailles": {
+   "au-dela-du-monde-connu/image3": "reduite",
+   "au-dela-du-monde-connu/image4": "reduite",
    "des-bagages-radioactifs/image5": "large",
-   "des-brevets-visionnaires/image2": "large",
+   "des-brevets-visionnaires/image2": "reduite",
    "des-brevets-visionnaires/image5": "large",
    "des-brevets-visionnaires/image6": "large",
-   "l-odyssee-du-moderateur/image5": "large"
+   "l-odyssee-du-moderateur/image3": "reduite",
+   "l-odyssee-du-moderateur/image5": "reduite",
+   "un-rongeur-detonant/image10": "reduite",
+   "un-rongeur-detonant/image5": "pleine",
+   "un-rongeur-detonant/image5-en": "pleine",
+   "une-nouvelle-ere/ragazzi-di-via-panisperna": "reduite"
   }
  },
  "reglages/publications": {
