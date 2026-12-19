@@ -681,3 +681,7 @@ html[lang|=fr] .emo-pp q::before{content:"«\202F"}html[lang|=fr] .emo-pp q::aft
 /* fin émotions */
 .post sub.chim,.fn-note sub.chim{font-size:.7em;vertical-align:-.3em;line-height:0}   /* indices chimiques H2O, D2O, UO3 (Bap 14/12) */
 .post sup.chim,.fn-note sup.chim{font-size:.7em;vertical-align:.45em;line-height:0}   /* exposants chimiques ²³⁹U, β⁻ (Bap 14/12) */
+
+/* Photos Getty Images intégrées : cadre à la largeur du texte (site.js agrandit l'iframe 594×452) */
+.post .getty-cadre{position:relative;width:100%;aspect-ratio:594/452;overflow:hidden;border-radius:var(--rayon)}
+.post .getty-cadre iframe{position:absolute;left:0;top:0;width:594px;height:452px;border:0;transform-origin:0 0}

@@ -1216,3 +1216,15 @@ function lienEncart(root, liens) {
   new MutationObserver(plus_tard).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('resize', plus_tard); document.addEventListener('toggle', plus_tard, true); document.fonts?.ready.then(plus_tard);
 })();
+
+// Photos Getty Images intégrées (<div class="getty-cadre"><iframe 594×452>) : le module Getty plafonne l'image à 594 px,
+// on agrandit donc le cadre entier à la largeur du texte (Bap 19/12, test validé sur /fr/test-getty.html).
+(() => {
+  let rq = 0;
+  const ajusterGetty = () => document.querySelectorAll('.getty-cadre').forEach(c => {
+    const f = c.querySelector('iframe'); if (f && c.clientWidth) f.style.transform = `scale(${c.clientWidth / 594})`;
+  });
+  const plus_tard = () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(ajusterGetty); };
+  new MutationObserver(plus_tard).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', plus_tard);
+})();
