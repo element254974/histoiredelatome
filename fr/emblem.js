@@ -52,7 +52,7 @@ const lignes = (x, y, dx, dy, long, ecart, n, cls) => {   // traits de vitesse d
 };
 
 window.fission = (box, cleanup) => {
-  box.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Un neutron frappe un noyau d'uranium qui se scinde en deux">
+  box.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Un neutron frappe un noyau d’uranium qui se scinde en deux">
   <defs>
     <clipPath id="sc-in"><circle cx="100" cy="100" r="82"/></clipPath>
     <clipPath id="sc-all"><circle cx="100" cy="100" r="98"/></clipPath>
