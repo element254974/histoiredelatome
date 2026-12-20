@@ -1180,15 +1180,23 @@ boot();
 // Appel de note [n] : jamais seul en début de ligne (Bap, 7/12) — le dernier mot et la note forment un bloc insécable
 function collerNotes(root) {
   root.querySelectorAll('.fn').forEach(fn => {
-    if (fn.parentElement.closest('.fn-mot')) return;
-    const p = fn.previousSibling; if (!p) return;
-    const box = document.createElement('span'); box.className = 'fn-mot';
-    if (p.nodeType === 3) {
-      const m = p.nodeValue.match(/(\S+)$/); if (!m) return;
-      const mot = p.splitText(p.nodeValue.length - m[1].length);
-      fn.before(box); box.append(mot, fn);
-    } else if (p.nodeType === 1 && !p.matches('.fn, .fn-mot') && (p.textContent || '').length < 60) {
-      fn.before(box); box.append(p, fn);
+    let box = fn.parentElement.closest('.fn-mot');
+    if (!box) {
+      const p = fn.previousSibling; if (!p) return;
+      box = document.createElement('span'); box.className = 'fn-mot';
+      if (p.nodeType === 3) {
+        const m = p.nodeValue.match(/(\S+)$/); if (!m) return;
+        const mot = p.splitText(p.nodeValue.length - m[1].length);
+        fn.before(box); box.append(mot, fn);
+      } else if (p.nodeType === 1 && !p.matches('.fn, .fn-mot') && (p.textContent || '').length < 60) {
+        fn.before(box); box.append(p, fn);
+      } else return;
+    }
+    // la ponctuation collée à l'appel (virgule, point, parenthèse…) reste sur la même ligne (Bap, 20/12)
+    const n = box.nextSibling;
+    if (n && n.nodeType === 3) {
+      const q = n.nodeValue.match(/^[.,;:!?…)\]»”’"']+/);
+      if (q) { if (q[0].length < n.nodeValue.length) n.splitText(q[0].length); box.append(n); }
     }
   });
 }
