@@ -219,7 +219,7 @@ const rchAnalyse = q => {   // entre guillemets (« », " ", “ ”) : expressi
 const rchExact = (it, ph) => { const s = it.s ??= it.t.replace(/’/g, "'"), out = [], lettre = c => !!c && /[\p{L}\p{N}]/u.test(c); let k = s.indexOf(ph); while (k >= 0) { const e = k + ph.length; if (!lettre(s[k - 1]) && !lettre(s[e])) out.push([k, e]); k = s.indexOf(ph, k + 1); } return out; };
 const RCH_SEL = 'h2, h3, p, li, figcaption, blockquote, summary';
 function rchBlocs(racine) { return [...racine.querySelectorAll(RCH_SEL)].filter(b => !b.closest('.sources, nav, .partage-ligne, .contact-ligne, aside') && !b.parentElement.closest('p, li, figcaption, blockquote')); }
-function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, sup').forEach(x => x.remove()); c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('.kicker').forEach(x => x.after(' · '));   /* « Pour les Curie-eux · Vous avez dit… » (Bap 11/12) */ c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
+function rchTexte(b) { const c = b.cloneNode(true); c.querySelectorAll('.fn, .fn-note, button, .m sup').forEach(x => x.remove());   /* exposants gardés hors formules : « IVᵉ », « 1ᵉʳ », « nᵒ » (Bap 20/12) */ c.querySelectorAll('.credit').forEach(x => x.before(' ')); c.querySelectorAll('.kicker').forEach(x => x.after(' · '));   /* « Pour les Curie-eux · Vous avez dit… » (Bap 11/12) */ c.querySelectorAll('br').forEach(x => x.replaceWith(' ')); return c.textContent.replace(/[\s  ]+/g, ' ').trim(); }
 function rchIndex() {
   if (RCH.prom) return RCH.prom;
   return RCH.prom = Promise.all(EPS.filter(e => !e.pending).map(ep => {
