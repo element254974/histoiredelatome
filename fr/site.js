@@ -199,7 +199,18 @@ function route() {
    Loupe dans l'en-tête ; index des textes fabriqué à la première ouverture (articles/<slug>.html) ;
    résultats par épisode, mot surligné ; clic → le bon paragraphe, surligné un instant. */
 const RCH = { idx: null, prom: null, ouvert: false };
-const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
+const RCH_GREC = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma' };
+const rchNorm = s => {   // sans accents ni casse ; « koenig » = « Kœnig », « IVe » = « IVᵉ », « 239Pu » = « ²³⁹Pu », « 3300 » = « 3 300 » ou « 3,300 », « alpha » = « α » (Bap 20/12)
+  let n = '', map = [];
+  for (let i = 0; i < s.length; i++) {
+    let c = s[i].normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    if (c === 'œ') c = 'oe'; else if (c === 'æ') c = 'ae'; else if (RCH_GREC[c] && !/[\u0370-\u03ff\u1f00-\u1fff]/.test((s[i - 1] || '') + (s[i + 1] || ''))) c = RCH_GREC[c];   // α seul, pas dans « ἄτομος »
+    if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'";
+    if ((c === ' ' || c === ',') && /\d$/.test(n) && /^\d{3}(?!\d)/.test(s.slice(i + 1, i + 5).normalize('NFKD'))) continue;
+    for (const x of c) { n += x; map.push(i); }
+  }
+  return { n, map };
+};
 const rchAnalyse = q => {   // entre guillemets (« », " ", “ ”) : expression exacte, casse et accents compris, mots entiers (Bap 15/12)
   const strict = [];
   const libre = q.replace(/[«"“„]\s*([^«»"“”„]+?)\s*[»"”“]/g, (_, x) => { const p = x.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/’/g, "'").trim(); if (p) strict.push(p); return ' '; }).replace(/[«»"“”„]/g, ' ');
