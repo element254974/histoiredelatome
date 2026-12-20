@@ -199,7 +199,7 @@ function route() {
    Loupe dans l'en-tête ; index des textes fabriqué à la première ouverture (articles/<slug>.html) ;
    résultats par épisode, mot surligné ; clic → le bon paragraphe, surligné un instant. */
 const RCH = { idx: null, prom: null, ouvert: false };
-const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
+const rchNorm = s => { let n = '', map = []; for (let i = 0; i < s.length; i++) { let c = s[i].normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); if (c === 'œ') c = 'oe'; else if (c === 'æ') c = 'ae';   /* « koenig » trouve « Kœnig » (Bap 20/12) */ if (/[\s  ]/.test(c)) c = ' '; else if (c === '’') c = "'"; for (const x of c) { n += x; map.push(i); } } return { n, map }; };
 const rchAnalyse = q => {   // entre guillemets (« », " ", “ ”) : expression exacte, casse et accents compris, mots entiers (Bap 15/12)
   const strict = [];
   const libre = q.replace(/[«"“„]\s*([^«»"“”„]+?)\s*[»"”“]/g, (_, x) => { const p = x.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/’/g, "'").trim(); if (p) strict.push(p); return ' '; }).replace(/[«»"“”„]/g, ' ');
