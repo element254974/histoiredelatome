@@ -656,7 +656,9 @@ html.emo-copie .emo-marque{display:none}   /* compteurs jamais copiés avec le t
   .emo-marque{position:absolute;top:.3em;left:calc(100% + 16px);margin:0;flex-direction:column;align-items:flex-start;gap:9px}
 }
 @media (max-width:899.98px){   /* téléphone : compteurs sur leur propre ligne, à droite, sous le paragraphe ; le texte garde exactement la même mise en page avec ou sans réactions (Safari renvoyait les compteurs seuls à la ligne et étirait la ligne d'avant ; Bap 21/12) */
-  .post p.emo-p>.emo-marque{display:flex;justify-content:flex-end;margin:.3em 0 0}
+  /* en position absolue dans la marge du bas, jamais en bloc : un bloc dans le paragraphe empêchait Safari de surligner le texte (bogue WebKit 290307, Bap 21/12) */
+  .post p.emo-p{position:relative;padding-bottom:calc(.3em + 15px)}
+  .post p.emo-p>.emo-marque{position:absolute;right:0;bottom:0;display:flex;justify-content:flex-end;margin:0}
 }
 ::highlight(emo){background-color:color-mix(in srgb,var(--moutarde) 26%,transparent)}
 /* ordinateur : survoler les compteurs d’une phrase l’éclaire (réactions par phrase, Bap 21/12) */
