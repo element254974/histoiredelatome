@@ -1127,16 +1127,16 @@ function emoPlacer() {   // ordinateur : chaque groupe à la hauteur de la premi
   if (!EMO_VUE.post || !EMO_MARGE.matches) return; const L = [];
   EMO_VUE.pars.forEach(par => {
     const ms = par.p.querySelectorAll(':scope > .emo-marque[data-phr]'); if (!ms.length) return;
-    const pr = par.p.getBoundingClientRect(); if (!pr.height) return;   // paragraphe caché (encart replié)
+    const pr = par.p.getBoundingClientRect(); if (!pr.height || par.p.closest('details:not([open])')) return;   // paragraphe caché (encart replié : invisible mais encore mesuré, il repoussait les compteurs voisins ; audit 21/12)
     const x = emoTexte(par.p);
     ms.forEach(m => {
       const S = EMO_VUE.phr.get(m.dataset.phr), r = S && emoRange(x, S.deb, S.deb + 1)?.getClientRects()[0], h = m.firstChild?.offsetHeight || 16, b = m.getBoundingClientRect();
       L.push({ m, base: pr.top, y: r ? r.top - pr.top + (r.height - h) / 2 : 0, g: b.left, d: b.right, h: m.offsetHeight });
     });
   });
-  L.sort((a, b) => (a.base + a.y) - (b.base + b.y));   // dans l'ordre de la page (un encart peut s'afficher après le paragraphe qui le suit)
+  L.sort((a, b) => (a.base + a.y) - (b.base + b.y));   // écart entre deux groupes : 16 px, plus que entre deux icônes d'un groupe (9 px), pour voir quelle icône va avec quelle phrase (audit 21/12)   // dans l'ordre de la page (un encart peut s'afficher après le paragraphe qui le suit)
   L.forEach((o, i) => {
-    for (let j = 0; j < i; j++) { const q = L[j]; if (q.g < o.d && o.g < q.d) { const e = q.base + q.y + q.h + 6 - (o.base + o.y); if (e > 0) o.y += e; } }
+    for (let j = 0; j < i; j++) { const q = L[j]; if (q.g < o.d && o.g < q.d) { const e = q.base + q.y + q.h + 16 - (o.base + o.y); if (e > 0) o.y += e; } }
     o.m.style.top = o.y + 'px';
   });
 }
