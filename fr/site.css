@@ -661,6 +661,10 @@ html.emo-copie .emo-marque{display:none}   /* compteurs jamais copiés avec le t
 ::highlight(emo){background-color:color-mix(in srgb,var(--moutarde) 26%,transparent)}
 /* ordinateur : survoler les compteurs d’une phrase l’éclaire (réactions par phrase, Bap 21/12) */
 ::highlight(emo-phrase){background-color:color-mix(in srgb,var(--sarcelle-pale) 85%,transparent)}
+/* téléphone (Bap 21/12) : 1er toucher sur un compteur = ses phrases s'éclairent et une bulle explique ; 2e toucher = réagir ou retirer sa réaction */
+.post .emo-marque .emo-n.emo-arme{position:relative}
+.post .emo-marque .emo-n.emo-arme[data-bulle-arme]::after{content:attr(data-bulle-arme);position:absolute;right:-6px;left:auto;top:auto;bottom:calc(100% + 9px);transform:none;z-index:80;width:max-content;max-width:min(240px,70vw);white-space:normal;text-align:right;padding:6px 10px;border-radius:6px;background:var(--sarcelle);color:#fff;font:500 .8rem/1.35 var(--police-titre);letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}
+.post .emo-marque .emo-n.emo-arme .emo-ico{fill:var(--sarcelle-pale)}
 /* vue de Bap (lien privé) : passages des lecteurs, du plus clair au plus soutenu */
 ::highlight(emo-l1){background-color:color-mix(in srgb,var(--sarcelle) 12%,transparent)}
 ::highlight(emo-l2){background-color:color-mix(in srgb,var(--sarcelle) 22%,transparent)}

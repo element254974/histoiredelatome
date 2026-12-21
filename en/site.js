@@ -1080,9 +1080,19 @@ function emoComptes(S) {
   else { ajouter(EMO_VUE.demo.get(S.cle)); Object.keys(moi).forEach(k => { n[k] = (n[k] || 0) + 1; }); }
   return { n, moi };
 }
-function emoPhraseVoir(S) {   // ordinateur : survoler des compteurs éclaire leur phrase
+function emoPhraseVoir(S) {   // éclaire une phrase (ou une liste de phrases) : survol des compteurs sur ordinateur, 1er toucher sur téléphone
   if (!window.Highlight || !CSS.highlights) return;
-  const r = S && S.p.isConnected && emoRange(emoTexte(S.p), S.deb, S.fin); if (r) CSS.highlights.set('emo-phrase', new Highlight(r)); else CSS.highlights.delete('emo-phrase');
+  const rr = [].concat(S || []).filter(x => x.p.isConnected).map(x => emoRange(emoTexte(x.p), x.deb, x.fin)).filter(Boolean);
+  if (rr.length) CSS.highlights.set('emo-phrase', new Highlight(...rr)); else CSS.highlights.delete('emo-phrase');
+}
+let EMO_ARME = null;   // téléphone (Bap 21/12) : 1er toucher sur un compteur = ses phrases s'éclairent ; 2e toucher sur le même = ajouter ou retirer sa réaction
+function emoDesarmer() { clearTimeout(EMO_VUE.arme); if (!EMO_ARME) return; EMO_ARME.classList.remove('emo-arme'); EMO_ARME = null; emoPhraseVoir(null); }
+function emoArmer(b, p) {
+  emoDesarmer(); const par = EMO_VUE.parDe.get(p), k = b.dataset.emo; if (!par) return;
+  const moi = par.phrases.some(S => emoComptes(S).moi[k]), fr = /^fr/.test(document.documentElement.lang);
+  emoPhraseVoir(par.phrases.filter(S => emoComptes(S).n[k]));
+  b.dataset.bulleArme = emoLib(k) + ' ' + (fr ? (moi ? 'Touchez encore pour retirer votre réaction.' : 'Touchez encore pour réagir.') : (moi ? 'Tap again to remove your reaction.' : 'Tap again to react.'));
+  EMO_ARME = b; b.classList.add('emo-arme'); EMO_VUE.arme = setTimeout(emoDesarmer, 6000);
 }
 function emoMarqueEl(n, moi, S) {
   const m = el('span', 'emo-marque'); m.contentEditable = 'false';
@@ -1147,7 +1157,7 @@ function emoDessiner(main, ep) {
   const ro = window.ResizeObserver ? new ResizeObserver(() => { cancelAnimationFrame(EMO_VUE.raf); EMO_VUE.raf = requestAnimationFrame(emoPlacer); }) : null;   // largeur, polices, encarts dépliés : les lignes bougent
   ro?.observe(EMO_VUE.post); document.fonts?.ready.then(() => { if (EMO_VUE.ep === ep) emoPlacer(); });
   emoBap();
-  cleanup.push(() => { ro?.disconnect(); emoCacher(); ['emo', 'emo-phrase', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); Object.assign(EMO_VUE, { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map() }); });
+  cleanup.push(() => { ro?.disconnect(); emoCacher(); emoDesarmer(); ['emo', 'emo-phrase', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); Object.assign(EMO_VUE, { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map() }); });
 }
 function emoBasculer(S, k, texte) {   // une émotion par lecteur et par PHRASE (Bap 21/12 ; par paragraphe depuis le 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
   const s = emoEtat(), slug = EMO_VUE.ep.slug, e = s[slug] ||= {}, cles = emoCles(S), envois = [];
@@ -1226,7 +1236,11 @@ function emoSelection() {
     e.clipboardData.setData('text/plain', txt); e.clipboardData.setData('text/html', div.innerHTML); e.preventDefault();
   });
   document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b || !EMO_VUE.ep) return; const S = EMO_VUE.phr.get(b.closest('.emo-marque').dataset.phr);
-    if (S) emoBasculer(S, b.dataset.emo); else { const p = b.closest('p'); if (p) emoBasculerPar(p, b.dataset.emo); } });
+    if (S) return emoBasculer(S, b.dataset.emo);
+    const p = b.closest('p'); if (!p) return; if (EMO_ARME !== b) return emoArmer(b, p);   // téléphone : voir d'abord, agir ensuite
+    emoDesarmer(); emoBasculerPar(p, b.dataset.emo); });
+  document.addEventListener('pointerdown', e => { if (EMO_ARME && e.target.closest?.('.emo-n') !== EMO_ARME) emoDesarmer(); });
+  addEventListener('scroll', () => { if (EMO_ARME && !EMO_ARME.isConnected) emoDesarmer(); }, { passive: true });
   addEventListener('resize', emoCacher);
   // lien privé de Bap : ?reactions=CLE (gardé dans ce navigateur) ; ?reactions=non l'oublie
   const q = new URLSearchParams(location.search).get('reactions');
