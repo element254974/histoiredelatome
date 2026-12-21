@@ -659,6 +659,8 @@ html.emo-copie .emo-marque{display:none}   /* compteurs jamais copiés avec le t
   .post p.emo-p>.emo-marque{display:flex;justify-content:flex-end;margin:.3em 0 0}
 }
 ::highlight(emo){background-color:color-mix(in srgb,var(--moutarde) 26%,transparent)}
+/* ordinateur : survoler les compteurs d’une phrase l’éclaire (réactions par phrase, Bap 21/12) */
+::highlight(emo-phrase){background-color:color-mix(in srgb,var(--sarcelle-pale) 85%,transparent)}
 /* vue de Bap (lien privé) : passages des lecteurs, du plus clair au plus soutenu */
 ::highlight(emo-l1){background-color:color-mix(in srgb,var(--sarcelle) 12%,transparent)}
 ::highlight(emo-l2){background-color:color-mix(in srgb,var(--sarcelle) 22%,transparent)}
