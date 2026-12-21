@@ -1240,6 +1240,9 @@ function emoSelection() {
     const p = b.closest('p'); if (!p) return; if (EMO_ARME !== b) return emoArmer(b, p);   // téléphone : voir d'abord, agir ensuite
     emoDesarmer(); emoBasculerPar(p, b.dataset.emo); });
   document.addEventListener('pointerdown', e => { if (EMO_ARME && e.target.closest?.('.emo-n') !== EMO_ARME) emoDesarmer(); });
+  document.addEventListener('mouseover', e => {   // ordinateur : bulle à droite du compteur (elle cachait la phrase, Bap 21/12), au-dessus s'il manque de place
+    const b = e.target.closest?.('.post .emo-marque .emo-n'); if (!b) return;
+    b.classList.toggle('bulle-h', b.getBoundingClientRect().right + 34 + 6.6 * (b.dataset.bulle || '').length > document.documentElement.clientWidth); });
   addEventListener('scroll', () => { if (EMO_ARME && !EMO_ARME.isConnected) emoDesarmer(); }, { passive: true });
   addEventListener('resize', emoCacher);
   // lien privé de Bap : ?reactions=CLE (gardé dans ce navigateur) ; ?reactions=non l'oublie

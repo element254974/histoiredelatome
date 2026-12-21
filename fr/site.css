@@ -636,7 +636,7 @@ html[lang|=en] footer .foot-devise::after{content:"”"}
 .emo-barre button[data-bulle]:hover::after,.emo-n[data-bulle]:hover::after{content:attr(data-bulle);position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:80;white-space:nowrap;padding:5px 10px;border-radius:6px;background:var(--sarcelle);color:#fff;font:500 .8rem/1.2 var(--police-titre);letter-spacing:.01em;box-shadow:0 3px 10px rgba(0,0,0,.15);pointer-events:none}
 }
 .emo-barre button[data-bulle]:first-child:hover::after{left:-4px;transform:none}.emo-barre button[data-bulle]:last-child:hover::after{left:auto;right:-4px;transform:none}   /* aux bords : ne sort pas de l’écran */
-@media (hover:hover) and (min-width:900px){.post .emo-marque .emo-n[data-bulle]:hover::after{left:auto;right:calc(100% + 10px);bottom:auto;top:50%;transform:translateY(-50%)}}   /* dans la marge : à gauche de l’icône */
+@media (hover:hover) and (min-width:900px){.post .emo-marque .emo-n[data-bulle]:hover::after{left:calc(100% + 10px);right:auto;bottom:auto;top:50%;transform:translateY(-50%)}.post .emo-marque .emo-n.bulle-h[data-bulle]:hover::after{left:auto;right:0;top:auto;bottom:calc(100% + 8px);transform:none}}   /* dans la marge : à droite du compteur, pour ne pas cacher la phrase (Bap 21/12) ; au-dessus s’il manque de place à droite (écran étroit) */
 
 .emo-barre button.moi .emo-ico{fill:color-mix(in srgb,var(--sarcelle) 22%,transparent)}
 .emo-ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
