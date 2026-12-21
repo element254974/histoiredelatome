@@ -1130,11 +1130,6 @@ function emoPlacer() {   // ordinateur : chaque groupe à la hauteur de la premi
     o.m.style.top = o.y + 'px';
   });
 }
-function emoSurligner() {   // les mots choisis par le lecteur, légèrement surlignés (API Highlight, sans toucher au texte)
-  if (!window.Highlight || !CSS.highlights) return; const hl = new Highlight();
-  Object.entries(emoEtat()[EMO_VUE.ep?.slug] || {}).forEach(([c, m]) => { const p = EMO_VUE.par.get(c), r = p && emoPlage(p, m.t); if (r) hl.add(r); });
-  CSS.highlights.set('emo', hl);
-}
 const emoTout = () => { EMO_VUE.pars.forEach(emoMarque); emoPlacer(); };
 function emoDessiner(main, ep) {
   if (!emoApi() && !emoApercu()) return;
@@ -1151,7 +1146,7 @@ function emoDessiner(main, ep) {
     EMO_VUE.pars.push(par); EMO_VUE.parDe.set(p, par);
   });
   EMO_DEMO.forEach(([r, i, c]) => { const par = EMO_VUE.pars.find(x => x.rang === r), S = par && (par.phrases[i] || par.phrases.at(-1)); if (S) EMO_VUE.demo.set(S.cle, { ...EMO_VUE.demo.get(S.cle), ...c }); });
-  emoTout(); emoSurligner();
+  emoTout();   // plus de surlignage permanent des mots choisis : la sélection disparaît après la réaction (Bap 21/12)
   const api = emoApi(), slug = ep.slug;
   if (api) fetch(`${api}/comptes?slug=${encodeURIComponent(slug)}`).then(r => r.ok ? r.json() : {}).then(c => { if (EMO_VUE.ep?.slug !== slug) return; EMO_VUE.serveur = c || {}; emoTout(); }).catch(() => { });
   const ro = window.ResizeObserver ? new ResizeObserver(() => { cancelAnimationFrame(EMO_VUE.raf); EMO_VUE.raf = requestAnimationFrame(emoPlacer); }) : null;   // largeur, polices, encarts dépliés : les lignes bougent
@@ -1175,7 +1170,7 @@ function emoBasculer(S, k, texte) {   // une émotion par lecteur et par PHRASE 
       body: JSON.stringify({ slug, p: c, emo: x, jeton: emoJeton(), texte: ret ? '' : (texte || ''), debut: S.debut, retirer: ret }) })
       .then(r => { if (!r.ok) throw r.status; }).catch(() => { });
   });
-  const par = EMO_VUE.parDe.get(S.p); if (par) emoMarque(par); emoPlacer(); emoSurligner();
+  const par = EMO_VUE.parDe.get(S.p); if (par) emoMarque(par); emoPlacer();
   if (!S.p.querySelector(`:scope > .emo-marque[data-phr="${S.cle}"]`)) emoPhraseVoir(null);
   const b = S.p.querySelector(`:scope > .emo-marque[data-phr="${S.cle}"] [data-emo="${k}"], :scope > .emo-marque:not([data-phr]) [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
 }
