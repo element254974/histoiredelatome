@@ -997,7 +997,8 @@ document.addEventListener('focusout', e => { if (e.target.matches?.('.a-lire-tag
 
 // ——— Émotions sur un passage (Bap 14/12) ———
 // Le lecteur sélectionne un passage ; une petite barre propose 4 émotions ; l'icône et le compteur s'affichent dans la marge
-// (en fin de paragraphe sur téléphone). Comptage PAR PARAGRAPHE : une fois par émotion et par lecteur.
+// à la hauteur de la phrase (sur téléphone : le total du paragraphe, sous le paragraphe). Comptage PAR PHRASE depuis le 21/12 (Bap) :
+// une émotion par lecteur et par phrase, plusieurs phrases possibles dans un paragraphe.
 // Site public : compteurs partagés via le service Cloudflare (site.json « reactions.api ») ; maquette (sans adresse) :
 // aperçu avec compteurs fictifs, choix gardés dans le navigateur. Les mots choisis ne sont visibles que du lecteur
 // (et de Bap, par son lien privé ?reactions=CLE).
@@ -1007,7 +1008,7 @@ const EMO = [   // (Bap 14/12) clé coeur = mains qui applaudissent « Quel expl
   ['triste', 'Triste', '<circle cx="12" cy="12" r="8.6"/><circle class="plein" cx="9" cy="10" r="1"/><circle class="plein" cx="15" cy="10" r="1"/><path d="M8.6 16.4a4.6 4.6 0 0 1 6.8 0"/>'],
   ['question', 'Je m’interroge', '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2-2.4 3.4"/><circle class="plein" cx="12" cy="16.6" r="1"/>']
 ];
-const EMO_DEMO = { 1: { coeur: 12, bravo: 3 }, 4: { triste: 7, coeur: 5 }, 8: { question: 4 } };   // compteurs fictifs de l'aperçu (maquette), par rang de paragraphe
+const EMO_DEMO = [[1, 0, { coeur: 12, bravo: 3 }], [1, 2, { question: 2 }], [4, 1, { triste: 7, coeur: 5 }], [8, 0, { question: 4 }]];   // compteurs fictifs de l'aperçu (maquette) : [rang du paragraphe, rang de la phrase, compteurs]
 const EMO_P = '.post p:not(.signature):not(.contact-ligne)';   // paragraphe d’ouverture « Ce jour-là… » compris (Bap 14/12)
 const EMO_HORS = '.sources, .notes, aside, .abo, .partage-ligne, figure, .ephemeride, .ephemeride-ancienne, nav, .pager, .pop';
 const emoLib = k => (SITE.libelles?.emotions || {})[k] || (EMO.find(e => e[0] === k) || [])[1] || k;
@@ -1025,75 +1026,169 @@ function emoJeton() {   // tiré au hasard, gardé dans le navigateur : permet d
   if (!j || !/^[a-z0-9]{16,40}$/.test(j)) { j = [...crypto.getRandomValues(new Uint8Array(24))].map(b => (b % 36).toString(36)).join(''); emoLs('emotions-jeton', j); }
   return j;
 }
-function emoDebut(p) {   // 80 premiers caractères du paragraphe, sans notes ni espaces multiples
-  const c = p.cloneNode(true); c.querySelectorAll('.fn-note, .fn-ref, .emo-marque').forEach(n => n.remove());
+const EMO_FILTRE = '.fn-note, .fn-ref, .emo-marque';   // ni notes ni compteurs dans le texte des phrases
+function emoDebut(p) {   // 80 premiers caractères du paragraphe, sans notes ni espaces multiples (clé des réactions par paragraphe, jusqu’au 21/12)
+  const c = p.cloneNode(true); c.querySelectorAll(EMO_FILTRE).forEach(n => n.remove());
   return c.textContent.replace(/[\s  ]+/g, ' ').trim().slice(0, 80);
 }
-function emoCle(p) { const t = emoDebut(p); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); }
+const emoHache = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+const emoCle = p => emoHache(emoDebut(p));
 const emoEligible = p => p && p.matches(EMO_P) && !p.closest(EMO_HORS) && !p.isContentEditable;
+function emoTexte(p) {   // texte du paragraphe (sans notes ni compteurs) et ses nœuds texte, avec leur rang dans ce texte
+  const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest(EMO_FILTRE) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nn = []; let tout = ''; while (w.nextNode()) { nn.push([w.currentNode, tout.length]); tout += w.currentNode.data; }
+  return { nn, tout };
+}
+function emoRange({ nn }, i, fin) {   // la plage [i, fin) de ce texte, dans la page
+  const debut = nn.findLast(([, o]) => o <= i), der = nn.findLast(([, o]) => o < fin); if (!debut || !der) return null;
+  const r = new Range(); r.setStart(debut[0], i - debut[1]); r.setEnd(der[0], fin - der[1]); return r;
+}
+function emoRang({ nn }, node, off) {   // un point de la page (nœud, décalage) → son rang dans ce texte
+  const r = new Range(); try { r.setStart(node, off); } catch (e) { return 0; } let n = 0;
+  for (const [t, o] of nn) { if (t === node) return o + Math.min(off, t.length); if (r.comparePoint(t, t.length) <= 0) n = o + t.length; else break; }
+  return n;
+}
+function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
+  const x = emoTexte(p), i = t ? x.tout.indexOf(t) : -1; return i < 0 ? null : emoRange(x, i, i + t.length);
+}
+// Découpage en phrases (Bap 21/12) : fait maison plutôt que par le navigateur, pour que chaque phrase ait la même clé partout
+const EMO_ABREV = new Set('M MM Mme Mmes Mlle Mlles Mgr Me Dr Pr St Ste av apr cf vol p pp éd ibid op cit art Art chap fig Fig env réf t Mr Mrs Ms Jr Sr Prof Gen Col Lt Capt Sgt Gov Sen No Nos no nos co Co vs e.g i.e ca approx'.split(' '));
+function emoPhrases(t) {   // [début, fin) de chaque phrase du texte t
+  const res = [], re = /[.!?…]+(?:[\s\u00a0\u202f]*[»”"’)\]])*(?=\s)/g; let d = 0, m;
+  while ((m = re.exec(t))) {
+    const f = m.index + m[0].length, s = t.slice(f).match(/^\s+/), n = s ? f + s[0].length : f, c = t[n];
+    if (!c || !/[A-ZÀ-ÖØ-Þ0-9«“"‘(¡¿]/.test(c)) continue;   // une phrase commence par une majuscule, un chiffre ou un guillemet
+    if (m[0] === '.') { const tok = t.slice(d, m.index).match(/[^\s(«“"'’]*$/)[0];   // « M. », « J.-F. », « U.S. », « Art. », « no. »…
+      if (/^[A-ZÀ-ÖØ-Þ]$/.test(tok) || /^(?:[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]?\.-?)+[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ]?$/.test(tok) || EMO_ABREV.has(tok)) continue; }
+    res.push([d, f]); d = n;
+  }
+  if (d < t.length) res.push([d, t.length]);
+  const out = [];   // un morceau sans lettre ni chiffre (« […] ») rejoint la phrase précédente
+  res.forEach(([a, b]) => { while (a < b && /\s/.test(t[a])) a++; while (b > a && /\s/.test(t[b - 1])) b--;
+    if (b <= a) return; if (out.length && !/[\p{L}\p{N}]/u.test(t.slice(a, b))) out.at(-1)[1] = b; else out.push([a, b]); });
+  return out;
+}
 const EMO_MARGE = matchMedia('(min-width: 900px)');
 EMO_MARGE.addEventListener?.('change', () => emoTout());
-const EMO_VUE = { ep: null, post: null, par: new Map(), serveur: {} };
-function emoComptes(p, rang) {
-  const cle = emoCle(p), moi = emoEtat()[EMO_VUE.ep?.slug]?.[cle]?.e || {};
-  let n;
-  if (emoApi()) { n = { ...(EMO_VUE.serveur[cle] || {}) }; Object.keys(moi).forEach(k => { if (!n[k]) n[k] = 1; }); }
-  else { n = { ...(EMO_DEMO[rang] || {}) }; Object.keys(moi).forEach(k => { n[k] = (n[k] || 0) + 1; }); }
+const EMO_VUE = { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map(), demo: new Map(), serveur: {} };
+const emoCles = S => [S.cle, ...S.anciennes];   // clé de la phrase (+ ancienne clé du paragraphe, pour sa première phrase)
+function emoComptes(S) {
+  const etat = emoEtat()[EMO_VUE.ep?.slug] || {}, cles = emoCles(S), moi = {}, n = {};
+  cles.forEach(c => Object.assign(moi, etat[c]?.e));
+  const ajouter = o => Object.entries(o || {}).forEach(([k, v]) => { n[k] = (n[k] || 0) + v; });
+  if (emoApi()) { cles.forEach(c => ajouter(EMO_VUE.serveur[c])); Object.keys(moi).forEach(k => { if (!n[k]) n[k] = 1; }); }
+  else { ajouter(EMO_VUE.demo.get(S.cle)); Object.keys(moi).forEach(k => { n[k] = (n[k] || 0) + 1; }); }
   return { n, moi };
 }
-function emoMarque(p) {
-  p.querySelector(':scope > .emo-marque')?.remove();
-  const { n, moi } = emoComptes(p, +p.dataset.emoRang); if (!EMO.some(([k]) => n[k])) { p.classList.remove('emo-p'); return; }
+function emoPhraseVoir(S) {   // éclaire une phrase (ou une liste de phrases) : survol des compteurs sur ordinateur, 1er toucher sur téléphone
+  if (!window.Highlight || !CSS.highlights) return;
+  const rr = [].concat(S || []).filter(x => x.p.isConnected).map(x => emoRange(emoTexte(x.p), x.deb, x.fin)).filter(Boolean);
+  if (rr.length) CSS.highlights.set('emo-phrase', new Highlight(...rr)); else CSS.highlights.delete('emo-phrase');
+}
+let EMO_ARME = null;   // téléphone (Bap 21/12) : 1er toucher sur un compteur = ses phrases s'éclairent ; 2e toucher sur le même = ajouter ou retirer sa réaction
+function emoDesarmer() { clearTimeout(EMO_VUE.arme); if (!EMO_ARME) return; EMO_ARME.classList.remove('emo-arme'); EMO_ARME = null; emoPhraseVoir(null); }
+function emoArmer(b, p) {
+  emoDesarmer(); const par = EMO_VUE.parDe.get(p), k = b.dataset.emo; if (!par) return;
+  const moi = par.phrases.some(S => emoComptes(S).moi[k]), fr = /^fr/.test(document.documentElement.lang);
+  emoPhraseVoir(par.phrases.filter(S => emoComptes(S).n[k]));
+  b.dataset.bulleArme = emoLib(k) + ' (' + (fr ? (moi ? 'touchez encore pour retirer votre réaction' : 'touchez encore pour réagir') : (moi ? 'tap again to remove your reaction' : 'tap again to react')) + ')';   // entre parenthèses, comme « (votre réaction) » (Bap 21/12)
+  EMO_ARME = b; b.classList.add('emo-arme'); EMO_VUE.arme = setTimeout(emoDesarmer, 6000);
+}
+function emoMarqueEl(n, moi, S) {
   const m = el('span', 'emo-marque'); m.contentEditable = 'false';
   EMO.forEach(([k]) => { if (!n[k]) return;
     const b = el('button', 'emo-n' + (moi[k] ? ' moi' : '')); b.type = 'button'; b.dataset.emo = k;
     b.dataset.bulle = emoLib(k) + (moi[k] ? ' (' + emoLib('vous') + ')' : ''); b.setAttribute('aria-label', emoCourt(k) + (/^fr/.test(document.documentElement.lang) ? '\u00a0: ' : ': ') + n[k]); b.setAttribute('aria-pressed', moi[k] ? 'true' : 'false');
     b.append(emoIcone(k), el('span', 'emo-c', String(n[k]))); m.append(b); });
-  p.classList.add('emo-p');
-  if (!EMO_MARGE.matches) p.append(m); else if (p.firstChild && p.firstChild.nodeType === 1) p.firstChild.after(m); else p.prepend(m);   // en tête, mais après un premier élément (« Ce jour-là » en strong:first-child garde son style)   // ≥ 900 px : en tête (position absolue ; en fin de paragraphe, Chrome étirait la dernière ligne justifiée) ; téléphone : après le dernier mot
+  if (S) { m.dataset.phr = S.cle; ['mouseenter', 'focusin'].forEach(t => m.addEventListener(t, () => emoPhraseVoir(S))); ['mouseleave', 'focusout'].forEach(t => m.addEventListener(t, () => emoPhraseVoir(null))); }
+  return m;
 }
-function emoPlage(p, t) {   // le passage t dans le paragraphe p, en ignorant notes et compteurs
-  const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('.fn-note, .fn-ref, .emo-marque') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  const nn = []; let tout = ''; while (w.nextNode()) { nn.push([w.currentNode, tout.length]); tout += w.currentNode.data; }
-  const i = tout.indexOf(t); if (!t || i < 0) return null; const fin = i + t.length;
-  const debut = nn.findLast(([, o]) => o <= i), der = nn.findLast(([, o]) => o < fin); if (!debut || !der) return null;
-  const r = new Range(); r.setStart(debut[0], i - debut[1]); r.setEnd(der[0], fin - der[1]); return r;
+function emoMarque(par) {   // ordinateur : un groupe de compteurs par phrase, dans la marge ; téléphone : le total du paragraphe, sous le paragraphe
+  const p = par.p; p.querySelectorAll(':scope > .emo-marque').forEach(x => x.remove());
+  const avec = par.phrases.map(S => [S, emoComptes(S)]).filter(([, c]) => EMO.some(([k]) => c.n[k]));
+  p.classList.toggle('emo-p', avec.length > 0); if (!avec.length) return;
+  if (!EMO_MARGE.matches) { const n = {}, moi = {};
+    avec.forEach(([, c]) => EMO.forEach(([k]) => { if (c.n[k]) n[k] = (n[k] || 0) + c.n[k]; if (c.moi[k]) moi[k] = 1; }));
+    p.append(emoMarqueEl(n, moi)); return; }
+  const ms = avec.map(([S, c]) => emoMarqueEl(c.n, c.moi, S));
+  if (p.firstChild && p.firstChild.nodeType === 1) p.firstChild.after(...ms); else p.prepend(...ms);   // en tête, mais après un premier élément (« Ce jour-là » en strong:first-child garde son style) ; position absolue (en fin de paragraphe, Chrome étirait la dernière ligne justifiée)
+}
+function emoPlacer() {   // ordinateur : chaque groupe à la hauteur de la première ligne de sa phrase, poussé vers le bas s'il touche un groupe au-dessus
+  if (!EMO_VUE.post || !EMO_MARGE.matches) return; const L = [];
+  EMO_VUE.pars.forEach(par => {
+    const ms = par.p.querySelectorAll(':scope > .emo-marque[data-phr]'); if (!ms.length) return;
+    const pr = par.p.getBoundingClientRect(); if (!pr.height) return;   // paragraphe caché (encart replié)
+    const x = emoTexte(par.p);
+    ms.forEach(m => {
+      const S = EMO_VUE.phr.get(m.dataset.phr), r = S && emoRange(x, S.deb, S.deb + 1)?.getClientRects()[0], h = m.firstChild?.offsetHeight || 16, b = m.getBoundingClientRect();
+      L.push({ m, base: pr.top, y: r ? r.top - pr.top + (r.height - h) / 2 : 0, g: b.left, d: b.right, h: m.offsetHeight });
+    });
+  });
+  L.sort((a, b) => (a.base + a.y) - (b.base + b.y));   // dans l'ordre de la page (un encart peut s'afficher après le paragraphe qui le suit)
+  L.forEach((o, i) => {
+    for (let j = 0; j < i; j++) { const q = L[j]; if (q.g < o.d && o.g < q.d) { const e = q.base + q.y + q.h + 6 - (o.base + o.y); if (e > 0) o.y += e; } }
+    o.m.style.top = o.y + 'px';
+  });
 }
 function emoSurligner() {   // les mots choisis par le lecteur, légèrement surlignés (API Highlight, sans toucher au texte)
   if (!window.Highlight || !CSS.highlights) return; const hl = new Highlight();
-  const etat = emoEtat()[EMO_VUE.ep?.slug] || {};
-  EMO_VUE.par.forEach((p, cle) => { const r = emoPlage(p, etat[cle]?.t); if (r) hl.add(r); });
+  Object.entries(emoEtat()[EMO_VUE.ep?.slug] || {}).forEach(([c, m]) => { const p = EMO_VUE.par.get(c), r = p && emoPlage(p, m.t); if (r) hl.add(r); });
   CSS.highlights.set('emo', hl);
 }
-const emoTout = () => EMO_VUE.par.forEach(p => emoMarque(p));
+const emoTout = () => { EMO_VUE.pars.forEach(emoMarque); emoPlacer(); };
 function emoDessiner(main, ep) {
   if (!emoApi() && !emoApercu()) return;
-  EMO_VUE.ep = ep; EMO_VUE.post = main.querySelector('.post') || main; EMO_VUE.par = new Map(); EMO_VUE.serveur = {};
-  [...EMO_VUE.post.querySelectorAll(EMO_P)].filter(emoEligible).forEach((p, i) => { p.dataset.emoRang = i; EMO_VUE.par.set(emoCle(p), p); });
+  Object.assign(EMO_VUE, { ep, post: main.querySelector('.post') || main, par: new Map(), phr: new Map(), pars: [], parDe: new Map(), demo: new Map(), serveur: {} });
+  [...EMO_VUE.post.querySelectorAll(EMO_P)].filter(emoEligible).forEach((p, rang) => {
+    const { tout } = emoTexte(p), par = { p, rang, phrases: [] };
+    emoPhrases(tout).forEach(([deb, fin]) => {
+      const txt = tout.slice(deb, fin).replace(/[\s  ]+/g, ' ').trim(), base = emoHache(txt.slice(0, 80)); let cle = base, k = 1;
+      while (EMO_VUE.phr.has(cle)) cle = base + 'z' + (++k);   // phrase qui commence de la même façon ailleurs dans l'épisode
+      const S = { cle, p, deb, fin, debut: txt.slice(0, 120), anciennes: [] }; par.phrases.push(S); EMO_VUE.phr.set(cle, S); EMO_VUE.par.set(cle, p);
+    });
+    if (!par.phrases.length) return;
+    const a = emoCle(p); if (!EMO_VUE.par.has(a)) { par.phrases[0].anciennes.push(a); EMO_VUE.par.set(a, p); }   // réactions d'avant le 21/12 (par paragraphe) : sur sa première phrase
+    EMO_VUE.pars.push(par); EMO_VUE.parDe.set(p, par);
+  });
+  EMO_DEMO.forEach(([r, i, c]) => { const par = EMO_VUE.pars.find(x => x.rang === r), S = par && (par.phrases[i] || par.phrases.at(-1)); if (S) EMO_VUE.demo.set(S.cle, { ...EMO_VUE.demo.get(S.cle), ...c }); });
   emoTout(); emoSurligner();
   const api = emoApi(), slug = ep.slug;
   if (api) fetch(`${api}/comptes?slug=${encodeURIComponent(slug)}`).then(r => r.ok ? r.json() : {}).then(c => { if (EMO_VUE.ep?.slug !== slug) return; EMO_VUE.serveur = c || {}; emoTout(); }).catch(() => { });
+  const ro = window.ResizeObserver ? new ResizeObserver(() => { cancelAnimationFrame(EMO_VUE.raf); EMO_VUE.raf = requestAnimationFrame(emoPlacer); }) : null;   // largeur, polices, encarts dépliés : les lignes bougent
+  ro?.observe(EMO_VUE.post); document.fonts?.ready.then(() => { if (EMO_VUE.ep === ep) emoPlacer(); });
   emoBap();
-  cleanup.push(() => { emoCacher(); ['emo', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); EMO_VUE.ep = EMO_VUE.post = null; EMO_VUE.par = new Map(); });
+  cleanup.push(() => { ro?.disconnect(); emoCacher(); emoDesarmer(); ['emo', 'emo-phrase', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); Object.assign(EMO_VUE, { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map() }); });
 }
-function emoBasculer(p, k, texte) {   // une seule émotion par lecteur et par paragraphe (Bap 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
-  const s = emoEtat(), slug = EMO_VUE.ep.slug, cle = emoCle(p); s[slug] ||= {}; const m = s[slug][cle] ||= { e: {} };
-  const avant = !!m.e[k], retirer = avant && texte === undefined;
-  const remplacees = retirer ? [] : Object.keys(m.e).filter(x => x !== k);
-  remplacees.forEach(x => delete m.e[x]);
-  if (retirer) delete m.e[k]; else m.e[k] = 1;
-  if (texte) m.t = texte; if (!Object.keys(m.e).length) delete s[slug][cle];
+function emoBasculer(S, k, texte) {   // une émotion par lecteur et par PHRASE (Bap 21/12 ; par paragraphe depuis le 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
+  const s = emoEtat(), slug = EMO_VUE.ep.slug, e = s[slug] ||= {}, cles = emoCles(S), envois = [];
+  const avant = cles.some(c => e[c]?.e[k]), retirer = avant && texte === undefined;
+  cles.forEach(c => { const m = e[c]; if (m) Object.keys(m.e).forEach(x => { if (retirer ? x === k : x !== k) { delete m.e[x]; envois.push([c, x, true]); } }); });
+  if (!retirer) { let c0 = cles.find(c => e[c]?.e[k]);   // déjà choisie (peut-être sous l'ancienne clé du paragraphe)
+    if (!c0) { c0 = S.cle; (e[c0] ||= { e: {} }).e[k] = 1; envois.push([c0, k, false]); }
+    if (texte) e[c0].t = texte; }
+  cles.forEach(c => { if (e[c] && !Object.keys(e[c].e).length) delete e[c]; });
   emoSauver(s);
   const api = emoApi();
-  const envoyer = (e, ret) => {   // service partagé ; compteur mis à jour tout de suite
-    const c = EMO_VUE.serveur[cle] ||= {}; c[e] = Math.max(0, (c[e] || 0) + (ret ? -1 : 1));
+  if (api) envois.forEach(([c, x, ret]) => {   // service partagé ; compteur mis à jour tout de suite
+    const n = EMO_VUE.serveur[c] ||= {}; n[x] = Math.max(0, (n[x] || 0) + (ret ? -1 : 1));
     fetch(`${api}/reagir`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-      body: JSON.stringify({ slug, p: cle, emo: e, jeton: emoJeton(), texte: ret ? '' : (texte || ''), debut: emoDebut(p), retirer: ret }) })
+      body: JSON.stringify({ slug, p: c, emo: x, jeton: emoJeton(), texte: ret ? '' : (texte || ''), debut: S.debut, retirer: ret }) })
       .then(r => { if (!r.ok) throw r.status; }).catch(() => { });
-  };
-  if (api) { remplacees.forEach(e => envoyer(e, true)); if (avant !== !retirer) envoyer(k, retirer); }
-  emoMarque(p); emoSurligner();
-  const b = p.querySelector(`.emo-marque [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
+  });
+  const par = EMO_VUE.parDe.get(S.p); if (par) emoMarque(par); emoPlacer(); emoSurligner();
+  if (!S.p.querySelector(`:scope > .emo-marque[data-phr="${S.cle}"]`)) emoPhraseVoir(null);
+  const b = S.p.querySelector(`:scope > .emo-marque[data-phr="${S.cle}"] [data-emo="${k}"], :scope > .emo-marque:not([data-phr]) [data-emo="${k}"]`); if (b) { b.classList.add('emo-pulse'); setTimeout(() => b.classList.remove('emo-pulse'), 500); }
+}
+function emoBasculerPar(p, k) {   // téléphone : toucher un compteur du paragraphe retire sa réaction, ou s'ajoute à la phrase qui en a le plus
+  const par = EMO_VUE.parDe.get(p); if (!par) return;
+  const miennes = par.phrases.filter(S => emoComptes(S).moi[k]); if (miennes.length) return miennes.forEach(S => emoBasculer(S, k));
+  const nb = S => emoComptes(S).n[k] || 0; emoBasculer(par.phrases.reduce((a, S) => nb(S) > nb(a) ? S : a), k);
+}
+function emoPhraseSel(p, r) {   // la phrase qui contient la plus grande partie de la sélection
+  const par = EMO_VUE.parDe.get(p); if (!par) return null;
+  const x = emoTexte(p), a = emoRang(x, r.startContainer, r.startOffset), z = p.contains(r.endContainer) ? emoRang(x, r.endContainer, r.endOffset) : x.tout.length;
+  let best = par.phrases[0], max = -Infinity; par.phrases.forEach(S => { const o = Math.min(z, S.fin) - Math.max(a, S.deb); if (o > max) { max = o; best = S; } });
+  return best;
 }
 let EMO_BARRE = null, EMO_SOURIS = null;
 function emoBarre() {
@@ -1101,18 +1196,19 @@ function emoBarre() {
   const b = el('div', 'emo-barre'); b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', emoLib('barre')); b.hidden = true;
   EMO.forEach(([k]) => { const x = el('button'); x.type = 'button'; x.dataset.emo = k; x.dataset.bulle = emoLib(k); x.setAttribute('aria-label', emoCourt(k)); x.append(emoIcone(k)); b.append(x); });
   b.addEventListener('mousedown', e => e.preventDefault());   // garder la sélection au clic
-  b.addEventListener('click', e => { const x = e.target.closest('button'); if (!x || !b._p) return;
+  b.addEventListener('click', e => { const x = e.target.closest('button'); if (!x || !b._S) return;
     const t = (getSelection()?.toString() || '').replace(/\s+/g, ' ').trim().slice(0, 300);
-    emoBasculer(b._p, x.dataset.emo, t); getSelection()?.removeAllRanges(); emoCacher(); });
+    emoBasculer(b._S, x.dataset.emo, t); getSelection()?.removeAllRanges(); emoCacher(); });
   document.body.append(b); return EMO_BARRE = b;
 }
-function emoCacher() { if (EMO_BARRE) { EMO_BARRE.hidden = true; EMO_BARRE._p = null; } }
+function emoCacher() { if (EMO_BARRE) { EMO_BARRE.hidden = true; EMO_BARRE._p = EMO_BARRE._S = null; } }
 function emoSelection() {
   const s = getSelection(); if (!EMO_VUE.post || !s || s.isCollapsed || !s.rangeCount) return emoCacher();
   const r = s.getRangeAt(0), n = r.startContainer, p = (n.nodeType === 1 ? n : n.parentElement)?.closest('p');
   if (!emoEligible(p) || !EMO_VUE.post.contains(p) || s.toString().trim().length < 3) return emoCacher();
-  const b = emoBarre(); b._p = p; b.hidden = false;
-  const moi = emoEtat()[EMO_VUE.ep?.slug]?.[emoCle(p)]?.e || {};   // l'émotion déjà choisie pour ce paragraphe, mise en évidence
+  const S = emoPhraseSel(p, r); if (!S) return emoCacher();
+  const b = emoBarre(); b._p = p; b._S = S; b.hidden = false;
+  const moi = emoComptes(S).moi;   // l'émotion déjà choisie pour cette phrase, mise en évidence
   b.querySelectorAll('button').forEach(x => { const on = !!moi[x.dataset.emo]; x.classList.toggle('moi', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const rr = [...r.getClientRects()].filter(x => x.width), haut = rr[0] || r.getBoundingClientRect(), bas = rr.at(-1) || haut;
   const tactile = matchMedia('(pointer: coarse)').matches, bw = b.offsetWidth, bh = b.offsetHeight;
@@ -1139,7 +1235,15 @@ function emoSelection() {
     d.classList.remove('emo-copie'); div.querySelectorAll('.emo-marque').forEach(n => n.remove());
     e.clipboardData.setData('text/plain', txt); e.clipboardData.setData('text/html', div.innerHTML); e.preventDefault();
   });
-  document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b) return; const p = b.closest('p'); if (p && EMO_VUE.ep) emoBasculer(p, b.dataset.emo); });
+  document.addEventListener('click', e => { const b = e.target.closest?.('.emo-marque .emo-n'); if (!b || !EMO_VUE.ep) return; const S = EMO_VUE.phr.get(b.closest('.emo-marque').dataset.phr);
+    if (S) return emoBasculer(S, b.dataset.emo);
+    const p = b.closest('p'); if (!p) return; if (EMO_ARME !== b) return emoArmer(b, p);   // téléphone : voir d'abord, agir ensuite
+    emoDesarmer(); emoBasculerPar(p, b.dataset.emo); });
+  document.addEventListener('pointerdown', e => { if (EMO_ARME && e.target.closest?.('.emo-n') !== EMO_ARME) emoDesarmer(); });
+  document.addEventListener('mouseover', e => {   // ordinateur : bulle à droite du compteur (elle cachait la phrase, Bap 21/12), au-dessus s'il manque de place
+    const b = e.target.closest?.('.post .emo-marque .emo-n'); if (!b) return;
+    b.classList.toggle('bulle-h', b.getBoundingClientRect().right + 34 + 6.6 * (b.dataset.bulle || '').length > document.documentElement.clientWidth); });
+  addEventListener('scroll', () => { if (EMO_ARME && !EMO_ARME.isConnected) emoDesarmer(); }, { passive: true });
   addEventListener('resize', emoCacher);
   // lien privé de Bap : ?reactions=CLE (gardé dans ce navigateur) ; ?reactions=non l'oublie
   const q = new URLSearchParams(location.search).get('reactions');
@@ -1179,8 +1283,8 @@ function emoBap() {
       const n = el('span', 'emo-pp-n'); EMO.forEach(([k]) => { if (x.n[k]) { const s = el('span'); s.title = emoLib(k); s.append(emoIcone(k), ' ' + x.n[k]); n.append(s); } });
       b.append(n, el('span', 'emo-pp-debut', (x.debut || '') + '…'));
       [...x.textes].sort((a, c) => c[1] - a[1]).slice(0, 5).forEach(([t, k]) => { const d = el('span', 'emo-pp-q'); d.append(el('q', null, t)); if (k > 1) d.append(el('small', null, ' ×' + k)); b.append(d); });
-      const p = EMO_VUE.par.get(x.p); if (!p) b.append(el('small', 'emo-pp-perdu', 'Paragraphe modifié depuis : introuvable dans le texte actuel.'));
-      b.onclick = () => { if (!p) return; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); p.classList.remove('emo-flash'); void p.offsetWidth; p.classList.add('emo-flash'); };
+      const p = EMO_VUE.par.get(x.p), S = EMO_VUE.phr.get(x.p) || (p && EMO_VUE.parDe.get(p)?.phrases[0]); if (!p) b.append(el('small', 'emo-pp-perdu', 'Phrase modifiée depuis : introuvable dans le texte actuel.'));
+      b.onclick = () => { if (!p) return; p.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (S && window.Highlight) { emoPhraseVoir(S); clearTimeout(EMO_VUE.voir); EMO_VUE.voir = setTimeout(() => emoPhraseVoir(null), 2200); } else { p.classList.remove('emo-flash'); void p.offsetWidth; p.classList.add('emo-flash'); } };
       pan.append(b); });
   }
 }
