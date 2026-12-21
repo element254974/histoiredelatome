@@ -1080,17 +1080,27 @@ function emoComptes(S) {
   else { ajouter(EMO_VUE.demo.get(S.cle)); Object.keys(moi).forEach(k => { n[k] = (n[k] || 0) + 1; }); }
   return { n, moi };
 }
-function emoPhraseVoir(S) {   // éclaire une phrase (ou une liste de phrases) : survol des compteurs sur ordinateur, 1er toucher sur téléphone
+function emoMesMots(S, k) {   // les mots que j'ai choisis en réagissant à cette phrase (avec l'émotion k, si elle est donnée), s'ils s'y trouvent encore
+  const etat = emoEtat()[EMO_VUE.ep?.slug] || {};
+  const t = emoCles(S).map(c => etat[c]).find(m => m?.t && (k ? m.e[k] : Object.keys(m.e).length))?.t; if (!t) return null;
+  const x = emoTexte(S.p), q = t.replace(/\s+/g, ' ').trim(), rang = []; let n = '';   // espaces (insécables, retours…) ramenés à une seule, comme dans le texte enregistré
+  for (let i = 0; i < x.tout.length; i++) { const c = x.tout[i]; if (/\s/.test(c)) { if (n.endsWith(' ')) continue; n += ' '; } else n += c; rang.push(i); }
+  if (!q) return null; let j = n.indexOf(q, Math.max(0, rang.findIndex(i => i >= S.deb))); if (j < 0) j = n.indexOf(q); if (j < 0) return null;
+  return emoRange(x, rang[j], rang[j + q.length - 1] + 1);
+}
+function emoPhraseVoir(S, k) {   // éclaire une phrase (ou une liste de phrases) : survol des compteurs sur ordinateur, 1er toucher sur téléphone ; mes propres mots ressortent plus foncés (Bap 21/12)
   if (!window.Highlight || !CSS.highlights) return;
-  const rr = [].concat(S || []).filter(x => x.p.isConnected).map(x => emoRange(emoTexte(x.p), x.deb, x.fin)).filter(Boolean);
+  const L = [].concat(S || []).filter(x => x.p.isConnected);
+  const rr = L.map(x => emoRange(emoTexte(x.p), x.deb, x.fin)).filter(Boolean), mm = L.map(x => emoMesMots(x, k)).filter(Boolean);
   if (rr.length) CSS.highlights.set('emo-phrase', new Highlight(...rr)); else CSS.highlights.delete('emo-phrase');
+  if (mm.length) { const h = new Highlight(...mm); h.priority = 1; CSS.highlights.set('emo-moi', h); } else CSS.highlights.delete('emo-moi');
 }
 let EMO_ARME = null;   // téléphone (Bap 21/12) : 1er toucher sur un compteur = ses phrases s'éclairent ; 2e toucher sur le même = ajouter ou retirer sa réaction
 function emoDesarmer() { clearTimeout(EMO_VUE.arme); if (!EMO_ARME) return; EMO_ARME.classList.remove('emo-arme'); EMO_ARME = null; emoPhraseVoir(null); }
 function emoArmer(b, p) {
   emoDesarmer(); const par = EMO_VUE.parDe.get(p), k = b.dataset.emo; if (!par) return;
   const moi = par.phrases.some(S => emoComptes(S).moi[k]), fr = /^fr/.test(document.documentElement.lang);
-  emoPhraseVoir(par.phrases.filter(S => emoComptes(S).n[k]));
+  emoPhraseVoir(par.phrases.filter(S => emoComptes(S).n[k]), k);
   b.dataset.bulleArme = emoLib(k) + ' (' + (fr ? (moi ? 'touchez encore pour retirer votre réaction' : 'touchez encore pour réagir') : (moi ? 'tap again to remove your reaction' : 'tap again to react')) + ')';   // entre parenthèses, comme « (votre réaction) » (Bap 21/12)
   EMO_ARME = b; b.classList.add('emo-arme'); EMO_VUE.arme = setTimeout(emoDesarmer, 6000);
 }
@@ -1152,7 +1162,7 @@ function emoDessiner(main, ep) {
   const ro = window.ResizeObserver ? new ResizeObserver(() => { cancelAnimationFrame(EMO_VUE.raf); EMO_VUE.raf = requestAnimationFrame(emoPlacer); }) : null;   // largeur, polices, encarts dépliés : les lignes bougent
   ro?.observe(EMO_VUE.post); document.fonts?.ready.then(() => { if (EMO_VUE.ep === ep) emoPlacer(); });
   emoBap();
-  cleanup.push(() => { ro?.disconnect(); emoCacher(); emoDesarmer(); ['emo', 'emo-phrase', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); Object.assign(EMO_VUE, { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map() }); });
+  cleanup.push(() => { ro?.disconnect(); emoCacher(); emoDesarmer(); ['emo', 'emo-phrase', 'emo-moi', 'emo-l1', 'emo-l2', 'emo-l3'].forEach(h => CSS.highlights?.delete(h)); document.querySelectorAll('.emo-bap, .emo-panneau').forEach(n => n.remove()); Object.assign(EMO_VUE, { ep: null, post: null, par: new Map(), phr: new Map(), pars: [], parDe: new Map() }); });
 }
 function emoBasculer(S, k, texte) {   // une émotion par lecteur et par PHRASE (Bap 21/12 ; par paragraphe depuis le 14/12) : en choisir une autre remplace la première ; recliquer sur la sienne la retire
   const s = emoEtat(), slug = EMO_VUE.ep.slug, e = s[slug] ||= {}, cles = emoCles(S), envois = [];
