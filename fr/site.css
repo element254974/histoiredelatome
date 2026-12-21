@@ -655,6 +655,9 @@ html.emo-copie .emo-marque{display:none}   /* compteurs jamais copiés avec le t
   .post p.emo-p{position:relative}
   .emo-marque{position:absolute;top:.3em;left:calc(100% + 16px);margin:0;flex-direction:column;align-items:flex-start;gap:9px}
 }
+@media (max-width:899.98px){   /* téléphone : compteurs sur leur propre ligne, à droite, sous le paragraphe ; le texte garde exactement la même mise en page avec ou sans réactions (Safari renvoyait les compteurs seuls à la ligne et étirait la ligne d'avant ; Bap 21/12) */
+  .post p.emo-p>.emo-marque{display:flex;justify-content:flex-end;margin:.3em 0 0}
+}
 ::highlight(emo){background-color:color-mix(in srgb,var(--moutarde) 26%,transparent)}
 /* vue de Bap (lien privé) : passages des lecteurs, du plus clair au plus soutenu */
 ::highlight(emo-l1){background-color:color-mix(in srgb,var(--sarcelle) 12%,transparent)}
