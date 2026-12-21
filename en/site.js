@@ -1109,7 +1109,7 @@ function emoMarque(par) {   // ordinateur : un groupe de compteurs par phrase, d
   p.classList.toggle('emo-p', avec.length > 0); if (!avec.length) return;
   if (!EMO_MARGE.matches) { const n = {}, moi = {};
     avec.forEach(([, c]) => EMO.forEach(([k]) => { if (c.n[k]) n[k] = (n[k] || 0) + c.n[k]; if (c.moi[k]) moi[k] = 1; }));
-    p.append(emoMarqueEl(n, moi)); return; }
+    const m = emoMarqueEl(n, moi); if (p.firstChild && p.firstChild.nodeType === 1) p.firstChild.after(m); else p.prepend(m); return; }   // en tête aussi, en position absolue (CSS) : sous le texte à droite
   const ms = avec.map(([S, c]) => emoMarqueEl(c.n, c.moi, S));
   if (p.firstChild && p.firstChild.nodeType === 1) p.firstChild.after(...ms); else p.prepend(...ms);   // en tête, mais après un premier élément (« Ce jour-là » en strong:first-child garde son style) ; position absolue (en fin de paragraphe, Chrome étirait la dernière ligne justifiée)
 }
