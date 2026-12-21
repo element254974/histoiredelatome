@@ -1088,7 +1088,7 @@ function emoArmer(b, p) {
   emoDesarmer(); const par = EMO_VUE.parDe.get(p), k = b.dataset.emo; if (!par) return;
   const moi = par.phrases.some(S => emoComptes(S).moi[k]), fr = /^fr/.test(document.documentElement.lang);
   emoPhraseVoir(par.phrases.filter(S => emoComptes(S).n[k]));
-  b.dataset.bulleArme = emoLib(k) + ' ' + (fr ? (moi ? 'Touchez encore pour retirer votre réaction.' : 'Touchez encore pour réagir.') : (moi ? 'Tap again to remove your reaction.' : 'Tap again to react.'));
+  b.dataset.bulleArme = emoLib(k) + ' (' + (fr ? (moi ? 'touchez encore pour retirer votre réaction' : 'touchez encore pour réagir') : (moi ? 'tap again to remove your reaction' : 'tap again to react')) + ')';   // entre parenthèses, comme « (votre réaction) » (Bap 21/12)
   EMO_ARME = b; b.classList.add('emo-arme'); EMO_VUE.arme = setTimeout(emoDesarmer, 6000);
 }
 function emoMarqueEl(n, moi, S) {
