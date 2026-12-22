@@ -728,6 +728,8 @@
   "recherche_autres": "+ {n} autres passages",
   "recherche_autre": "+ 1 autre passage",
   "recherche_fermer": "Fermer la recherche",
+  "recherche_note": "Note {n}",
+  "recherche_sources": "Sources",
   "emotions": {
    "coeur": "Quel exploit !",
    "bravo": "Je l’ignorais !",

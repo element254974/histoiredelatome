@@ -501,6 +501,8 @@
   "recherche_autres": "+ {n} more passages",
   "recherche_autre": "+ 1 more passage",
   "recherche_fermer": "Close search",
+  "recherche_note": "Note {n}",
+  "recherche_sources": "Sources",
   "emotions": {
    "coeur": "What a feat!",
    "bravo": "I didn’t know that!",
