@@ -106,7 +106,6 @@ img{max-width:100%;height:auto;display:block}
 .card h3{font:var(--graisse-titre) var(--taille-titre-vignette)/1.12 var(--police-titre);letter-spacing:-.015em;margin:0}
 @media(hover:hover){.card:hover h3{color:var(--sarcelle)}}
 .card p{margin:0;color:var(--encre-douce);font-weight:400}
-.card .n{font:500 .8rem var(--police-titre);color:var(--encre-douce)}
 .about{padding-block:clamp(32px,4vw,56px)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .about p{margin:0;max-width:42rem}
@@ -180,8 +179,6 @@ footer{background:var(--papier-2);font:400 .9rem var(--police-titre);color:var(-
 .post figure{margin:2em 0}
 .post figure img{border-radius:var(--rayon);cursor:zoom-in;margin:0 auto}
 .post figure.tall img{max-height:80vh;width:auto}
-.post figure.eq{text-align:center}
-.post figure.eq img{display:inline-block;background:#fff;padding:10px 14px;border-radius:var(--rayon);cursor:default}
 .post figcaption{font:400 var(--taille-legende)/1.45 var(--police-legende);color:var(--encre-douce);margin:10px auto 0;hyphens:none;text-align:center;max-width:40rem}
 .post figcaption a{color:inherit}
 .post figure.enregistrement{text-align:center;margin:2rem auto}

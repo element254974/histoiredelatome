@@ -92,13 +92,6 @@ function sanitize(html) {
   }));
   return t.innerHTML;
 }
-window.ATOME = { OVR, patchEps, rerender: () => route(), episode: () => EPS.find(e => e.slug === ROUTE()),
-  frise: () => FRISE, PUB, setFrise: f => { FRISE = f; redrawFrise(); }, episodes: () => EPS, redrawFrise: () => redrawFrise(),
-  friseOrigine: () => JSON.parse(JSON.stringify({ titre: SITE.frise.titre, evenements: SITE.frise.evenements || [], version: SITE.frise.version })),
-  placeFrise: () => placeFrise(), TXT, site: () => SITE, TAILLES, cleImage: f => cleImage(f), tailles: () => appliquerTailles(),
-  setTaille: (k, v) => { if (v) TAILLES[k] = v; else delete TAILLES[k]; appliquerTailles(); },
-  contact: { def: CT_DEF, textes: CTXT, set: t => { Object.keys(CTXT).forEach(k => delete CTXT[k]); Object.assign(CTXT, t); } },
-  setTextes: t => { Object.assign(TXT, t); TXT_CLES.forEach(k => { SITE[k] = TXT[k] ?? SITE._orig[k]; }); } };
 let FRISE = null;
 /* ---- taille des images : actuelle (colonne), plus large, pleine largeur ---- */
 function cleImage(fig) {
