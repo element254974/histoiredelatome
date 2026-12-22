@@ -167,8 +167,18 @@ function parentheses(root) {
     if (e.closest(SKIP)) return;
     const premier = () => { let n = e.firstChild; while (n && n.nodeType !== 3) n = n.firstChild; return n; };
     const dernier = () => { let n = e.lastChild; while (n && n.nodeType !== 3) n = n.lastChild; return n; };
-    const a = premier(); if (a && /^\s*\(/.test(a.nodeValue)) { const m = a.nodeValue.match(/^(\s*\()/)[1]; a.nodeValue = a.nodeValue.slice(m.length); e.before(document.createTextNode(m)); }
-    const z = dernier(); if (z && /\)\s*$/.test(z.nodeValue)) { const m = z.nodeValue.match(/(\)\s*)$/)[1]; z.nodeValue = z.nodeValue.slice(0, -m.length); e.after(document.createTextNode(m)); }
+    // Bap 22/12 : une parenthèse qui fait partie du titre en italique, « Pendant la guerre (1940-1946) », reste en italique ;
+    // seules sortent celles qui entourent tout l'italique ou dont la paire est dehors
+    const nx = e.nextSibling;
+    if (nx && nx.nodeType === 3 && nx.nodeValue.startsWith(')')) {   // « (1940-1946</em>) » : la fermante rejoint sa paire
+      let p = 0; for (const c of e.textContent) p += c === '(' ? 1 : c === ')' ? -1 : 0;
+      const z = dernier(); if (p > 0 && z) { z.nodeValue += ')'; nx.nodeValue = nx.nodeValue.slice(1); }
+    }
+    const t = e.textContent, i0 = t.search(/\S/), i1 = t.search(/\S\s*$/);
+    const paire = (i, pas) => { let p = 0; for (let k = i; k >= 0 && k < t.length; k += pas) { p += t[k] === '(' ? pas : t[k] === ')' ? -pas : 0; if (!p) return k; } return -1; };
+    const ouvre = t[i0] === '(' ? paire(i0, 1) : null, ferme = t[i1] === ')' ? paire(i1, -1) : null;
+    const a = premier(); if (a && ouvre !== null && (ouvre < 0 || ouvre === i1) && /^\s*\(/.test(a.nodeValue)) { const m = a.nodeValue.match(/^(\s*\()/)[1]; a.nodeValue = a.nodeValue.slice(m.length); e.before(document.createTextNode(m)); }
+    const z = dernier(); if (z && ferme !== null && (ferme < 0 || ferme === i0) && /\)\s*$/.test(z.nodeValue)) { const m = z.nodeValue.match(/(\)\s*)$/)[1]; z.nodeValue = z.nodeValue.slice(0, -m.length); e.after(document.createTextNode(m)); }
   });
 }
 window.typoFr = typoFr; window.typoTexte = texte;
