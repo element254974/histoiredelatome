@@ -338,10 +338,11 @@ function rchRendre() { rchFermer(); $('.rch-btn')?.focus(); }   // fermeture par
 const RCH_LOUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
 function RCH_LOUPE_EL() { const s = el('span', 'rch-loupe'); s.innerHTML = RCH_LOUPE; return s; }
 function rchBouton() {
-  if ($('.rch-btn')) return; const nav = $('header.bar nav'); if (!nav) return;
-  const L = SITE.libelles || {}, b = el('button', 'rch-btn'); b.type = 'button'; b.innerHTML = RCH_LOUPE;
+  // la loupe est déjà dans l'en-tête HTML (Bap 23/12 : elle arrivait après le reste du menu) ; ici on la rend active
+  const b = $('header.bar .rch-btn'); if (!b) return; const L = SITE.libelles || {};
   b.setAttribute('aria-label', L.recherche || 'Rechercher'); b.title = L.recherche || 'Rechercher';
-  b.onclick = () => RCH.ouvert ? rchRendre() : rchOuvrir(); nav.after(b);
+  b.onclick = () => RCH.ouvert ? rchRendre() : rchOuvrir();
+  if (b.dataset.attente) { delete b.dataset.attente; rchOuvrir(); }   // clic fait pendant le chargement
   addEventListener('keydown', e => { if (e.key === 'Escape' && RCH.ouvert) rchRendre(); else if ((e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && !document.activeElement?.isContentEditable) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); rchOuvrir(); } });
   addEventListener('hashchange', () => { if (RCH.ouvert) rchFermer(); });
 }
