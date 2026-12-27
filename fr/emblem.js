@@ -4,6 +4,7 @@
    fond crème, grain). Couleurs : --sceau-rouge et --sceau-creme dans theme.css.
    Durée du cycle : DUREE (ms). Si l'utilisateur réduit les animations, l'état final est affiché. */
 const DUREE = 8000;
+const DEPART = 0.05;   // instant du premier cycle, le même que le dessin déjà écrit dans index.html : pas de saut à l'ouverture
 const NS = 'http://www.w3.org/2000/svg';
 const C = 100, R = 6.5, PAS = 11.3, ECART = 44, COMBLE = 2.5;
 const d = (() => { const x = 1, y = -0.42, n = Math.hypot(x, y); return [x / n, y / n]; })(); // axe de fission
@@ -149,13 +150,13 @@ window.fission = (box, cleanup) => {
 
   box.fissionAt = frame;   // pour les tests : affiche l'instant t
   if (reduit) { frame(0.75); return; }
-  let raf = 0, t0 = performance.now(), visible = true;
+  let raf = 0, t0 = performance.now() - DEPART * DUREE, visible = true;
   const loop = now => { frame(((now - t0) % DUREE) / DUREE); raf = requestAnimationFrame(loop); };
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting; cancelAnimationFrame(raf);
     if (visible) raf = requestAnimationFrame(loop);
   });
-  io.observe(box); frame(0.75);
+  io.observe(box); frame(DEPART);
   cleanup.push(() => { cancelAnimationFrame(raf); io.disconnect(); });
 };
 }
