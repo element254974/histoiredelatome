@@ -10,7 +10,9 @@ const d = (() => { const x = 1, y = -0.42, n = Math.hypot(x, y); return [x / n, 
 const NEUTRONS = [[-0.74, -0.67, 64], [0.05, -1, 66], [0.62, 0.78, 64]];               // direction + distance
 const ENTREE = { de: [36, 54] };
 
-let seed = 926; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+// nucléons pleins (rouges), du centre vers le bord : 12 sur 37, répartis régulièrement
+// dans le noyau entier et dans chacun des deux fragments
+const PLEINS = new Set([0, 6, 8, 9, 13, 19, 24, 26, 29, 31, 33, 35]);
 
 // n places rangées en anneaux concentriques (1 + 6 + 12 + 18…), pour un contour rond ;
 // chaque anneau est un peu tourné pour ne pas aligner les nucléons en rayons.
@@ -25,7 +27,7 @@ const anneaux = n => {
 };
 
 // les 37 nucléons du noyau, découpés par l'axe de fission
-const nucleons = anneaux(37).map(([x, y]) => ({ x, y, plein: rnd() < 0.45, cote: x * d[0] + y * d[1] >= 0 ? 1 : -1, dedans: Math.hypot(x, y) < PAS * 2.5 }));
+const nucleons = anneaux(37).map(([x, y], i) => ({ x, y, plein: PLEINS.has(i), cote: x * d[0] + y * d[1] >= 0 ? 1 : -1, dedans: Math.hypot(x, y) < PAS * 2.5 }));
 
 // Après la fission, chaque fragment se regroupe en disque compact : on calcule pour
 // chaque nucléon une place finale dans des anneaux centrés sur son fragment.
