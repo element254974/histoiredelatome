@@ -5,31 +5,34 @@
    Durée du cycle : DUREE (ms). Si l'utilisateur réduit les animations, l'état final est affiché. */
 const DUREE = 8000;
 const NS = 'http://www.w3.org/2000/svg';
-const C = 100, R = 6.2, PAS = 11.6, RAYON_NOYAU = 36, ECART = 44;
+const C = 100, R = 6.2, PAS = 11.6, ECART = 44;
 const d = (() => { const x = 1, y = -0.42, n = Math.hypot(x, y); return [x / n, y / n]; })(); // axe de fission
 const NEUTRONS = [[-0.74, -0.67, 64], [0.05, -1, 66], [0.62, 0.78, 64]];               // direction + distance
 const ENTREE = { de: [36, 54] };
 
-let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let seed = 2759; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
-// nucléons en empilement hexagonal, découpés par l'axe de fission
-const nucleons = [];
-for (let row = -5; row <= 5; row++) for (let col = -5; col <= 5; col++) {
-  const x = col * PAS + (row & 1 ? PAS / 2 : 0), y = row * PAS * 0.866;
-  if (Math.hypot(x, y) > RAYON_NOYAU) continue;
-  nucleons.push({ x, y, plein: rnd() < 0.45, cote: x * d[0] + y * d[1] >= 0 ? 1 : -1 });
-}
+// n places rangées en anneaux concentriques (1 + 6 + 12 + 18…), pour un contour rond ;
+// chaque anneau est un peu tourné pour ne pas aligner les nucléons en rayons.
+const DECALAGE = [0, 0.1, 0.23, 0.06];
+const anneaux = n => {
+  const places = [[0, 0]];
+  for (let k = 1; places.length < n; k++) {
+    const m = Math.min(6 * k, n - places.length);
+    for (let i = 0; i < m; i++) { const a = 2 * Math.PI * i / m + DECALAGE[k]; places.push([Math.cos(a) * PAS * k, Math.sin(a) * PAS * k]); }
+  }
+  return places;
+};
+
+// les 37 nucléons du noyau, découpés par l'axe de fission
+const nucleons = anneaux(37).map(([x, y]) => ({ x, y, plein: rnd() < 0.45, cote: x * d[0] + y * d[1] >= 0 ? 1 : -1 }));
 
 // Après la fission, chaque fragment se regroupe en disque compact : on calcule pour
-// chaque nucléon une place finale dans un empilement rond centré sur son fragment.
+// chaque nucléon une place finale dans des anneaux centrés sur son fragment.
 for (const k of [-1, 1]) {
   const moi = nucleons.filter(p => p.cote === k);
   const gx = moi.reduce((a, p) => a + p.x, 0) / moi.length, gy = moi.reduce((a, p) => a + p.y, 0) / moi.length;
-  const places = [];
-  for (let row = -5; row <= 5; row++) for (let col = -5; col <= 5; col++)
-    places.push([col * PAS + (row & 1 ? PAS / 2 : 0), row * PAS * 0.866]);
-  places.sort((u, v) => Math.hypot(...u) - Math.hypot(...v));
-  const cible = places.slice(0, moi.length);
+  const cible = anneaux(moi.length);
   const cx = cible.reduce((a, q) => a + q[0], 0) / cible.length, cy = cible.reduce((a, q) => a + q[1], 0) / cible.length;
   const libres = [...moi];
   for (const [qx, qy] of cible) {      // du centre vers le bord : le nucléon le plus proche prend la place
