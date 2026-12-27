@@ -5,12 +5,12 @@
    Durée du cycle : DUREE (ms). Si l'utilisateur réduit les animations, l'état final est affiché. */
 const DUREE = 8000;
 const NS = 'http://www.w3.org/2000/svg';
-const C = 100, R = 6.2, PAS = 11.6, ECART = 44;
+const C = 100, R = 6.5, PAS = 11.3, ECART = 44, COMBLE = 2.5;
 const d = (() => { const x = 1, y = -0.42, n = Math.hypot(x, y); return [x / n, y / n]; })(); // axe de fission
 const NEUTRONS = [[-0.74, -0.67, 64], [0.05, -1, 66], [0.62, 0.78, 64]];               // direction + distance
 const ENTREE = { de: [36, 54] };
 
-let seed = 2759; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let seed = 926; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
 // n places rangées en anneaux concentriques (1 + 6 + 12 + 18…), pour un contour rond ;
 // chaque anneau est un peu tourné pour ne pas aligner les nucléons en rayons.
@@ -25,7 +25,7 @@ const anneaux = n => {
 };
 
 // les 37 nucléons du noyau, découpés par l'axe de fission
-const nucleons = anneaux(37).map(([x, y]) => ({ x, y, plein: rnd() < 0.45, cote: x * d[0] + y * d[1] >= 0 ? 1 : -1 }));
+const nucleons = anneaux(37).map(([x, y]) => ({ x, y, plein: rnd() < 0.45, cote: x * d[0] + y * d[1] >= 0 ? 1 : -1, dedans: Math.hypot(x, y) < PAS * 2.5 }));
 
 // Après la fission, chaque fragment se regroupe en disque compact : on calcule pour
 // chaque nucléon une place finale dans des anneaux centrés sur son fragment.
@@ -39,7 +39,7 @@ for (const k of [-1, 1]) {
     let best = 0, bd = Infinity;
     libres.forEach((p, i) => { const dd = Math.hypot(p.x - gx - (qx - cx), p.y - gy - (qy - cy)); if (dd < bd) { bd = dd; best = i; } });
     const p = libres.splice(best, 1)[0];
-    p.fx = qx - cx; p.fy = qy - cy;
+    p.fx = qx - cx; p.fy = qy - cy; p.fdedans = Math.hypot(qx, qy) < PAS * 1.5;
   }
 }
 
@@ -114,17 +114,22 @@ window.fission = (box, cleanup) => {
       if (en < 0.35) s += `<circle cx="${C}" cy="${C}" r="${4 + en * 30}" fill="var(--sceau-rouge)" opacity="${1 - en / 0.35}"/>`;
     }
 
-    // 4. le noyau puis les deux fragments
-    for (const k of [-1, 1]) {
+    // 4. le noyau puis les deux fragments, en trois couches : un fond rouge sous les nucléons
+    // intérieurs (il comble les petits vides entre les anneaux), les pleins, puis les vides,
+    // qui restent ainsi bien ronds
+    for (const couche of ['fond', 'sc-p', 'sc-v']) for (const k of [-1, 1]) {
       const ox = d[0] * ECART * sep * k + jx, oy = d[1] * ECART * sep * k + jy;
-      if (sep > 0 && sep < 1) {
+      if (couche === 'fond' && sep > 0 && sep < 1) {
         const fx = C + ox, fy = C + oy, a = 1 - seg(t, 0.56, 0.7);
         s += `<g opacity="${a}">` + lignes(fx - d[0] * k * 18, fy - d[1] * k * 18, d[0] * k, d[1] * k, 22, 9, 3, 'sc-trait') + '</g>';
       }
       s += `<g transform="translate(${C + ox} ${C + oy}) rotate(${ang}) scale(${1 + etire} ${1 - etire * 0.55}) rotate(${-ang})">`;
       for (const p of nucleons) if (p.cote === k) {
         const rx = p.x + (p.fx - p.x) * sep, ry = p.y + (p.fy - p.y) * sep;
-        s += `<circle class="${p.plein ? 'sc-p' : 'sc-v'}" cx="${rx}" cy="${ry}" r="${R}"/>`;
+        if (couche === 'fond') {
+          const comble = (p.dedans ? 1 - sep : 0) + (p.fdedans ? sep : 0);
+          if (comble) s += `<circle class="sc-p" cx="${rx}" cy="${ry}" r="${R + COMBLE * comble}"/>`;
+        } else if (couche === (p.plein ? 'sc-p' : 'sc-v')) s += `<circle class="${couche}" cx="${rx}" cy="${ry}" r="${R}"/>`;
       }
       s += '</g>';
     }
