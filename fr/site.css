@@ -5,6 +5,8 @@ html{scroll-padding-top:5rem}
 body{--fond:var(--papier)}
 body[data-vue=article]{--fond:var(--papier-article)}
 html{font-size:106.25%}
+/* iPhone couché : iOS grossit tout seul le texte des paragraphes (et décale le calendrier) ; on garde la même taille qu'en portrait (Bap 28/12) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 body{margin:0;background:var(--fond);color:var(--encre);font:400 18px/1.55 var(--police-texte);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
