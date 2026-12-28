@@ -402,6 +402,8 @@ footer #foot a.lien-auteur:hover{color:var(--sarcelle)}
 :root[data-date=ancienne] .epa-an{order:2;margin:0;font:600 .7rem var(--police-titre);letter-spacing:0}
 :root[data-date=ancienne] .epa-jour{order:3;flex-basis:100%;border-top:1px solid #b9a77c;margin-top:6px;padding-top:4px;font:600 2.35rem/1 var(--police-titre)}
 :root[data-date=ancienne] .epa-sem{order:4;flex-basis:100%;margin-top:3px;font:400 .78rem var(--police-titre)}
+/* téléphone : calendrier un peu moins haut, pour que la 5e ligne passe dessous au lieu de laisser un blanc (Bap 28/12) */
+@media(max-width:760px){:root[data-date=ancienne] .post .ephemeride-ancienne{margin-bottom:.05em;padding:8px 4px 6px}}
 .post .encart .encart-body,.post .encart .encart-body p,.post .encart .encart-body li{font-family:var(--police-titre);font-size:1rem;line-height:1.55}
 .about .encart-apropos .encart-body,.about .encart-apropos .encart-body p{font-family:var(--police-titre);font-size:1rem;line-height:1.55}
 .post .next .next-text{font-size:1rem}
