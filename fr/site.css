@@ -178,6 +178,7 @@ footer{background:var(--papier-2);font:400 .9rem var(--police-titre);color:var(-
 .post ul,.post ol{padding-left:1.3em;margin:0 0 1.1em}
 .post li{margin:.35em 0}
 .post ul>li::marker{color:var(--moutarde)}
+@media(max-width:600px){.post ul>li,.post ul>li p{text-align:left}}
 .post li>p{margin:0}
 .post figure{margin:2em 0}
 .post figure img{border-radius:var(--rayon);cursor:zoom-in;margin:0 auto}
