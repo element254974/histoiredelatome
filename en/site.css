@@ -165,7 +165,7 @@ footer{background:var(--papier-2);font:400 .9rem var(--police-titre);color:var(-
 .post p{margin:0 0 1.05em;text-wrap:pretty}
 .post p,.post li{text-align:var(--alignement-texte)}
 .post .sources li,.post .sources p,.post .next-label,.post .next-text,.post figure p{text-align:left}
-@media (max-width:600px){:root:not([data-coupure=jamais]) .post p,:root:not([data-coupure=jamais]) .post li{hyphens:auto;-webkit-hyphens:auto}}
+@media(max-width:760px),(pointer:coarse) and (max-height:500px){:root{--alignement-texte:left!important}}
 .post .lede{font-size:var(--taille-chapo)}
 .post .lede strong:first-child{font:600 .9em var(--police-titre);color:var(--sarcelle);letter-spacing:.01em}
 .post h2{font:var(--graisse-titre) var(--taille-intertitre)/1.15 var(--police-intertitre);letter-spacing:-.02em;margin:2em 0 .7em;position:relative;hyphens:none}
@@ -178,7 +178,6 @@ footer{background:var(--papier-2);font:400 .9rem var(--police-titre);color:var(-
 .post ul,.post ol{padding-left:1.3em;margin:0 0 1.1em}
 .post li{margin:.35em 0}
 .post ul>li::marker{color:var(--moutarde)}
-@media(max-width:600px){.post ul>li,.post ul>li p{text-align:left}}
 .post li>p{margin:0}
 .post figure{margin:2em 0}
 .post figure img{border-radius:var(--rayon);cursor:zoom-in;margin:0 auto}
