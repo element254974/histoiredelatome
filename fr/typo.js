@@ -2,7 +2,7 @@
    à tout le texte du site, aux articles issus de Word comme aux textes modifiés en ligne.
    Fine insécable (U+202F) : avant ; ! ? », après «, dans les nombres (1 000), avant %.
    Insécable (U+00A0) : avant :, entre nombre et unité ou mot (12 km, 33 ans, 17 juin),
-   mois et année, siècle, initiales (F. Joliot), titres (M., Mme, Dr…), tirets. */
+   mois et année, siècle, initiales (F. Joliot), titres (M., Mme, Dr…), tirets, isotopes et éléments (uranium 235). */
 (() => {
 const F = ' ', N = ' ', SP = '[     ]';
 const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
@@ -38,6 +38,11 @@ const RULES = [
   // titres, abréviations, initiales
   [new RegExp('(^|[\\s(« ])(' + ABBR + ') ', 'g'), '$1$2' + N],
   [/\b([A-ZÀ-Ý]\.) (?=[A-ZÀ-Ý])/g, '$1' + N],
+  // isotopes, éléments, articles, sigles suivis d'un numéro ou d'une lettre : uranium 235, élément 94, bombe H, B III, Mirage IV (relecture 2/1)
+  [/(?<![a-zà-ÿ])(uranium|plutonium|neptunium|thorium|protactinium|carbone|iode|isotopes?|[ÉéEe]l[ée]ments?|[Aa]rticles?)[ \u00a0](\d{1,3})(?!\d|,\d)(\u00a0(?=[a-zà-ÿ]))?/g,
+    (m, mot, n, apres) => mot + N + n + (apres ? ' ' : '')],   // le mot d'après reste libre : « uranium 235 | et »
+  [/\b([Bb]ombes?|heure) (?=[AH](?![\wà-ÿ’']))/g, '$1' + N],
+  [/\b(Mirage|Acte|B|Q) (?=(?:[IVX]+|\d+)\b)/g, '$1' + N],
   // égalités dans les formules (A = Z + N, Z = 92) : pas de coupure autour du signe =
   [/([\wα-ω)]) = (?=[\wα-ω(])/g, '$1' + N + '=' + N],
   // tirets d'incise et de dialogue

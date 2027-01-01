@@ -2,7 +2,7 @@
    à tout le texte du site, aux articles issus de Word comme aux textes modifiés en ligne.
    Fine insécable (U+202F) : avant ; ! ? », après «, dans les nombres (1 000), avant %.
    Insécable (U+00A0) : avant :, entre nombre et unité ou mot (12 km, 33 ans, 17 juin),
-   mois et année, siècle, initiales (F. Joliot), titres (M., Mme, Dr…), tirets. */
+   mois et année, siècle, initiales (F. Joliot), titres (M., Mme, Dr…), tirets, isotopes et éléments (uranium 235). */
 (() => {
 const F = ' ', N = ' ', SP = '[     ]';
 const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
@@ -38,6 +38,11 @@ const RULES = [
   // titres, abréviations, initiales
   [new RegExp('(^|[\\s(« ])(' + ABBR + ') ', 'g'), '$1$2' + N],
   [/\b([A-ZÀ-Ý]\.) (?=[A-ZÀ-Ý])/g, '$1' + N],
+  // isotopes, éléments, articles, sigles suivis d'un numéro ou d'une lettre : uranium 235, élément 94, bombe H, B III, Mirage IV (relecture 2/1)
+  [/(?<![a-zà-ÿ])(uranium|plutonium|neptunium|thorium|protactinium|carbone|iode|isotopes?|[ÉéEe]l[ée]ments?|[Aa]rticles?)[ \u00a0](\d{1,3})(?!\d|,\d)(\u00a0(?=[a-zà-ÿ]))?/g,
+    (m, mot, n, apres) => mot + N + n + (apres ? ' ' : '')],   // le mot d'après reste libre : « uranium 235 | et »
+  [/\b([Bb]ombes?|heure) (?=[AH](?![\wà-ÿ’']))/g, '$1' + N],
+  [/\b(Mirage|Acte|B|Q) (?=(?:[IVX]+|\d+)\b)/g, '$1' + N],
   // égalités dans les formules (A = Z + N, Z = 92) : pas de coupure autour du signe =
   [/([\wα-ω)]) = (?=[\wα-ω(])/g, '$1' + N + '=' + N],
   // tirets d'incise et de dialogue
@@ -50,9 +55,15 @@ const SKIP = 'script,style,code,pre,textarea,svg title,[data-typo=non]';
 const BLOCS = 'p,li,h1,h2,h3,h4,h5,h6,figcaption,blockquote,summary,td,th,dd,dt,.fn-note,.sub';
 
 function texte(s) {
-  // anglais : apostrophe et points de suspension typographiques, insécable entre nombre et unité ; rien d'autre
+  // anglais : apostrophe et points de suspension typographiques ; insécable entre nombre et unité ou mois, isotope, élément,
+  // article ou abréviation et son numéro, initiale et nom (relecture 2/1) ; rien d'autre
   if (document.documentElement.lang === 'en') return s.replace(/'/g, '’').replace(/\.\.\./g, '…')
-    .replace(/(\d) (km|kg|g|mg|t|m|cm|mm|MB|MW|kW|°C|%)(?![\w])/g, '$1\u00a0$2').replace(/(\d) (\d{3})(?!\d)/g, '$1,$2');
+    .replace(/(\d) (km|kg|g|mg|t|m|cm|mm|MB|MW|kW|°C|%)(?![\w])/g, '$1\u00a0$2').replace(/(\d) (\d{3})(?!\d)/g, '$1,$2')
+    .replace(new RegExp('(\\d) (min|h|s|kt|eV|keV|MeV|MWe|MWth|GWd/t|million|billion|a\\.m\\.|p\\.m\\.|January|February|March|April|May|June|July|August|September|October|November|December|' + MOIS + ')(?!\\w)', 'g'), '$1' + N + '$2')
+    .replace(/([Ee]lements?|isotopes?|[Aa]rticles?) (?=\d{1,3}(?!\d))/g, '$1' + N)
+    .replace(/\b(Mirage|Act|B|Q) (?=(?:[IVX]+|\d+)\b)/g, '$1' + N)
+    .replace(/(^|[\s(“\[])([Nn]os?\.|n°|vol\.|pp?\.) (?=[\dIVX])/g, '$1$2' + N)
+    .replace(/\b(H|M\.|[A-Z]\.) (?=[A-Z][a-zé])/g, '$1' + N);
   for (const [re, to] of RULES) s = s.replace(re, to);
   if (!/https?:|www\.|\?\w+=/.test(s)) s = s.replace(COLLE, '$1' + F + '$2');
   return s;
